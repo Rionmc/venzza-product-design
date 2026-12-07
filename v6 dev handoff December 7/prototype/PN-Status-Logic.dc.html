@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>P1.0 · Project status logic</title>
+<script src="./resources.js"></script>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/venzza/components/bundle.css">
+<link rel="stylesheet" href="shared/venzza-dark.css">
+<link rel="stylesheet" href="shared/venzza-app.css">
+<link rel="stylesheet" href="shared/handoff.css">
+<script src="ds/venzza/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--bg-canvas);color:var(--text-primary);font-family:var(--font-product)}
+.sl{padding:48px 56px;display:flex;flex-direction:column;gap:28px}
+.sl h1{margin:0;font-size:28px;font-weight:650}
+.sl .lead{margin:6px 0 0;font-size:15px;color:var(--text-secondary);max-width:760px;line-height:1.5}
+.sl-card{background:var(--bg-surface-deep);border-radius:16px;padding:24px 28px}
+.sl-card h2{margin:0 0 14px;font-size:16px;font-weight:650}
+.sl table{width:100%;border-collapse:collapse;font-size:14px}
+.sl th{text-align:left;font-weight:500;color:var(--text-tertiary);font-size:12.5px;padding:0 12px 10px 0}
+.sl td{padding:12px 12px 12px 0;border-top:1px solid color-mix(in srgb,var(--border-subtle) 60%,transparent);vertical-align:top;color:var(--text-secondary);line-height:1.45}
+.sl td:first-child{white-space:nowrap;color:var(--text-primary)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.d-draft{border:1.5px solid var(--text-tertiary);box-sizing:border-box}.d-ready{background:var(--info-300,#7fb2ff)}.d-pub{background:var(--success-400,#4fd08a)}.d-pend{background:var(--status-warning-solid,#e0a43a)}
+.sl ul{margin:0;padding-left:18px;color:var(--text-secondary);font-size:14px;line-height:1.6}
+.sl li+li{margin-top:4px}
+.sl b{color:var(--text-primary);font-weight:600}
+.sl .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.sl .tag{font-size:12px;color:var(--text-tertiary)}
+</style>
+</helmet>
+<div class="sl">
+<div><h1>Project status logic</h1><p class="lead">Status answers one question: what can sponsors see right now? Everything autosaves. Unpublished edits are a note on a status, never a status of their own.</p><p class="tag">Draft for review with the dev team</p></div>
+<div class="sl-card"><h2>Statuses</h2>
+<table><thead><tr><th>Status</th><th>Sponsors see it?</th><th>Meaning</th><th>How it gets here</th></tr></thead><tbody>
+<tr><td><span class="dot d-draft"></span>Draft</td><td>No</td><td>Still setting up; required sections missing.</td><td>New project, or a copy that isn’t complete.</td></tr>
+<tr><td><span class="dot d-ready"></span>Ready</td><td>No</td><td>Complete, private to the team, waiting to publish. (Was “Working”; internal key stays <code>working</code>.)</td><td>Automatically when the required sections are complete. Also when a published project is unpublished.</td></tr>
+<tr><td><span class="dot d-pub"></span>Published</td><td>Yes</td><td>Live in the marketplace.</td><td>Review &amp; publish from Ready.</td></tr>
+</tbody></table></div>
+<div class="two">
+<div class="sl-card"><h2><span class="dot d-pend"></span>Edits pending (Published only)</h2>
+<ul>
+<li>Editing a published project <b>does not change its status</b>. Edits autosave to a pending version; sponsors keep seeing the live version.</li>
+<li>Pending edits count = number of changed fields or sections since the last publish.</li>
+<li><b>Review &amp; publish</b> replaces the live version and clears the count.</li>
+<li><b>Discard changes</b> (inside Review &amp; publish) drops the pending version and goes back to live.</li>
+<li>Pending edits are kept until published or discarded; show “Edited 3 days ago”.</li>
+<li>Unpublishing moves the project to Ready; pending edits carry over.</li>
+</ul></div>
+<div class="sl-card"><h2>Where it shows</h2>
+<ul>
+<li><b>Projects list tabs:</b> All · Draft · Ready · Published, counted by status. An <b>Edits pending</b> tab appears only when at least one project has pending edits. If you’re on it when the last one is published or discarded, the tab disappears and the list switches to <b>All</b>.</li>
+<li><b>List card:</b> status pill + amber “3 edits pending” tag. Main button becomes <b>Review &amp; publish</b>; View project moves to the icon button.</li>
+<li><b>List row:</b> “3 edits pending” replaces “In marketplace”.</li>
+<li><b>Editor sidebar:</b> “Published · 3 edits pending” with an amber dot.</li>
+<li><b>Editor top bar:</b> “All changes saved” + Review &amp; publish with the count.</li>
+<li><b>Teammates:</b> the sidebar shows who else is editing (to confirm with dev).</li>
+</ul></div>
+</div>
+<div class="sl-card"><h2>Project mark (icon)</h2>
+<ul>
+<li><b>Background:</b> the project’s cover image, square-cropped and dimmed slightly. No cover yet: one of 8 fixed gradients, picked from the project ID (stable across renames).</li>
+<li><b>Initials:</b> first letters of the first two words, skipping numbers, years, “the”, “and”, “of”, “&amp;”. One word: first two letters. Shown only when the label is hidden (collapsed rail, small avatars); hidden when the name sits beside it.</li>
+<li>Collapsed rail: hovering the mark shows the project name.</li>
+</ul></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  componentDidMount() { document.documentElement.setAttribute('data-theme', 'dark'); document.documentElement.classList.add('vz-color'); }
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

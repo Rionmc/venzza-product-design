@@ -1,0 +1,47 @@
+<!-- @dsCard group="Forms & inputs" height=240 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<p class="g-note" style="margin-bottom:var(--space-6)">Drag-and-drop or click to browse, with honest progress and per-file removal. The image dropzone states its target size up front; the document dropzone auto-fills a form from a dropped file; and the gallery holds multiple images you can drag to reorder. Try it &mdash; clicking or dropping simulates an upload.</p>
+      <div class="panel">
+        <div class="panel-label">Image dropzone</div>
+        <div class="vzup tall" data-upload role="button" tabindex="0" aria-label="Upload project image">
+          <div class="vzup-ic"><svg class="vz-icon"><use href="#i-image"/></svg></div>
+          <div class="vzup-t"><b>Drag &amp; drop</b> or click to upload project image</div>
+          <div class="vzup-h">Recommended 1200&times;600px or larger &middot; PNG or JPG up to 10&nbsp;MB</div>
+        </div>
+
+        <div class="panel-label" style="margin:var(--space-8) 0 var(--space-5)">Document dropzone &middot; auto-fill</div>
+        <div class="vzup compact" data-upload role="button" tabindex="0" aria-label="Upload documents">
+          <div class="vzup-ic"><svg class="vz-icon"><use href="#i-file-text"/></svg></div>
+          <div style="flex:1;min-width:0"><div class="vzup-t"><b>Upload documents</b> to auto-fill</div><div class="vzup-h">Drop a PDF, DOCX, or pitch deck &mdash; we&rsquo;ll pull in the project details.</div></div>
+          <button class="vz-btn vz-btn--secondary sm" type="button">Browse</button>
+        </div>
+
+        <div class="panel-label" style="margin:var(--space-8) 0 var(--space-5)">File states &middot; uploading &amp; complete</div>
+        <div class="vzup-list" style="margin-top:0">
+          <div class="vzup-file">
+            <div class="vzup-fic"><svg class="vz-icon"><use href="#i-film"/></svg></div>
+            <div class="vzup-fmain"><div class="vzup-fname">hero-teaser.mp4</div><div class="vzup-fmeta">8.2 MB &middot; uploading&hellip; 62%</div><div class="vzup-bar"><div class="vzup-fill" style="width:62%;transition:none"></div></div></div>
+            <button class="vzup-fx" type="button" aria-label="Cancel upload"><svg class="vz-icon"><use href="#i-x"/></svg></button>
+          </div>
+          <div class="vzup-file done">
+            <div class="vzup-fic"><svg class="vz-icon"><use href="#i-image"/></svg></div>
+            <div class="vzup-fmain"><div class="vzup-fname">poster-final.jpg</div><div class="vzup-fmeta">2.4 MB &middot; uploaded</div><div class="vzup-bar"><div class="vzup-fill"></div></div></div>
+            <span class="vzup-fok"><svg class="vz-icon"><use href="#i-circle-check"/></svg></span>
+            <button class="vzup-fx" type="button" aria-label="Remove file"><svg class="vz-icon"><use href="#i-x"/></svg></button>
+          </div>
+        </div>
+
+        <div class="panel-label" style="margin:var(--space-8) 0 var(--space-5)">Media gallery &middot; drag to reorder</div>
+        <div class="vzgal">
+          <div class="vzgal-item" draggable="true" style="background:linear-gradient(135deg,hsl(270 70% 60%),hsl(310 70% 45%))"><button class="vzgal-del" type="button" aria-label="Remove image"><svg class="vz-icon"><use href="#i-x"/></svg></button><span class="vzgal-grip"><svg class="vz-icon"><use href="#i-grip-vertical"/></svg></span></div>
+          <div class="vzgal-item" draggable="true" style="background:linear-gradient(135deg,hsl(190 70% 55%),hsl(160 70% 42%))"><button class="vzgal-del" type="button" aria-label="Remove image"><svg class="vz-icon"><use href="#i-x"/></svg></button><span class="vzgal-grip"><svg class="vz-icon"><use href="#i-grip-vertical"/></svg></span></div>
+          <div class="vzgal-item" draggable="true" style="background:linear-gradient(135deg,hsl(20 85% 60%),hsl(345 80% 52%))"><button class="vzgal-del" type="button" aria-label="Remove image"><svg class="vz-icon"><use href="#i-x"/></svg></button><span class="vzgal-grip"><svg class="vz-icon"><use href="#i-grip-vertical"/></svg></span></div>
+          <div class="vzgal-item" draggable="true" style="background:linear-gradient(135deg,hsl(90 60% 55%),hsl(140 60% 40%))"><button class="vzgal-del" type="button" aria-label="Remove image"><svg class="vz-icon"><use href="#i-x"/></svg></button><span class="vzgal-grip"><svg class="vz-icon"><use href="#i-grip-vertical"/></svg></span></div>
+          <button class="vzgal-add" type="button"><svg class="vz-icon"><use href="#i-plus"/></svg> Add image</button>
+        </div>
+      </div>
+
+      <!-- TOKENS -->
+      <!-- SLIDER -->
+</div>
+<script>Venzza.mountIcons()</script>

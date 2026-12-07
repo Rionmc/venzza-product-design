@@ -1,0 +1,19 @@
+<!-- @dsCard group="Navigation" height=240 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<p class="g-note" style="margin-bottom:var(--space-6)">Break a long task into stages and show progress. Use Back / Next to move the current step.</p>
+      <div class="panel">
+        <div class="vzsteps" id="wizardSteps" style="max-width:560px;margin:0 auto">
+          <div class="vzstep done"><span class="dot"><svg class="vz-icon"><use href="#i-check"/></svg></span><span class="slabel2">Account</span></div>
+          <div class="vzstep current"><span class="dot">2</span><span class="slabel2">Project</span></div>
+          <div class="vzstep upcoming"><span class="dot">3</span><span class="slabel2">Deploy</span></div>
+          <div class="vzstep upcoming"><span class="dot">4</span><span class="slabel2">Done</span></div>
+        </div>
+        <div class="demo-row" style="margin-top:var(--space-8);justify-content:center">
+          <button id="wizBack" class="vz-btn vz-btn--ghost">Back</button>
+          <button id="wizNext" class="vz-btn vz-btn--primary">Next</button>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+</div>
+<script>Venzza.mountIcons()</script>

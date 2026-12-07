@@ -1,0 +1,41 @@
+<!-- @dsCard group="Templates" height=600 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<p class="g-note" style="margin-bottom:var(--space-6)">A focused create flow &mdash; the essentials in a modal, with the full editor available after. Built on the dialog system + form components; the field surfaces stay raised on the darker modal. Click to open.</p>
+      <div class="panel" style="display:flex;justify-content:center">
+        <button class="vz-btn vz-btn--primary" data-open="dlg-newproject"><svg class="vz-icon sm"><use href="#i-plus"/></svg> Create project</button>
+      </div>
+      <div style="margin-top:var(--space-6)"><div style="position:relative;height:860px;border-radius:var(--radius-xl);overflow:hidden;border:var(--bw-hairline) solid var(--border-subtle)"><div class="vzdlg-backdrop open" style="position:absolute" id="dlg-newproject">
+        <div class="vzdlg lg form" role="dialog" aria-modal="true" aria-labelledby="dlg-newproject-t">
+          <div class="vzdlg-head">
+            <div style="flex:1;min-width:0"><h3 class="vzdlg-title" id="dlg-newproject-t">Create new project</h3><p class="dlg-sub">The essentials sponsors see first &mdash; you can add the rest after.</p></div>
+            <button class="vz-btn vz-btn--ghost vzdlg-x" data-close aria-label="Close"><svg class="vz-icon"><use href="#i-x"/></svg></button>
+          </div>
+          <div class="vzdlg-body">
+            <div style="display:flex;flex-direction:column;gap:var(--space-5)">
+              <div class="vzf"><label class="vzf-label">Project title <span class="req">*</span></label><div class="vzf-ctrl"><input placeholder="e.g. Projection mapping and VX Artists" aria-label="Project title"></div></div>
+              <div class="vzdlg-newgrid">
+                <div class="vzf"><label class="vzf-label">Category <span class="req">*</span></label>
+                  <div class="vzpop" data-kind="select"><button class="vzpop-trigger vzsel-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="vzsel-value" style="color:var(--text-tertiary)">Select a category</span><svg class="vz-icon sm vzsel-caret"><use href="#i-chevron-down"/></svg></button>
+                    <div class="vzpop-panel" role="listbox">
+                      <div class="vzopt" role="option" aria-selected="false" data-label="Music Festival">Music Festival <svg class="vz-icon sm vzopt-check"><use href="#i-check"/></svg></div>
+                      <div class="vzopt" role="option" aria-selected="false" data-label="Conference">Conference <svg class="vz-icon sm vzopt-check"><use href="#i-check"/></svg></div>
+                      <div class="vzopt" role="option" aria-selected="false" data-label="Sports">Sports <svg class="vz-icon sm vzopt-check"><use href="#i-check"/></svg></div>
+                      <div class="vzopt" role="option" aria-selected="false" data-label="Cultural">Cultural <svg class="vz-icon sm vzopt-check"><use href="#i-check"/></svg></div>
+                    </div></div>
+                </div>
+                <div class="vzf"><label class="vzf-label">Location</label><div class="vzf-ctrl"><svg class="vz-icon sm"><use href="#i-map-pin"/></svg><input placeholder="City, State" aria-label="Location"></div></div>
+              </div>
+              <div class="vzf" data-daterange><label class="vzf-label">Project period</label>
+                <div class="vzrange"><div class="vzf-ctrl"><input type="text" placeholder="Start date" aria-label="Start date" autocomplete="off"></div>
+                <span class="vzrange-arrow"><svg class="vz-icon sm"><use href="#i-arrow-right"/></svg></span>
+                <div class="vzf-ctrl"><input type="text" placeholder="End date" aria-label="End date" autocomplete="off"></div>
+                <button class="vzrange-cal" data-cal-btn type="button" aria-label="Open calendar"><svg class="vz-icon sm"><use href="#i-calendar"/></svg></button></div>
+              </div>
+              <div class="vzf"><label class="vzf-label">Description <span class="req">*</span></label><textarea class="vzf-ctrl" rows="3" style="height:auto;padding:10px 12px;resize:vertical" placeholder="Describe your project, target audience, and what makes it special&hellip;" aria-label="Description"></textarea></div>
+            </div>
+          </div>
+          <div class="vzdlg-foot"><button class="vz-btn vz-btn--ghost" data-close>Cancel</button><button class="vz-btn vz-btn--primary"><svg class="vz-icon sm"><use href="#i-plus"/></svg> Create project</button></div>
+        </div>
+      </div></div></div>
+</div>
+<script>Venzza.mountIcons()</script>

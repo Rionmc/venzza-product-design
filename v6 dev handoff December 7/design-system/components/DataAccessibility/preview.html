@@ -1,0 +1,20 @@
+<!-- @dsCard group="Data display" height=650 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<div class="panel">
+        <ul style="margin:0;padding-left:18px;color:var(--text-secondary);font-size:14px;line-height:1.85">
+          <li>The table is a real <code>&lt;table&gt;</code> with header cells; sort controls are buttons, and the select-all checkbox reflects an <code>indeterminate</code> state when only some rows are chosen.</li>
+          <li>Every checkbox has an accessible label; selected rows are conveyed by background <em>and</em> the checked control, not colour alone.</li>
+          <li>Interactive cards are focusable (<code>tabindex="0"</code>) with a visible focus ring and behave like a button.</li>
+          <li>Status is always a badge with text; trends pair an arrow icon with a signed value.</li>
+          <li>Avatars carry initials as text; presence dots are backed by a label wherever they convey meaning.</li>
+        <li style="list-style:none;margin:10px 0 4px -18px;font-weight:600;color:var(--text-primary)">v2.1 components</li><li>Package cards that can be picked are buttons (<code>role="button"</code>, <code>aria-pressed</code>) and selection shows as a border and ring, not colour alone.</li><li>Thumbnails are decorative inside a labelled row; the image count and play mark are repeated in the row text or label.</li><li>Gallery tiles are buttons labelled with what they open (“Open photo: …”, “Play video: …”).</li><li>The match badge is text (“Fit 96”), always beside its reasons.</li></ul>
+      </div>
+
+      <!-- DO / DON'T -->
+      <div class="g-sub">Do / Don't</div>
+      <div class="dodont">
+        <div class="dc do"><div class="dc-h"><svg class="vz-icon"><use href="#i-circle-check"/></svg>Do</div><ul><li>Right-align numeric columns and keep units consistent.</li><li>Show selection count and bulk actions when rows are selectable.</li><li>Use stat tiles for single, glanceable numbers.</li><li>Give tables a clear empty and loading state.</li></ul></div>
+        <div class="dc dont"><div class="dc-h"><svg class="vz-icon"><use href="#i-circle-x"/></svg>Don't</div><ul><li>Pack a card with unrelated actions.</li><li>Sort by a column with no meaningful order.</li><li>Rely on row colour alone to signal state.</li><li>Truncate critical data without a way to see it in full.</li></ul></div>
+      </div>
+</div>
+<script>Venzza.mountIcons()</script>

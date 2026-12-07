@@ -1,0 +1,10 @@
+<!-- @dsCard group="Navigation" height=200 -->
+<div style="padding:var(--space-7);background:var(--bg-canvas);display:flex;flex-direction:column;gap:18px">
+  <div class="vzcad" role="group" aria-label="Session" id="cs"><span class="vzcad-l">Now</span>
+    <button class="vzcad-c past" aria-pressed="false">1</button><button class="vzcad-c past" aria-pressed="false">2</button><button class="vzcad-c now" aria-pressed="true">3</button><button class="vzcad-c" aria-pressed="false">4</button><button class="vzcad-c" aria-pressed="false">5</button><button class="vzcad-c" aria-pressed="false">6</button>
+  </div>
+  <div class="vzcad" role="group" aria-label="Month" id="cm"><span class="vzcad-l">Past</span>
+    <button class="vzcad-c past" aria-pressed="false">Sep</button><button class="vzcad-c past" aria-pressed="true">Oct</button><button class="vzcad-c now" aria-pressed="false">Nov</button><button class="vzcad-c" aria-pressed="false">Dec</button><button class="vzcad-c" aria-pressed="false">Jan</button><button class="vzcad-c" aria-pressed="false">Feb</button>
+  </div>
+</div>
+<script>['cs','cm'].forEach(id=>{const g=document.getElementById(id);const l=g.querySelector('.vzcad-l');g.querySelectorAll('.vzcad-c').forEach(b=>b.onclick=()=>{g.querySelectorAll('.vzcad-c').forEach(x=>x.setAttribute('aria-pressed',x===b));l.textContent=b.classList.contains('now')?'Now':b.classList.contains('past')?'Past':'Upcoming'})})</script>

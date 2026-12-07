@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prototype · start here</title>
+<script src="./resources.js"></script>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/venzza/components/bundle.css">
+<link rel="stylesheet" href="shared/venzza-dark.css">
+<link rel="stylesheet" href="shared/venzza-app.css">
+<script src="ds/venzza/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.st{min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;padding:72px 32px 64px;background:var(--bg-canvas);color:var(--text-primary);font-family:var(--font-product)}
+.st-logo{display:flex;align-items:center;gap:10px;font-family:var(--font-marketing);font-size:22px;font-weight:700;letter-spacing:-.01em}
+.st-lockup{display:block;color:#fff;fill:currentColor}.st-lockup path{fill:currentColor}.st-tag{font-family:var(--font-product);font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--bg-surface);color:var(--text-secondary)}
+.st h1{margin:40px 0 10px;font-family:var(--font-marketing);font-size:44px;line-height:1.08;letter-spacing:-.02em;text-align:center;text-wrap:balance}
+.st>p{margin:0;max-width:560px;text-align:center;color:var(--text-secondary);font-size:16px;line-height:1.55;text-wrap:pretty}
+.st-roles{display:grid;grid-template-columns:repeat(2,minmax(0,420px));gap:20px;margin-top:48px}
+.st-role{display:flex;flex-direction:column;gap:18px;padding:28px;border-radius:24px;background:var(--bg-surface-deep);text-decoration:none;color:inherit;transition:background .2s cubic-bezier(.22,.61,.36,1)}
+.st-role:hover{background:var(--bg-surface-deep-hover,#242629)}
+.st-role:focus-visible{outline:2px solid var(--border-focus,#7aa2ff);outline-offset:3px}
+.st-who{display:flex;align-items:center;gap:14px}
+.st-av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:650;font-size:15px}
+.st-av.sp{background:linear-gradient(140deg,#3E5F94,#2E4470);color:#CFE0FF}
+.st-av.cr{background:linear-gradient(140deg,#3F7A63,#2B5646);color:#CDEFE0}
+.st-who b{display:block;font-size:20px;font-weight:650}
+.st-who small{display:block;margin-top:2px;color:var(--text-tertiary);font-size:13.5px}
+.st-role p{margin:0;color:var(--text-secondary);font-size:14.5px;line-height:1.55}
+.st-go{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;height:40px;padding:0 18px;border-radius:999px;background:var(--lime-400,#C8FF2C);color:#0E1000;font-weight:600;font-size:14px}
+.st-go .vz-icon{width:16px;height:16px}
+.st-flows{width:100%;max-width:860px;margin-top:56px}
+.st-flows h2{margin:0 0 14px;font-size:13px;font-weight:600;color:var(--text-tertiary)}
+.st-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.st-f{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:var(--bg-surface-deep);text-decoration:none;color:inherit;transition:background .2s}
+.st-f:hover{background:var(--bg-surface-deep-hover,#242629)}
+.st-f .ic{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--bg-surface);color:var(--text-secondary)}
+.st-f .ic .vz-icon{width:17px;height:17px}
+.st-f b{display:block;font-size:14.5px;font-weight:600}
+.st-f small{display:block;margin-top:2px;font-size:12.5px;color:var(--text-tertiary)}
+.st-f em{margin-left:auto;font-style:normal;font-size:12px;color:var(--text-tertiary)}
+.st-note{margin-top:40px;font-size:12.5px;color:var(--text-tertiary)}
+</style>
+</helmet>
+<main class="st">
+<div class="st-logo"><svg class="st-lockup" style="height:26px;width:auto" viewBox="0 0 800 161" aria-hidden="true" focusable="false"><defs><linearGradient id="st-lk-grad" gradientUnits="userSpaceOnUse" x1="156" y1="0" x2="64" y2="161"><stop offset="0" stop-color="#EEEFF0"/><stop offset=".5" stop-color="#C3C7CA"/><stop offset="1" stop-color="#92979D"/></linearGradient></defs><path class="w" d="M388.176 49.2953C384.714 44.9136 380.288 41.3572 374.911 38.6389C369.532 35.9197 362.945 34.5601 355.149 34.5601C348.589 34.5601 342.531 35.7346 336.968 38.0838C331.399 40.433 326.609 43.6737 322.592 47.8106C318.569 51.9547 315.418 56.8317 313.131 62.4533C310.839 68.0759 309.696 74.1601 309.696 80.706C309.696 87.2519 310.747 93.3361 312.847 98.9578C314.948 104.58 317.948 109.456 321.846 113.594C325.743 117.732 330.501 120.978 336.129 123.321C341.758 125.663 348.034 126.837 354.958 126.837C370.668 126.837 383.095 121.532 392.239 110.921C393.184 109.826 392.993 108.15 391.836 107.266L383.214 100.68C382.164 99.8757 380.665 100.021 379.786 101.01C376.985 104.151 373.965 106.732 370.728 108.771C366.89 111.179 362.377 112.387 357.185 112.387C353.346 112.387 349.639 111.773 346.052 110.532C342.465 109.299 339.307 107.57 336.592 105.346C333.87 103.122 331.676 100.436 330.005 97.2816C328.743 94.9062 327.964 92.3393 327.653 89.5811C327.487 88.1027 328.684 86.8165 330.17 86.8165H395.463C396.864 86.8165 398 85.681 398 84.2824V80.8838C398 75.2023 397.228 69.6133 395.681 64.1168C394.136 58.6194 391.631 53.6771 388.169 49.289L388.176 49.2953ZM377.5 73.4735H330.223C328.704 73.4735 327.501 72.1475 327.706 70.6427C327.99 68.6038 328.571 66.5512 329.457 64.4859C330.758 61.4638 332.581 58.7119 334.927 56.2376C337.272 53.7696 340.153 51.7633 343.555 50.2123C346.957 48.6686 350.697 47.8967 354.779 47.8967C358.863 47.8967 362.661 48.5434 365.82 49.8432C368.97 51.1429 371.6 52.9315 373.701 55.2145C375.802 57.5047 377.381 60.1903 378.432 63.2787C379.211 65.568 379.733 68.0233 380.003 70.6491C380.156 72.1538 379.007 73.4672 377.494 73.4672L377.5 73.4735Z"/><path class="w" d="M597.04 110.168H552.22C550.053 110.168 548.884 107.628 550.292 105.985L596.366 52.3235C596.762 51.8618 596.98 51.2804 596.98 50.6736V39.317C596.98 37.9184 595.844 36.7837 594.443 36.7837H530.875C529.474 36.7837 528.338 37.9184 528.338 39.317V48.7009C528.338 50.0995 529.474 51.2342 530.875 51.2342H571.07C573.236 51.2342 574.406 53.7684 572.998 55.4182L527.274 108.895C526.885 109.357 526.666 109.938 526.666 110.538V122.079C526.666 123.478 527.802 124.613 529.203 124.613H597.04C598.44 124.613 599.577 123.478 599.577 122.079V112.696C599.577 111.296 598.44 110.162 597.04 110.162V110.168Z"/><path class="w" d="M463.313 34.3281H462.361C441.207 34.3281 423.897 51.6166 423.897 72.7463V122.085C423.897 123.484 425.034 124.619 426.434 124.619H437.752C439.152 124.619 440.289 123.484 440.289 122.085V72.7463C440.289 60.5716 450.173 50.706 462.355 50.706H463.306C475.495 50.706 485.372 60.5779 485.372 72.7463V122.085C485.372 123.484 486.508 124.619 487.909 124.619H499.226C500.627 124.619 501.763 123.484 501.763 122.085V72.7463C501.763 51.6166 484.454 34.3281 463.3 34.3281H463.313Z"/><path class="w" d="M691.341 52.3235C691.737 51.8618 691.955 51.2804 691.955 50.6736V39.317C691.955 37.9184 690.818 36.7837 689.418 36.7837H625.849C624.449 36.7837 623.312 37.9184 623.312 39.317V48.7009C623.312 50.0995 624.449 51.2342 625.849 51.2342H666.044C668.211 51.2342 669.38 53.7684 667.973 55.4119L622.248 108.895C621.859 109.357 621.641 109.938 621.641 110.538V122.079C621.641 123.478 622.777 124.613 624.178 124.613H628.181C628.921 124.613 629.629 124.29 630.11 123.729L641.732 110.162H641.678L691.347 52.3172L691.341 52.3235Z"/><path class="w" d="M692.02 110.168H651.37C649.969 110.168 648.833 111.303 648.833 112.702V122.085C648.833 123.485 649.969 124.619 651.37 124.619H692.02C693.422 124.619 694.557 123.485 694.557 122.085V112.702C694.557 111.303 693.422 110.168 692.02 110.168Z"/><path class="w" d="M293.402 36.7969H279.251C278.544 36.7969 277.91 37.2322 277.665 37.8925L254.397 99.9211C254.119 100.667 253.439 101.029 252.765 101.017C252.098 101.029 251.417 100.667 251.133 99.9211L227.871 37.8925C227.627 37.2322 226.992 36.7969 226.286 36.7969H212.134C210.938 36.7969 210.119 37.9978 210.555 39.107L243.734 123.558C243.985 124.205 244.612 124.634 245.313 124.634H260.23C260.924 124.634 261.552 124.205 261.809 123.558L294.981 39.107C295.417 37.9978 294.598 36.7969 293.402 36.7969Z"/><path class="w" d="M717.027 124.619H731.178C731.886 124.619 732.52 124.184 732.764 123.525L756.032 61.4961C756.31 60.7505 756.99 60.3868 757.664 60.4004C758.331 60.3868 759.012 60.7505 759.296 61.4961L782.565 123.525C782.809 124.184 783.443 124.619 784.15 124.619H798.301C799.497 124.619 800.317 123.419 799.88 122.31L766.702 37.8585C766.451 37.2118 765.823 36.7837 765.123 36.7837H750.205C749.511 36.7837 748.884 37.2118 748.626 37.8585L715.448 122.31C715.012 123.419 715.832 124.619 717.027 124.619Z"/><path class="m" d="M77.978 85.1148H41.2238L0 0H28.7866C33.6589 0 38.1017 2.78113 40.2216 7.15813L77.978 85.1148Z"/><path class="m" d="M114.776 85.1148H78.0214L115.778 7.15807C117.898 2.78109 122.341 0 127.213 0H156L114.776 85.1148Z"/><path class="m" d="M96.3606 123.056L77.9833 161L59.6064 123.056L77.9833 85.1133L96.3606 123.056Z"/></svg><span class="st-tag">Prototype</span></div>
+<h1>Pick a side to start</h1>
+<p>Every screen is clickable. Sponsors run campaigns and book projects; creators build project pages and answer sponsor requests.</p>
+<div class="st-roles">
+<a class="st-role" href="PN-Home.dc.html"><div class="st-who"><span class="st-av sp" aria-hidden="true">OD</span><span><b>Sponsor</b><small>Orion Design</small></span></div><p>Start at Home, open the Art and Design Collaboration campaign, find projects, negotiate and track deliverables.</p><span class="st-go">Start as sponsor<svg class="vz-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span></a>
+<a class="st-role" href="PN-Projects.dc.html"><div class="st-who"><span class="st-av cr" aria-hidden="true">JP</span><span><b>Creator</b><small>Jules Park · Art After Dark</small></span></div><p>Start at Projects, edit your project page and packages, answer sponsor requests and deliver on a sponsorship.</p><span class="st-go">Start as creator<svg class="vz-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span></a>
+</div>
+<section class="st-flows" aria-label="Jump into a flow">
+<h2>Or jump into a flow</h2>
+<div class="st-grid">
+<a class="st-f" href="CG-Find.dc.html"><span class="ic"><svg class="vz-icon" aria-hidden="true"><use href="#i-search"></use></svg></span><span><b>Find and book a project</b><small>Find, wishlist, compare, choose a package</small></span><em>Sponsor</em></a>
+<a class="st-f" href="CG-Negotiate.dc.html"><span class="ic"><svg class="vz-icon" aria-hidden="true"><use href="#i-arrow-left-right"></use></svg></span><span><b>Negotiate a deal</b><small>Counter, accept or decline</small></span><em>Sponsor</em></a>
+<a class="st-f" href="CG-Campaign.dc.html"><span class="ic"><svg class="vz-icon" aria-hidden="true"><use href="#i-layout-dashboard"></use></svg></span><span><b>Run a campaign</b><small>Dashboard, deliverables, tasks, files</small></span><em>Sponsor</em></a>
+<a class="st-f" href="OB-Campaign-FirstTime.dc.html"><span class="ic"><svg class="vz-icon" aria-hidden="true"><use href="#i-target"></use></svg></span><span><b>Create a campaign</b><small>Guided setup, first time</small></span><em>Sponsor</em></a>
+<a class="st-f" href="CR-Requests.dc.html"><span class="ic"><svg class="vz-icon" aria-hidden="true"><use href="#i-mail"></use></svg></span><span><b>Answer a sponsor request</b><small>Review, counter, accept</small></span><em>Creator</em></a>
+<a class="st-f" href="PN-Project-Owner.dc.html"><span class="ic"><svg class="vz-icon" aria-hidden="true"><use href="#i-file-text"></use></svg></span><span><b>Build your project page</b><small>Edit sections and packages</small></span><em>Creator</em></a>
+<a class="st-f" href="CR-Sponsorship-Dashboard.dc.html"><span class="ic"><svg class="vz-icon" aria-hidden="true"><use href="#i-package"></use></svg></span><span><b>Deliver on a sponsorship</b><small>Proof, tasks, files, contract</small></span><em>Creator</em></a>
+<a class="st-f" href="OB-Project-FirstTime.dc.html"><span class="ic"><svg class="vz-icon" aria-hidden="true"><use href="#i-briefcase"></use></svg></span><span><b>Create a project</b><small>Guided setup, first time</small></span><em>Creator</em></a>
+</div>
+</section>
+<p class="st-note">Sample data · Orion Design sponsors Art After Dark by Jules Park · <a href="../index.html" style="color:inherit">Handoff index</a></p>
+</main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  componentDidMount() { document.documentElement.setAttribute('data-theme', 'dark'); if (window.Venzza) window.Venzza.mountIcons(); }
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

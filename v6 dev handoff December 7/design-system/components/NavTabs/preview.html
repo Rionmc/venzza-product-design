@@ -1,0 +1,32 @@
+<!-- @dsCard group="Navigation" height=240 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<p class="g-note" style="margin-bottom:var(--space-6)">Switch between views in the same context. Underline for page-level, pill for compact toggles. Click or use ← / →.</p>
+      <div class="panel">
+        <div class="panel-label">Underline · with counts &amp; a disabled tab</div>
+        <div data-tabs>
+          <div class="vztablist" role="tablist" aria-label="Project">
+            <button class="vztab" role="tab" aria-selected="true" data-tab="o"><svg class="vz-icon sm"><use href="#i-layout-dashboard"/></svg> Overview</button>
+            <button class="vztab" role="tab" aria-selected="false" tabindex="-1" data-tab="a">Activity <span class="tcount">12</span></button>
+            <button class="vztab" role="tab" aria-selected="false" tabindex="-1" data-tab="s">Settings</button>
+            <button class="vztab" role="tab" disabled>Billing</button>
+          </div>
+          <div class="vztabpanel" role="tabpanel" data-panel="o">Deploys, domains, and environment variables for this project.</div>
+          <div class="vztabpanel" role="tabpanel" data-panel="a" hidden>A running log of builds, promotions, and rollbacks.</div>
+          <div class="vztabpanel" role="tabpanel" data-panel="s" hidden>Team access, integrations, and danger-zone actions.</div>
+        </div>
+        <div class="panel-label" style="margin:var(--space-8) 0 var(--space-5)">Pill · compact toggle</div>
+        <div data-tabs>
+          <div class="vztablist pill" role="tablist" aria-label="Range">
+            <button class="vztab" role="tab" aria-selected="true" data-tab="d">Day</button>
+            <button class="vztab" role="tab" aria-selected="false" tabindex="-1" data-tab="w">Week</button>
+            <button class="vztab" role="tab" aria-selected="false" tabindex="-1" data-tab="m">Month</button>
+          </div>
+          <div class="vztabpanel" role="tabpanel" data-panel="d">Showing metrics for today.</div>
+          <div class="vztabpanel" role="tabpanel" data-panel="w" hidden>Showing the last 7 days.</div>
+          <div class="vztabpanel" role="tabpanel" data-panel="m" hidden>Showing the last 30 days.</div>
+        </div>
+      </div>
+
+      <!-- VERTICAL TABS -->
+</div>
+<script>Venzza.mountIcons()</script>

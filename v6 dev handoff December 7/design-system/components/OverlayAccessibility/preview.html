@@ -1,0 +1,33 @@
+<!-- @dsCard group="Dialogs & overlays" height=650 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<div class="panel">
+        <ul style="margin:0;padding-left:18px;color:var(--text-secondary);font-size:14px;line-height:1.85">
+          <li>Dialogs use <code>role="dialog"</code> (or <code>alertdialog</code>) with <code>aria-modal="true"</code> and an <code>aria-labelledby</code> title.</li>
+          <li>Focus moves into the dialog on open, is <b>trapped</b> with Tab / Shift-Tab, and returns to the trigger on close.</li>
+          <li>Every overlay closes with <b>Esc</b>; modals also close on scrim click, and the primary action sits last.</li>
+          <li>Tooltips appear on <b>focus</b> as well as hover, so keyboard users get them too — and never hold the only copy of critical info.</li>
+          <li>Coach marks are dismissible (Skip) and never block the underlying task permanently.</li>
+        <li style="list-style:none;margin:10px 0 4px -18px;font-weight:600;color:var(--text-primary)">v2.1 components</li><li>The full-screen panel and media viewer are <code>role="dialog"</code> with <code>aria-modal="true"</code>; focus moves in on open, stays inside, and returns to the opener on Esc or close.</li><li>The media viewer supports ← → keys and swipe; its count (“2 of 4”) is <code>aria-live="polite"</code>; arrows disable at the ends.</li><li>Video in the viewer starts paused and stops when you move to another item.</li><li>The page underneath doesn’t scroll while a panel or viewer is open.</li></ul>
+      </div>
+
+      <!-- DO / DON'T -->
+      <div class="g-sub">Do / Don't</div>
+      <div class="dodont">
+        <div class="dc do"><div class="dc-h"><svg class="vz-icon"><use href="#i-circle-check"/></svg>Do</div><ul><li>Use a modal for a single, focused task.</li><li>Lead destructive confirms with the danger icon + red action.</li><li>Keep tooltips to a few words.</li><li>Return focus to the trigger on close.</li></ul></div>
+        <div class="dc dont"><div class="dc-h"><svg class="vz-icon"><use href="#i-circle-x"/></svg>Don't</div><ul><li>Stack modals on top of modals.</li><li>Put a form’s only instructions in a tooltip.</li><li>Trap users with no visible way to close.</li><li>Use a dialog where inline UI would do.</li></ul></div>
+      </div>
+
+      <!-- ===== OVERLAY INSTANCES ===== -->
+      
+
+      
+
+      
+
+      
+
+      
+
+      
+</div>
+<script>Venzza.mountIcons()</script>

@@ -1,0 +1,19 @@
+<!-- @dsCard group="Navigation" height=240 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<p class="g-note" style="margin-bottom:var(--space-6)">For settings and longer lists — the label reads naturally and there’s room to grow.</p>
+      <div class="panel">
+        <div class="vvtabs" data-tabs>
+          <div class="vvtablist" role="tablist" aria-orientation="vertical" aria-label="Account settings">
+            <button class="vvtab" role="tab" aria-selected="true" data-tab="p"><svg class="vz-icon sm"><use href="#i-user"/></svg> Profile</button>
+            <button class="vvtab" role="tab" aria-selected="false" tabindex="-1" data-tab="n"><svg class="vz-icon sm"><use href="#i-bell"/></svg> Notifications</button>
+            <button class="vvtab" role="tab" aria-selected="false" tabindex="-1" data-tab="se"><svg class="vz-icon sm"><use href="#i-lock"/></svg> Security</button>
+          </div>
+          <div class="vztabpanel" role="tabpanel" data-panel="p">Your name, avatar, and public profile details.</div>
+          <div class="vztabpanel" role="tabpanel" data-panel="n" hidden>Choose which events email you and how often.</div>
+          <div class="vztabpanel" role="tabpanel" data-panel="se" hidden>Password, two-factor auth, and active sessions.</div>
+        </div>
+      </div>
+
+      <!-- BREADCRUMBS -->
+</div>
+<script>Venzza.mountIcons()</script>

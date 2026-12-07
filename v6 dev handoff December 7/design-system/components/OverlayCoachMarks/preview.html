@@ -1,0 +1,20 @@
+<!-- @dsCard group="Dialogs & overlays" height=240 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<p class="g-note" style="margin-bottom:var(--space-6)">Guided onboarding — spotlight an element and explain it, one step at a time. Press “Start tour”.</p>
+      <div class="panel">
+        <div class="coach-wrap" id="coachDemo">
+          <button class="vz-btn vz-btn--secondary coach-target lit" data-coach="1"><svg class="vz-icon sm"><use href="#i-filter"/></svg> Filters</button>
+          <button class="vz-btn vz-btn--secondary coach-target" data-coach="2"><svg class="vz-icon sm"><use href="#i-download"/></svg> Export</button>
+          <button class="vz-btn vz-btn--primary" id="coachStart">Start tour</button>
+          <div class="coach-card show" id="coachCard" style="left:var(--space-8);top:112px">
+            <span class="coach-step" id="coachStepLbl">Step 1 of 2</span>
+            <h4 id="coachTitle">Filter your view</h4>
+            <p id="coachBody">Narrow results by status, owner, or date.</p>
+            <div class="coach-foot"><button class="vz-btn vz-btn--ghost sm" id="coachSkip">Skip</button><button class="vz-btn vz-btn--primary sm" id="coachNext">Next</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOKENS -->
+</div>
+<script>Venzza.mountIcons()</script>

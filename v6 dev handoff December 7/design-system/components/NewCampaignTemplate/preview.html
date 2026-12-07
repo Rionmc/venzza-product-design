@@ -1,0 +1,48 @@
+<!-- @dsCard group="Templates" height=600 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<p class="g-note" style="margin-bottom:var(--space-6)">The new-campaign flow &mdash; a form-section card beside a document-upload panel with an AI auto-fill callout. Reuses inputs, the date range, the dropzone, and buttons.</p>
+      <div class="tpl">
+        <div class="tpl-head">
+          <div><div class="tpl-htitle" style="flex:none">Create new campaign</div><div style="font-size:13px;color:var(--text-tertiary);margin-top:2px">Set up your campaign details and upload supporting documents.</div></div>
+          <div class="tpl-hactions" style="margin-left:auto"><button class="tpl-back"><svg class="vz-icon"><use href="#i-arrow-left"/></svg> Back to campaigns</button></div>
+        </div>
+        <div class="tpl-body">
+          <div class="tpl-create-grid">
+            <div>
+              <div class="tpl-formcard">
+                <div class="tpl-formcard-h"><h3>Campaign Basics</h3></div>
+                <div class="tpl-formbody">
+                  <div class="vzf"><label class="vzf-label">Campaign name <span class="req">*</span></label><div class="vzf-ctrl"><input placeholder="Enter campaign name" aria-label="Campaign name"></div></div>
+                  <div class="vzf"><label class="vzf-label">Description <span class="req">*</span></label><textarea class="vzf-ctrl" rows="3" style="height:auto;padding:10px 12px;resize:vertical" placeholder="Describe your campaign objectives, target audience, and key messaging&hellip;" aria-label="Description"></textarea></div>
+                  <div class="vzf" data-daterange><label class="vzf-label">Campaign period</label>
+                    <div class="vzrange"><div class="vzf-ctrl"><input type="text" placeholder="Start date" aria-label="Start date" autocomplete="off"></div>
+                    <span class="vzrange-arrow"><svg class="vz-icon sm"><use href="#i-arrow-right"/></svg></span>
+                    <div class="vzf-ctrl"><input type="text" placeholder="End date" aria-label="End date" autocomplete="off"></div>
+                    <button class="vzrange-cal" data-cal-btn type="button" aria-label="Open calendar"><svg class="vz-icon sm"><use href="#i-calendar"/></svg></button></div>
+                  </div>
+                </div>
+                <div class="tpl-formfoot"><button class="vz-btn vz-btn--secondary">Save and keep editing</button><button class="vz-btn vz-btn--primary"><svg class="vz-icon sm"><use href="#i-check"/></svg> Close section to save</button></div>
+              </div>
+              <div><button class="tpl-advanced"><svg class="vz-icon"><use href="#i-chevron-down"/></svg> Show advanced fields</button></div>
+              <button class="vz-btn vz-btn--primary" style="width:100%;margin-top:var(--space-6)">Create campaign</button>
+            </div>
+            <aside>
+              <div class="tpl-card">
+                <h3>Document upload</h3>
+                <p style="margin-bottom:var(--space-5)">Upload media kits, briefs, or any supporting documents. Our AI will analyze them and auto-fill the form fields.</p>
+                <div class="vzup tall" data-upload role="button" tabindex="0" aria-label="Upload documents" style="min-height:150px">
+                  <div class="vzup-ic"><svg class="vz-icon"><use href="#i-upload"/></svg></div>
+                  <div class="vzup-t"><b>Click to upload</b> documents</div>
+                  <div class="vzup-h">PDF, DOC, TXT, images</div>
+                </div>
+                <div class="tpl-ai">
+                  <h5><svg class="vz-icon"><use href="#i-bot"/></svg> AI-powered features</h5>
+                  <ul><li>Auto-extract campaign details from media kits</li><li>Identify sponsoring companies and brand guidelines</li><li>Parse objectives and target audiences</li><li>Extract timeline information from documents</li></ul>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+</div>
+<script>Venzza.mountIcons()</script>

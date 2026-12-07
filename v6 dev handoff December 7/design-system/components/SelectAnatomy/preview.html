@@ -1,0 +1,28 @@
+<!-- @dsCard group="Selects & menus" height=240 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<div class="panel">
+        <div class="anatomy">
+          <div class="fig">
+            <div class="vzpop open" style="pointer-events:none">
+              <button class="vzsel-trigger" style="min-width:200px"><span class="vzsel-value">Team</span><svg class="vz-icon sm vzsel-caret"><use href="#i-chevron-down"/></svg></button>
+              <div class="vzpop-panel" style="position:static;opacity:1;transform:none;margin-top:6px;box-shadow:var(--shadow-2)">
+                <div class="vzopt">Starter</div>
+                <div class="vzopt" aria-selected="true">Team <svg class="vz-icon sm vzopt-check"><use href="#i-check"/></svg></div>
+                <div class="vzopt">Enterprise</div>
+              </div>
+            </div>
+          </div>
+          <ol>
+            <li><b>Trigger</b> — shows the current value; opens the panel.</li>
+            <li><b>Value / placeholder</b> — placeholder greys out until chosen.</li>
+            <li><b>Caret</b> — rotates 180° while open.</li>
+            <li><b>Panel</b> — elevated surface, <code>--shadow-3</code>, on top.</li>
+            <li><b>Option</b> — hover/highlight background from tokens.</li>
+            <li><b>Selected mark</b> — brand-green check on the active option.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- SELECT -->
+</div>
+<script>Venzza.mountIcons()</script>

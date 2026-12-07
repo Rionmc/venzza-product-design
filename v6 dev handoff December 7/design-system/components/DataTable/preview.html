@@ -1,0 +1,33 @@
+<!-- @dsCard group="Data display" height=240 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<p class="g-note" style="margin-bottom:var(--space-6)">Click <b>Project</b>, <b>Environment</b>, or <b>Updated</b> to sort. Use the checkboxes to select rows — the footer tracks the count.</p>
+      <div class="panel">
+        <div class="vzdt-wrap">
+          <table class="vzdt">
+            <thead>
+              <tr>
+                <th class="vzdt-check"><label class="vz-check"><input type="checkbox" data-selectall aria-label="Select all"></label></th>
+                <th><button class="vzdt-sort" data-sort="name">Project <svg class="vz-icon"><use href="#i-chevrons-up-down"/></svg></button></th>
+                <th><button class="vzdt-sort" data-sort="env">Environment <svg class="vz-icon"><use href="#i-chevrons-up-down"/></svg></button></th>
+                <th class="plain">Status</th>
+                <th><button class="vzdt-sort" data-sort="upd">Updated <svg class="vz-icon"><use href="#i-chevrons-up-down"/></svg></button></th>
+                <th class="plain"></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="vzdt-check"><label class="vz-check"><input type="checkbox" data-rowcheck checked aria-label="Select row"></label></td><td class="name">aurora-landing</td><td>Production</td><td><span class="vz-badge vz-badge--success">Live</span></td><td data-val="2">2m ago</td><td><button class="vz-btn vz-btn--ghost" aria-label="Row actions" style="padding:0;width:32px;height:32px"><svg class="vz-icon sm"><use href="#i-ellipsis"/></svg></button></td></tr>
+              <tr><td class="vzdt-check"><label class="vz-check"><input type="checkbox" data-rowcheck aria-label="Select row"></label></td><td class="name">venzza-api</td><td>Preview</td><td><span class="vz-badge vz-badge--warning">Building</span></td><td data-val="5">5m ago</td><td><button class="vz-btn vz-btn--ghost" aria-label="Row actions" style="padding:0;width:32px;height:32px"><svg class="vz-icon sm"><use href="#i-ellipsis"/></svg></button></td></tr>
+              <tr><td class="vzdt-check"><label class="vz-check"><input type="checkbox" data-rowcheck aria-label="Select row"></label></td><td class="name">docs-site</td><td>Production</td><td><span class="vz-badge vz-badge--error">Failed</span></td><td data-val="60">1h ago</td><td><button class="vz-btn vz-btn--ghost" aria-label="Row actions" style="padding:0;width:32px;height:32px"><svg class="vz-icon sm"><use href="#i-ellipsis"/></svg></button></td></tr>
+              <tr><td class="vzdt-check"><label class="vz-check"><input type="checkbox" data-rowcheck aria-label="Select row"></label></td><td class="name">marketing-www</td><td>Production</td><td><span class="vz-badge vz-badge--success">Live</span></td><td data-val="180">3h ago</td><td><button class="vz-btn vz-btn--ghost" aria-label="Row actions" style="padding:0;width:32px;height:32px"><svg class="vz-icon sm"><use href="#i-ellipsis"/></svg></button></td></tr>
+              <tr><td class="vzdt-check"><label class="vz-check"><input type="checkbox" data-rowcheck aria-label="Select row"></label></td><td class="name">staging</td><td>Preview</td><td><span class="vz-badge vz-badge--neutral">Idle</span></td><td data-val="1440">1d ago</td><td><button class="vz-btn vz-btn--ghost" aria-label="Row actions" style="padding:0;width:32px;height:32px"><svg class="vz-icon sm"><use href="#i-ellipsis"/></svg></button></td></tr>
+            </tbody>
+          </table>
+          <div class="vzdt-foot"><span class="vzdt-count">5 rows</span>
+            <div class="vzpage" data-pagination><button aria-label="Previous" disabled><svg class="vz-icon sm"><use href="#i-chevron-left"/></svg></button><button data-page aria-current="page">1</button><button data-page>2</button><button data-page>3</button><button aria-label="Next"><svg class="vz-icon sm"><use href="#i-chevron-right"/></svg></button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LISTS -->
+</div>
+<script>Venzza.mountIcons()</script>

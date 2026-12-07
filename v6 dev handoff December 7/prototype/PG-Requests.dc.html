@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Source · PG-Requests (creator: sponsor requests and negotiation)</title>
+<script src="./resources.js"></script>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/venzza/components/bundle.css">
+<link rel="stylesheet" href="shared/venzza-dark.css">
+<link rel="stylesheet" href="shared/venzza-app.css">
+<link rel="stylesheet" href="shared/cc-concepts.css">
+<link rel="stylesheet" href="shared/dl.css">
+<link rel="stylesheet" href="shared/handoff.css">
+<script src="ds/venzza/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--bg-canvas)}
+a{color:inherit}
+.rq-bar{display:flex;align-items:center;gap:14px;height:72px;padding:0 24px 0 12px}
+.rq-crumb{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text-secondary)}
+.rq-crumb a{text-decoration:none}.rq-crumb a:hover{color:var(--text-primary)}
+.rq-crumb .vz-icon{width:14px;height:14px;color:var(--text-tertiary)}
+.rq-crumb b{color:var(--text-primary);font-weight:600}
+.rq{max-width:1040px;margin:0 auto;padding:16px 32px 80px}
+.rq-hd{display:flex;align-items:flex-end;gap:24px;margin-bottom:28px}
+.rq-hd h1{margin:0 0 8px;font:600 28px/1.15 var(--font-marketing);letter-spacing:-.01em}
+.rq-hd p{margin:0;font-size:14px;color:var(--text-secondary)}
+.rq-tabs{display:flex;gap:4px;margin-bottom:16px}
+.rq-tab{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 12px;border:0;border-radius:var(--radius-md);background:none;color:var(--text-secondary);font:500 13px var(--font-product);cursor:pointer}
+.rq-tab:hover{color:var(--text-primary)}
+.rq-tab[aria-selected="true"]{background:var(--bg-surface-raised);color:var(--text-primary)}
+.rq-tab em{font-style:normal;font-size:11.5px;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:var(--radius-pill);display:inline-grid;place-items:center;background:var(--bg-surface-raised);color:var(--text-secondary)}
+.rq-tab[aria-selected="true"] em{background:var(--neutral-700,#3a3a3a);color:var(--text-primary)}
+.rq-tab em.me{background:var(--cta-default);color:var(--text-on-cta,#141a05)}
+.rq-list{display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:20px;background:var(--bg-surface-deep)}
+.rq-r{display:grid;grid-template-columns:44px minmax(0,1.4fr) minmax(0,1fr) 150px auto;align-items:center;gap:16px;padding:14px 16px;border-radius:14px;background:var(--bg-surface);cursor:pointer;transition:background .12s}
+.rq-r:hover{background:var(--bg-surface-hover,color-mix(in srgb,#fff 4%,var(--bg-surface)))}
+.rq-av{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:13px;font-weight:700;color:#fff}
+.rq-who{display:flex;flex-direction:column;gap:3px;min-width:0}
+.rq-who b{font-size:14.5px;font-weight:600}
+.rq-who small{font-size:12.5px;color:var(--text-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rq-pk{display:flex;flex-direction:column;gap:3px;font-size:13px;color:var(--text-secondary)}
+.rq-pk span{display:flex;align-items:center;gap:7px}
+.rq-pk i{width:8px;height:8px;border-radius:50%}
+.rq-pk b{font-size:15px;color:var(--text-primary);font-weight:650}
+.rq-st{display:flex;flex-direction:column;align-items:flex-start;gap:5px;font-size:12px;color:var(--text-tertiary)}
+.rq-pill{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:var(--radius-pill);background:var(--bg-surface-raised);font-size:12px;font-weight:600;color:var(--text-secondary)}
+.rq-pill i{width:7px;height:7px;border-radius:50%;background:var(--neutral-500,#777)}
+.rq-pill.me{color:var(--text-primary)}.rq-pill.me i{background:var(--warning-400)}
+.rq-pill.ok{color:var(--success-300);background:color-mix(in srgb,var(--success-500) 16%,transparent)}.rq-pill.ok i{background:var(--success-400)}
+.rq-go{white-space:nowrap}
+.rq-empty{padding:40px;text-align:center;font-size:14px;color:var(--text-tertiary)}
+.rq-note{margin:14px 4px 0;font-size:12.5px;color:var(--text-tertiary)}
+.ng .ng-th{display:grid;place-items:center;font-weight:700;color:#fff;font-size:15px}
+.tl-modal.ng{top:50%;transform:translate(-50%,-50%);width:min(1180px,calc(100vw - 48px));max-width:none;height:min(860px,calc(100vh - 48px));max-height:none;padding:0;display:flex;flex-direction:column;overflow:hidden;border:0;background:var(--bg-surface-deep);overscroll-behavior:contain}
+.ng-hd{flex:none;display:flex;align-items:center;gap:16px;padding:24px 28px 20px}
+.ng-th{flex:none;width:52px;height:52px;border-radius:12px;overflow:hidden}
+.ng-th img{width:100%;height:100%;object-fit:cover;display:block}
+.ng-ht{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ng-crumb{font-size:12px;color:var(--text-tertiary)}
+.ng-ht h2{margin:0;font:600 22px/1.2 var(--font-marketing);letter-spacing:-.01em}
+.ng-by{font-size:13px;color:var(--text-secondary)}
+.ng-body{flex:1;min-height:0;display:flex;gap:20px;padding:0 28px 28px}
+.ng-main{flex:1;min-width:0;display:flex;flex-direction:column;border-radius:16px;background:var(--bg-surface);overflow:hidden}
+.ng-tl{flex:1;min-height:0;overflow-y:auto;list-style:none;margin:0;padding:24px;display:flex;flex-direction:column;gap:20px;scrollbar-width:thin}
+.ng-tl>li:first-child{margin-top:auto}
+.ng-e{display:flex;gap:12px;align-items:flex-start;max-width:82%}
+.ng-e.me{flex-direction:row-reverse;align-self:flex-end}
+.ng-e .ng-av{background:color-mix(in srgb,#7FC4AE 22%,var(--bg-surface));color:#9FD8C4}
+.ng-e.me .ng-av{background:color-mix(in srgb,#8FB0EA 22%,var(--bg-surface));color:#B4CBF2}
+.ng-av{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--bg-surface-raised);font-size:11px;font-weight:700;color:var(--text-secondary)}
+.ng-bub{display:flex;flex-direction:column;gap:10px;min-width:0;padding:14px 16px;border-radius:14px;background:var(--bg-surface-raised)}
+.ng-e.me .ng-bub{background:var(--neutral-800,#2a2a2a)}
+.ng-e:not(.me) .ng-bub{border-top-left-radius:4px}
+.ng-e.me .ng-bub{border-top-right-radius:4px}
+.ng-eh{display:flex;align-items:center;gap:8px;font-size:13px}
+.ng-eh small{font-size:12px;color:var(--text-tertiary)}
+.ng-k{font-size:12px;color:var(--text-secondary)}
+.ng-offer{display:grid;grid-template-columns:auto 1fr;align-items:baseline;column-gap:12px;row-gap:2px;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--bg-canvas) 45%,transparent)}
+.ng-op{grid-column:1/-1;font-size:12px;color:var(--text-tertiary)}
+.ng-offer>b{font-size:22px;font-weight:650;letter-spacing:-.01em}
+.ng-offer>small{font-size:12.5px;color:var(--text-secondary)}
+.ng-diff{grid-column:1/-1;list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.ng-diff li{height:24px;display:inline-flex;align-items:center;padding:0 10px;border-radius:var(--radius-pill);background:var(--bg-surface);font-size:12px;color:var(--text-secondary)}
+.ng-note{margin:0;font-size:14px;line-height:1.55;color:var(--text-primary)}
+.ng-say{flex:none;display:flex;gap:10px;align-items:center;padding:14px 16px;box-shadow:inset 0 1px 0 var(--border-subtle)}
+.ng-say input{flex:1;min-width:0;height:40px;padding:0 14px;border:0;border-radius:10px;background:var(--bg-surface-raised);color:var(--text-primary);font:400 14px var(--font-product);outline:none}
+.ng-say input:focus{box-shadow:inset 0 0 0 1px var(--border-strong)}
+.ng-side{flex:none;width:340px;display:flex;flex-direction:column;border-radius:16px;background:var(--bg-surface);overflow:hidden}
+.ng-sc{flex:1;min-height:0;overflow-y:auto;padding:20px;display:flex;flex-direction:column;gap:16px}
+.ng-sth{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.ng-sth small{font-size:12px;color:var(--text-tertiary)}
+.ng-st{display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 11px;border-radius:var(--radius-pill);background:var(--bg-surface-raised);font-size:12.5px;font-weight:600;color:var(--text-secondary)}
+.ng-st i{width:7px;height:7px;border-radius:50%;background:var(--neutral-500,#777)}
+.ng-st.me{color:var(--text-primary)}
+.ng-st.ok{color:var(--success-300);background:color-mix(in srgb,var(--success-500) 16%,transparent)}
+.ng-st.ok i{background:var(--success-400)}
+.ng-done{display:flex;flex-direction:column;align-items:flex-start;gap:6px;font-size:14px}
+.ng-done-ic{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;margin-bottom:4px;background:color-mix(in srgb,var(--success-500) 18%,transparent);color:var(--success-300)}
+.ng-done-ic .vz-icon{width:16px;height:16px}
+.ng-st.me i{background:var(--warning-400,#f5b544)}
+.ng-eyb{font-size:12px;color:var(--text-tertiary)}
+.ng-big{display:flex;flex-direction:column;gap:4px;margin-top:-8px}
+.ng-big>b,.ng-big>b *{font-size:32px!important;font-weight:650;letter-spacing:-.02em;line-height:1.1}
+.ng-big span{font-size:13px;color:var(--text-secondary)}
+.ng-terms{margin:0;display:flex;flex-direction:column;gap:8px}
+.ng-terms>div{display:flex;justify-content:space-between;font-size:13px}
+.ng-terms dt{color:var(--text-tertiary)}
+.ng-terms dd{margin:0;color:var(--text-primary)}
+.ng-blk{display:flex;flex-direction:column;gap:10px;padding-top:16px;box-shadow:inset 0 1px 0 var(--border-subtle)}
+.ng-incs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ng-inc{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary)}
+.ng-inc .vz-icon{width:14px;height:14px;color:var(--text-tertiary);flex:none}
+.ng-inc span{flex:1}
+.ng-inc.ch{color:var(--text-primary)}
+.ng-inc.ch .vz-icon{color:var(--success-400)}
+.ng-inc em{font-style:normal;font-size:11px;font-weight:600;color:var(--success-300);padding:2px 8px;border-radius:var(--radius-pill);background:color-mix(in srgb,var(--success-500) 16%,transparent)}
+.ng-bud{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px;border-radius:12px;background:var(--bg-surface-raised);font-size:13px}
+.ng-bud span{color:var(--text-tertiary)}
+.ng-bud b{font-weight:600}
+.ng-bud p{grid-column:1/-1;margin:0;font-size:12.5px;color:var(--text-secondary)}
+.ng-bud.over b{color:var(--error-300)}
+.ng-acts{flex:none;display:flex;flex-direction:column;gap:10px;padding:16px 20px 20px;box-shadow:inset 0 1px 0 var(--border-subtle)}
+.ng-wide{width:100%;justify-content:center}
+.ng .vz-btn--secondary{border-color:transparent!important;background:var(--bg-surface-raised)}
+.ng .vz-btn--secondary:hover:not(:disabled){background:var(--neutral-700,#3a3a3a)}
+.ng-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ng-2 .vz-btn{justify-content:center}
+.ng-dng{color:var(--error-300)!important;background:var(--bg-surface-raised)!important;border-color:transparent!important;justify-content:center}
+.ng-dng:hover{background:color-mix(in srgb,var(--error-500) 16%,transparent)!important;color:var(--error-200)!important}
+.ng-dngs{background:color-mix(in srgb,var(--error-500) 20%,transparent);color:var(--error-200);border:0}
+.ng-dngs:hover:not(:disabled){background:color-mix(in srgb,var(--error-500) 30%,transparent)}
+.ng-fine{margin:0;font-size:12.5px;line-height:1.5;color:var(--text-tertiary)}
+.ng-form{display:flex;flex-direction:column;gap:10px;font-size:13px}
+.ng-form label,.ng-form>b{font-weight:600;color:var(--text-primary)}
+.ng-money{display:flex;align-items:center;height:44px;padding:0 14px;border-radius:10px;background:var(--bg-surface-raised)}
+.ng-money i{font-style:normal;color:var(--text-tertiary);margin-right:6px;font-size:16px}
+.ng-money input{flex:1;min-width:0;border:0;background:none;outline:none;color:var(--text-primary);font:600 18px var(--font-product)}
+.ng-money:focus-within,.ng-form textarea:focus,.ng-form select:focus{box-shadow:inset 0 0 0 1px var(--border-strong)}
+.ng-form textarea,.ng-form select{width:100%;box-sizing:border-box;padding:10px 12px;border:0;border-radius:10px;background:var(--bg-surface-raised);color:var(--text-primary);font:400 13px/1.5 var(--font-product);outline:none;resize:none}
+.ng-form select{height:40px;padding:0 12px}
+.ng-fa{display:flex;justify-content:flex-end;gap:8px}
+.ng-gap{display:flex;flex-direction:column;gap:14px;padding:14px 14px 12px;border-radius:12px;background:var(--bg-surface-raised)}
+.ng-gap-h{display:flex;justify-content:space-between;align-items:baseline;font-size:13px}
+.ng-gap-h span{color:var(--text-tertiary)}
+.ng-gap-h b{font-weight:600}
+.ng-gap-t{position:relative;height:46px;margin:0 6px}
+.ng-gap-t::before{content:"";position:absolute;left:0;right:0;top:5px;height:2px;border-radius:2px;background:var(--neutral-700,#3a3a3a)}
+.ng-gap-s{position:absolute;top:4px;height:4px;border-radius:4px;background:color-mix(in srgb,var(--warning-400) 55%,transparent)}
+.ng-gm{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;white-space:nowrap}
+.ng-gm i{width:12px;height:12px;box-sizing:border-box;border-radius:50%;margin-bottom:4px;background:var(--text-primary);box-shadow:0 0 0 3px var(--bg-surface-raised)}
+.ng-gm.them i{background:var(--warning-400)}
+.ng-gm.list i{width:2px;height:12px;border-radius:1px;background:var(--text-tertiary);box-shadow:none}
+.ng-gm small{font-size:11px;color:var(--text-tertiary);line-height:1}
+.ng-gm b{font-size:12px;font-weight:600;line-height:1.2}
+.ng-gm.list b{font-weight:500;color:var(--text-secondary)}
+.ng-k{display:inline-flex;align-items:center;gap:5px}
+.ng-k .vz-icon{width:13px;height:13px;color:var(--text-tertiary)}
+.ng-k.k-counter .vz-icon{color:var(--warning-400)}
+.ng-k.k-accept .vz-icon{color:var(--success-400)}
+.ng-qr{flex:none;display:flex;flex-wrap:wrap;gap:6px;padding:12px 16px 0;box-shadow:inset 0 1px 0 var(--border-subtle)}
+.ng-qr+.ng-say{box-shadow:none;padding-top:10px}
+.ng-qr button{height:30px;padding:0 12px;border:0;border-radius:var(--radius-pill);background:var(--bg-surface-raised);color:var(--text-secondary);font:500 12.5px var(--font-product);cursor:pointer;transition:background .12s,color .12s}
+.ng-qr button:hover{background:var(--neutral-700,#3a3a3a);color:var(--text-primary)}
+.ng-qr button:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.tl-modal .cc-ib{border:0!important;padding:0!important;display:grid!important;place-items:center;line-height:0;background:var(--bg-surface-raised);color:var(--text-secondary)}
+.tl-modal .cc-ib:hover{background:var(--neutral-700,#3a3a3a);color:var(--text-primary)}
+.tl-modal .cc-ib .vz-icon{display:block;margin:0!important}
+.tl-modal .cc-ib.sm{width:32px!important;height:32px!important}
+.ng-gm.up{top:auto;bottom:34px;flex-direction:column-reverse}
+.ng-gm.up i{margin:4px 0 0}
+.ng-gap-t:has(.ng-gm.up){margin-top:34px}
+</style>
+</helmet>
+<dc-import name="TopNav" active="projects" bell="rest" hint-size="100%,60px"></dc-import>
+<div class="rq-bar"><a class="vz-backbtn" href="PN-Projects.dc.html" aria-label="Back to Projects"><svg class="vz-icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg><span>Back to Projects</span></a><nav class="rq-crumb" aria-label="Breadcrumb"><a href="PN-Projects.dc.html">Projects</a><svg class="vz-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg><span>Art After Dark</span><svg class="vz-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg><b>Sponsor requests</b></nav></div>
+<main class="rq">
+<header class="rq-hd"><div><h1>Sponsor requests</h1><p>Art After Dark · Sat, Nov 21 · Los Angeles. Brands that want to sponsor this project.</p></div></header>
+<div class="rq-tabs" role="tablist" aria-label="Requests"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" class="rq-tab" role="tab" aria-selected="{{t.on}}" data-v="{{t.v}}" onClick="{{setTab}}">{{t.l}}<em class="{{t.nCls}}">{{t.n}}</em></button></sc-for></div>
+<div class="rq-list"><sc-for list="{{rows}}" as="r" hint-placeholder-count="2"><div class="rq-r" role="button" tabIndex="0" data-id="{{r.id}}" onClick="{{openReq}}" onKeyDown="{{openKey}}"><span class="rq-av" style="{{r.avBg}}" aria-hidden="true">{{r.ini}}</span><span class="rq-who"><b>{{r.brand}}</b><small>{{r.camp}}</small></span><span class="rq-pk"><span><i style="{{r.tone}}"></i>{{r.pk}} package</span><span><b>{{r.price}}</b>{{r.vs}}</span></span><span class="rq-st"><span class="{{r.pillCls}}"><i></i>{{r.st}}</span>{{r.when}}</span><span class="rq-go"><button type="button" class="{{r.btnCls}}" data-id="{{r.id}}" onClick="{{openReq}}">{{r.btn}}</button></span></div></sc-for>
+<sc-if value="{{empty}}" hint-placeholder-val="{{false}}"><p class="rq-empty">Nothing here right now.</p></sc-if></div>
+<p class="rq-note">Brands only see your listed prices and packages. Nothing is binding until you both accept.</p>
+</main>
+
+<sc-if value="{{dlg}}" hint-placeholder-val="{{false}}"><div class="tl-scrim" onClick="{{close}}"></div><div class="tl-modal ng" role="dialog" aria-modal="true" aria-labelledby="ng-h">
+<div class="ng-hd"><span class="ng-th" style="{{ng.avBg}}" aria-hidden="true">{{ng.ini}}</span><div class="ng-ht"><span class="ng-crumb">Art After Dark · Sponsor requests</span><h2 id="ng-h">{{ng.brand}}</h2><span class="ng-by">{{ng.camp}}</span></div><span class="tl-m-sp"></span><button type="button" class="cc-ib sm" aria-label="Close" onClick="{{close}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-x"></use></svg></button></div>
+<div class="ng-body"><section class="ng-main" aria-label="Conversation"><ol class="ng-tl"><sc-for list="{{ng.rows}}" as="e" hint-placeholder-count="2"><li class="{{e.cls}}"><span class="ng-av" aria-hidden="true">{{e.ini}}</span><div class="ng-bub"><div class="ng-eh"><b>{{e.who}}</b><span class="{{e.kCls}}"><svg class="vz-icon" aria-hidden="true"><use href="{{e.kic}}"></use></svg>{{e.kind}}</span><small>{{e.when}}</small></div><sc-if value="{{e.hasPrice}}" hint-placeholder-val="{{true}}"><div class="ng-offer"><span class="ng-op">{{e.pk}}</span><b>{{e.price}}</b><small>{{e.vs}}</small><sc-if value="{{e.hasDiff}}" hint-placeholder-val="{{false}}"><ul class="ng-diff"><sc-for list="{{e.diff}}" as="x" hint-placeholder-count="1"><li>{{x.x}}</li></sc-for></ul></sc-if></div></sc-if><sc-if value="{{e.hasNote}}" hint-placeholder-val="{{true}}"><p class="ng-note">{{e.note}}</p></sc-if></div></li></sc-for></ol>
+<sc-if value="{{ng.qrOn}}" hint-placeholder-val="{{false}}"><div class="ng-qr" role="group" aria-label="Quick replies"><sc-for list="{{ng.qr}}" as="q" hint-placeholder-count="3"><button type="button" data-v="{{q}}" onClick="{{onQr}}">{{q}}</button></sc-for></div></sc-if><div class="ng-say"><input id="ng-say" aria-label="Write a message" placeholder="{{ng.sayPh}}" value="{{ng.say}}" onInput="{{onSay}}" onKeyDown="{{sayKey}}"><button type="button" class="vz-btn vz-btn--secondary sm" disabled="{{ng.noSay}}" onClick="{{send}}">Send</button></div></section>
+<aside class="ng-side" aria-label="Offer"><div class="ng-sc"><div class="ng-sth"><span class="{{ng.stCls}}"><i aria-hidden="true"></i>{{ng.st}}</span><small>{{ng.stSub}}</small></div>
+<span class="ng-eyb">{{ng.pk}}</span><div class="ng-big"><b>{{ng.cur}}</b><span>{{ng.curL}}</span></div>
+<div class="ng-gap"><div class="ng-gap-h"><span>The gap</span><b>{{ng.gapT}}</b></div><div class="ng-gap-t"><span class="ng-gap-s" style="{{ng.gapSeg}}"></span><sc-for list="{{ng.gapMarks}}" as="m" hint-placeholder-count="3"><span class="{{m.cls}}" style="{{m.x}}"><i aria-hidden="true"></i><small>{{m.l}}</small><b>{{m.v}}</b></span></sc-for></div></div>
+<div class="ng-blk"><span class="ng-eyb">Includes</span><ul class="ng-incs"><sc-for list="{{ng.incs}}" as="i" hint-placeholder-count="4"><li class="{{i.cls}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-check"></use></svg><span>{{i.t}}</span><sc-if value="{{i.ch}}" hint-placeholder-val="{{false}}"><em>{{i.tag}}</em></sc-if></li></sc-for></ul></div>
+<div class="ng-bud"><span>Availability</span><b>{{ng.avail}}</b><p>{{ng.availT}}</p></div></div>
+<div class="ng-acts">
+<sc-if value="{{ng.mDone}}" hint-placeholder-val="{{false}}"><div class="ng-done"><span class="ng-done-ic"><svg class="vz-icon" aria-hidden="true"><use href="#i-check"></use></svg></span><b>Request accepted</b><p class="ng-fine">{{ng.doneT}}</p></div><a class="vz-btn vz-btn--primary ng-wide" href="CR-Sponsorship-Dashboard.dc.html">Open the sponsorship</a></sc-if>
+<sc-if value="{{ng.isAcc}}" hint-placeholder-val="{{false}}"><p class="ng-fine">{{ng.accT}}</p><a class="vz-btn vz-btn--primary ng-wide" href="CR-Sponsorship-Dashboard.dc.html">Open the sponsorship</a></sc-if>
+<sc-if value="{{ng.actsTurn}}" hint-placeholder-val="{{true}}"><button type="button" class="vz-btn vz-btn--primary ng-wide" data-m="accept" onClick="{{setMode}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-check"></use></svg>{{ng.acceptL}}</button><div class="ng-2"><button type="button" class="vz-btn vz-btn--secondary" data-m="counter" onClick="{{setMode}}">Counter</button><button type="button" class="vz-btn vz-btn--ghost ng-dng" data-m="decline" onClick="{{setMode}}">Decline</button></div></sc-if>
+<sc-if value="{{ng.actsWait}}" hint-placeholder-val="{{false}}"><p class="ng-fine">{{ng.waitT}}</p><div class="ng-2"><button type="button" class="vz-btn vz-btn--secondary" onClick="{{nudge}}">Nudge</button><button type="button" class="vz-btn vz-btn--ghost ng-dng" data-m="decline" onClick="{{setMode}}">Withdraw</button></div></sc-if>
+<sc-if value="{{ng.mAcc}}" hint-placeholder-val="{{false}}"><div class="ng-form"><b>{{ng.accQ}}</b><p class="ng-fine">{{ng.accQT}}</p><div class="ng-fa"><button type="button" class="vz-btn vz-btn--ghost sm" onClick="{{cancel}}">Cancel</button><button type="button" class="vz-btn vz-btn--primary sm" onClick="{{accept}}">Accept</button></div></div></sc-if>
+<sc-if value="{{ng.mCtr}}" hint-placeholder-val="{{false}}"><div class="ng-form"><label for="ng-cp">Your counter-offer</label><span class="ng-money"><i>$</i><input id="ng-cp" inputmode="numeric" value="{{ng.ctrTxt}}" onInput="{{onCtr}}"></span><p class="ng-fine">{{ng.ctrDelta}}</p><textarea rows="2" aria-label="Note" placeholder="Explain your number (optional)" value="{{ng.note}}" onInput="{{onNote}}"></textarea><div class="ng-fa"><button type="button" class="vz-btn vz-btn--ghost sm" onClick="{{cancel}}">Cancel</button><button type="button" class="vz-btn vz-btn--primary sm" disabled="{{ng.ctrBad}}" onClick="{{counter}}">Send counter-offer</button></div></div></sc-if>
+<sc-if value="{{ng.mDec}}" hint-placeholder-val="{{false}}"><div class="ng-form"><label for="ng-why">{{ng.decQ}}</label><select id="ng-why" value="{{ng.why}}" onChange="{{onWhy}}"><option value="">Choose a reason</option><option>The price doesn’t work</option><option>Fully booked</option><option>Not the right brand fit</option><option>Something else</option></select><textarea rows="2" aria-label="Note" placeholder="Add a note (optional)" value="{{ng.note}}" onInput="{{onNote}}"></textarea><div class="ng-fa"><button type="button" class="vz-btn vz-btn--ghost sm" onClick="{{cancel}}">Cancel</button><button type="button" class="vz-btn ng-dngs sm" disabled="{{ng.noWhy}}" onClick="{{decline}}">{{ng.decB}}</button></div></div></sc-if>
+</div></aside></div>
+</div></sc-if>
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{false}}"><div class="pe-toast" role="status"><svg class="vz-icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>{{toast}}</div></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"tab":{"editor":"enum","options":["new","neg","acc"],"default":"new","section":"State"},"open":{"editor":"string","default":"","section":"State"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  componentDidMount() { document.documentElement.setAttribute('data-theme', 'dark'); if (window.Venzza) window.Venzza.mountIcons(); this.onEsc = (e) => { if (e.key === 'Escape' && (this.state || {}).open !== '') this.setState({ open: '', mode: 'none' }); }; document.addEventListener('keydown', this.onEsc); }
+  componentWillUnmount() { document.removeEventListener('keydown', this.onEsc); clearTimeout(this.tt); }
+  flash(t) { this.setState({ toast: t }); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: '' }), 3600); }
+  renderVals() {
+    const P = this.props, s = this.state || {};
+    const $m = (n) => '$' + Math.round(n).toLocaleString('en-US');
+    const PK = { Bronze: { list: 6000, tone: '#D9A66B', inc: ['Logo on the event poster', '1 social post', 'Brand mention on stage'] }, Silver: { list: 12000, tone: '#6EA8DE', inc: ['Booth in the lifestyle area', '2 Instagram posts', '8 feather flag banners', '15 event tickets'] }, Gold: { list: 20000, tone: '#A18FE6', inc: ['Presenting sponsor', 'Logo on the awards backdrop', '4 Instagram posts', '30 event tickets'] } };
+    const AV = { Bronze: '9 of 10', Silver: '4 of 6', Gold: '1 of 2' };
+    const R0 = [
+      { id: 'r1', brand: 'Northlight Audio', ini: 'NA', bg: 'linear-gradient(140deg,#f59e0b,#b45309)', camp: 'Summer Sound · Mar 1 – May 31', pk: 'Gold', st: 'theirs', when: 'Today',
+        ev: [{ by: 'them', kind: 'request', price: 18000, when: 'Today', diff: ['Instagram posts: 4 → 3'], note: 'We’d love to present the night. Could you do $18,000 with three posts instead of four? We’ll bring our own speakers for the lounge.' }] },
+      { id: 'r2', brand: 'Basecamp Kitchen', ini: 'BK', bg: 'linear-gradient(140deg,#6b7280,#374151)', camp: 'Taste of LA · Nov – Dec', pk: 'Bronze', st: 'theirs', when: '1 day ago',
+        ev: [{ by: 'them', kind: 'request', price: 6000, when: '1 day ago', note: 'Happy with the listed Bronze package. Could the stage mention happen before the awards?' }] },
+      { id: 'r3', brand: 'Pulse Agency', ini: 'PA', bg: 'linear-gradient(140deg,#3b82f6,#1d4ed8)', camp: 'Night Moves · for Pulse Weekender', pk: 'Silver', st: 'mine', when: '2 days ago',
+        ev: [{ by: 'them', kind: 'request', price: 10000, when: '4 days ago', note: 'Interested in Silver for our client. Budget is tight; could you do $10,000?' }, { by: 'me', kind: 'counter', price: 11500, when: '2 days ago', diff: ['Event tickets: 15 → 10'], note: 'We can do $11,500 if we drop to 10 tickets. Everything else stays.' }] },
+      { id: 'r4', brand: 'Orion design', ini: 'OD', bg: 'linear-gradient(140deg,#3E5F94,#2E4470)', camp: 'Art and Design Collaboration', pk: 'Silver', st: 'acc', when: 'Signed Oct 28',
+        ev: [{ by: 'them', kind: 'request', price: 12000, when: 'Oct 24', note: 'We’d like the Event sponsor package as listed. Excited to be part of it.' }, { by: 'me', kind: 'accept', when: 'Oct 28', note: 'Accepted Silver at $12,000. Welcome aboard!' }] }
+    ];
+    const st0 = s.st || {}, ev0 = s.ev || {};
+    const R = R0.map((r) => Object.assign({}, r, { st: st0[r.id] || r.st, ev: ev0[r.id] || r.ev })).filter((r) => r.st !== 'gone');
+    const tab = s.tab || P.tab || 'new';
+    const grp = (r) => (r.st === 'theirs' ? 'new' : r.st === 'mine' ? 'neg' : 'acc');
+    const cnt = (g) => R.filter((r) => grp(r) === g).length;
+    const tabs = [['new', 'Your turn'], ['neg', 'Waiting on them'], ['acc', 'Accepted']].map(([v, l]) => ({ v, l, on: tab === v ? 'true' : 'false', n: String(cnt(v)), nCls: v === 'new' && cnt(v) ? 'me' : '' }));
+    const lastP = (r) => r.ev.filter((e) => e.price).slice(-1)[0] || {};
+    const rows = R.filter((r) => grp(r) === tab).map((r) => { const l = lastP(r), list = PK[r.pk].list, d = (l.price || list) - list;
+      return { id: r.id, brand: r.brand, ini: r.ini, avBg: 'background: ' + r.bg, camp: r.camp, pk: r.pk, tone: 'background: ' + PK[r.pk].tone, price: $m(l.price || list), vs: d === 0 ? ' · listed price' : ' · ' + $m(Math.abs(d)) + (d < 0 ? ' below' : ' above') + ' listed',
+        st: r.st === 'theirs' ? 'Your turn' : r.st === 'mine' ? 'Waiting on them' : 'Accepted', pillCls: 'rq-pill' + (r.st === 'theirs' ? ' me' : r.st === 'acc' ? ' ok' : ''), when: r.when, btn: r.st === 'theirs' ? 'Review request' : r.st === 'mine' ? 'View offer' : 'Open', btnCls: 'vz-btn ' + (r.st === 'theirs' ? 'tl-btn-white' : 'vz-btn--secondary') + ' sm' }; });
+    const openId = s.open !== undefined ? s.open : (P.open || '');
+    const r = R.find((x) => x.id === openId);
+    const mode = s.mode || 'none', done = s.done === openId;
+    const ng = (() => { if (!r) return { rows: [], gapMarks: [], incs: [], qr: [] };
+      const list = PK[r.pk].list, priced = r.ev.filter((e) => e.price), last = priced.slice(-1)[0] || { price: list, by: 'them' }, them = priced.filter((e) => e.by === 'them').slice(-1)[0], mine = priced.filter((e) => e.by === 'me').slice(-1)[0];
+      const turn = r.st === 'theirs' && !done, wait = r.st === 'mine', acc = r.st === 'acc' && !done;
+      const KIND = { request: ['Request', '#i-dollar-sign', 'k-request'], counter: ['Counter-offer', '#i-arrow-left-right', 'k-counter'], message: ['Message', '#i-mail', 'k-message'], accept: ['Accepted', '#i-check-circle', 'k-accept'] };
+      const rowsE = r.ev.map((e) => { const me = e.by === 'me', d = e.price ? e.price - list : 0; return { cls: 'ng-e' + (me ? ' me' : ''), ini: me ? 'JP' : r.ini, who: me ? 'You' : r.brand, kind: KIND[e.kind][0], kic: KIND[e.kind][1], kCls: 'ng-k ' + KIND[e.kind][2], when: e.when, hasPrice: !!e.price, pk: r.pk + ' package', price: e.price ? $m(e.price) : '', vs: e.price ? (d === 0 ? 'Listed price' : $m(Math.abs(d)) + (d < 0 ? ' below' : ' above') + ' your listed ' + $m(list)) : '', hasDiff: !!(e.diff && e.diff.length), diff: (e.diff || []).map((x) => ({ x })), hasNote: !!e.note, note: e.note || '' }; });
+      const pts = [{ k: 'them', l: r.brand.split(' ')[0], v: them ? them.price : null }, { k: 'you', l: 'You', v: mine ? mine.price : null }, { k: 'list', l: 'Listed', v: list }].filter((x) => x.v !== null);
+      const vs = pts.map((x) => x.v), lo0 = Math.min.apply(null, vs), hi0 = Math.max.apply(null, vs), pad = Math.max((hi0 - lo0) * 0.12, hi0 * 0.03), lo = lo0 - pad, hi = hi0 + pad, X = (v) => ((v - lo) / (hi - lo)) * 100;
+      const a = them ? them.price : list, b = mine ? mine.price : list;
+      const chg = priced.filter((e) => e.diff).slice(-1)[0];
+      const incs = PK[r.pk].inc.map((t0) => { const hit = chg && chg.diff.find((c) => t0.toLowerCase().indexOf(c.split(':')[0].toLowerCase().replace(/s$/, '').split(' ').slice(-1)[0]) > -1); return { t: hit ? t0.replace(/^\d+/, hit.split('→')[1].trim()) : t0, ch: !!hit, tag: chg && chg.by === 'me' ? 'Your change' : 'They asked', cls: 'ng-inc' + (hit ? ' ch' : '') }; });
+      const ctrN = s.ctr !== undefined ? s.ctr : Math.round((last.price + list) / 2 / 100) * 100;
+      const first = r.brand.split(' ')[0];
+      return { brand: r.brand, ini: r.ini, avBg: 'background: ' + r.bg, camp: r.camp, rows: rowsE,
+        st: done || r.st === 'acc' ? 'Accepted' : turn ? 'Your turn' : 'Waiting on ' + first, stCls: 'ng-st' + (done || r.st === 'acc' ? ' ok' : turn ? ' me' : ''), stSub: turn ? first + ' sent this ' + String(last.when).toLowerCase() : wait ? 'You countered ' + String(last.when).toLowerCase() : r.when,
+        pk: r.pk + ' package', cur: $m(last.price), curL: done || r.st === 'acc' ? 'Agreed price' : last.by === 'me' ? 'Your counter-offer' : 'Their offer',
+        gapMarks: (() => { const xs = pts.map((x) => X(x.v)); const srt = xs.slice().sort((p, q) => p - q); return pts.map((x, i) => ({ up: srt.indexOf(xs[i]) > 0 && xs[i] - srt[srt.indexOf(xs[i]) - 1] < 26, x0: x })); })().map(({ up, x0: x }) => ({ cls: (up ? 'up ' : '') + 'ng-gm ' + (x.k === 'them' ? 'them' : x.k), x: 'left: ' + X(x.v).toFixed(1) + '%', l: x.l, v: $m(x.v) })), gapSeg: 'left: ' + X(Math.min(a, b)).toFixed(1) + '%; width: ' + Math.abs(X(a) - X(b)).toFixed(1) + '%',
+        gapT: them && mine ? $m(Math.abs(b - a)) + ' apart' : a === list ? 'At your listed price' : $m(Math.abs(a - list)) + (a < list ? ' below' : ' above') + ' listed',
+        incs, avail: AV[r.pk] + ' left', availT: 'Accepting reserves one ' + r.pk + ' package for ' + r.brand + '.',
+        actsTurn: turn && mode === 'none', actsWait: wait && mode === 'none', isAcc: acc, accT: 'Signed ' + r.when.replace('Signed ', '') + '. Deliverables and tasks live in the sponsorship.',
+        mAcc: mode === 'accept', mCtr: mode === 'counter', mDec: mode === 'decline', mDone: done,
+        acceptL: 'Accept ' + $m(last.price), accQ: 'Accept ' + $m(last.price) + ' for ' + r.pk + '?', accQT: 'We’ll send ' + r.brand + ' the contract to sign. It moves to Accepted and its tasks appear in the sponsorship.',
+        doneT: 'Contract sent to ' + r.brand + '. You’ll see their deliverables and tasks as soon as they sign.',
+        ctrTxt: ctrN.toLocaleString('en-US'), ctrBad: !ctrN, ctrDelta: $m(Math.abs(ctrN - list)) + (ctrN < list ? ' below' : ' above') + ' your listed price · ' + $m(Math.abs(ctrN - last.price)) + (ctrN < last.price ? ' under' : ' over') + ' their offer',
+        decQ: turn ? 'Why are you declining?' : 'Why are you withdrawing?', decB: turn ? 'Decline request' : 'Withdraw offer', noWhy: !s.why, why: s.why || '', note: s.note || '',
+        waitT: first + ' has your counter-offer. You’ll get a notification when they reply.',
+        qrOn: mode === 'none' && !done && !acc && !(s.say || '').trim(), qr: turn ? ['Thanks, looking at this now', 'Happy to tailor the package', 'Can we jump on a call?'] : ['Just checking in on this', 'Happy to talk it through on a call', 'Any questions on our offer?'],
+        say: s.say || '', noSay: !(s.say || '').trim(), sayPh: 'Message ' + first };
+    })();
+    const upd = (id, extra) => this.setState(extra);
+    const addEv = (e) => Object.assign({}, ev0, { [openId]: r.ev.concat([Object.assign({ when: 'Just now' }, e)]) });
+    return {
+      tabs, rows, empty: !rows.length, dlg: !!r, ng, hasToast: !!s.toast, toast: s.toast || '',
+      setTab: (e) => this.setState({ tab: e.currentTarget.getAttribute('data-v') }),
+      openReq: (e) => { e.stopPropagation(); this.setState({ open: e.currentTarget.getAttribute('data-id'), mode: 'none', ctr: undefined, note: '', why: '' }); },
+      openKey: (e) => { if (e.key === 'Enter') this.setState({ open: e.currentTarget.getAttribute('data-id'), mode: 'none' }); },
+      close: () => this.setState({ open: '', mode: 'none', done: '' }),
+      setMode: (e) => this.setState({ mode: e.currentTarget.getAttribute('data-m'), note: '', why: '' }), cancel: () => this.setState({ mode: 'none', note: '', why: '', ctr: undefined }),
+      onCtr: (e) => this.setState({ ctr: Number(e.currentTarget.value.replace(/[^0-9]/g, '')) || 0 }), onNote: (e) => this.setState({ note: e.currentTarget.value }), onWhy: (e) => this.setState({ why: e.currentTarget.value }),
+      onSay: (e) => this.setState({ say: e.currentTarget.value }),
+      onQr: (e) => { this.setState({ say: e.currentTarget.getAttribute('data-v') }); setTimeout(() => { const i = document.getElementById('ng-say'); if (i) i.focus(); }, 30); },
+      send: () => { const v = (s.say || '').trim(); if (!v || !r) return; this.setState({ ev: addEv({ by: 'me', kind: 'message', note: v }), say: '' }); },
+      sayKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); const v = (e.currentTarget.value || '').trim(); if (!v || !r) return; this.setState({ ev: addEv({ by: 'me', kind: 'message', note: v }), say: '' }); } },
+      accept: () => { if (!r) return; const l = r.ev.filter((x) => x.price).slice(-1)[0]; this.setState({ ev: addEv({ by: 'me', kind: 'accept', note: 'Accepted ' + r.pk + ' at ' + $m(l.price) + '. Contract is on its way.' }), st: Object.assign({}, st0, { [openId]: 'acc' }), done: openId, mode: 'none' }); },
+      counter: () => { if (!r) return; const n = s.ctr !== undefined ? s.ctr : Number(ng.ctrTxt.replace(/,/g, '')); this.setState({ ev: addEv({ by: 'me', kind: 'counter', price: n, note: (s.note || '').trim() }), st: Object.assign({}, st0, { [openId]: 'mine' }), mode: 'none', note: '', ctr: undefined }); this.flash('Counter-offer sent · ' + $m(n)); },
+      decline: () => { if (!r) return; this.setState({ st: Object.assign({}, st0, { [openId]: 'gone' }), open: '', mode: 'none' }); this.flash(r.st === 'theirs' ? 'Declined · ' + r.brand + ' has been told' : 'Offer withdrawn'); },
+      nudge: () => { if (r) this.flash('Nudge sent to ' + r.brand); }
+    };
+  }
+}
+</script>
+</body>
+</html>

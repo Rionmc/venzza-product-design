@@ -1,0 +1,20 @@
+<!-- @dsCard group="Buttons" height=240 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<div class="panel">
+        <ul style="margin:0;padding-left:18px;color:var(--text-secondary);font-size:14px;line-height:1.85">
+          <li>Use real <code>&lt;button&gt;</code> elements — activatable with both Enter and Space, and reachable by keyboard.</li>
+          <li>Icon-only buttons carry an <code>aria-label</code>; the visible label and its toast/result stay consistent (“Publish” → “Published”).</li>
+          <li>Focus is always visible via the brand ring; never remove the outline without a replacement.</li>
+          <li>Loading buttons set <code>aria-busy="true"</code> and block repeat clicks until the action resolves.</li>
+          <li>Every button — including small — meets a 44px hit target.</li>
+        </ul>
+      </div>
+
+      <!-- DO / DON'T -->
+      <div class="g-sub">Do / Don't</div>
+      <div class="dodont">
+        <div class="dc do"><div class="dc-h"><svg class="vz-icon"><use href="#i-circle-check"/></svg>Do</div><ul><li>Keep one primary action per view.</li><li>Label with a verb + object (“Save changes”).</li><li>Style destructive actions distinctly.</li><li>Show a loading state for async actions.</li></ul></div>
+        <div class="dc dont"><div class="dc-h"><svg class="vz-icon"><use href="#i-circle-x"/></svg>Don't</div><ul><li>Stack multiple primaries competing for attention.</li><li>Use vague labels like “OK” or “Submit”.</li><li>Signal “destructive” with color alone.</li><li>Disable a button without explaining why.</li></ul></div>
+      </div>
+</div>
+<script>Venzza.mountIcons()</script>

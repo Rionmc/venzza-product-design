@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Source · PG-Home</title>
+<script src="./resources.js"></script>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/venzza/components/bundle.css">
+<link rel="stylesheet" href="shared/venzza-dark.css">
+<link rel="stylesheet" href="shared/venzza-app.css">
+<link rel="stylesheet" href="shared/handoff.css">
+<script src="ds/venzza/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+html{scrollbar-gutter:stable}
+body{margin:0;background:var(--bg-canvas)}
+.hm{max-width:1080px;margin:0 auto;padding:56px 32px 80px;font-family:var(--font-product);color:var(--text-primary)}
+.hm a{text-decoration:none}.hm a:not(.vz-btn){color:inherit}
+.hm-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:44px}
+.hm-hd h1{margin:0;font-family:var(--font-marketing);font-size:32px;font-weight:650;letter-spacing:-.02em;text-wrap:balance}
+.hm-hd p{margin:8px 0 0;font-size:15px;color:var(--text-secondary);text-wrap:pretty}
+.hm-new{display:flex;gap:8px;flex:none}
+.hm-sec{margin-bottom:44px}
+.hm-sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px}
+.hm-sh h2{margin:0;font-size:16px;font-weight:650;display:flex;align-items:center;gap:8px}
+.hm-sh h2 small{font-size:12px;font-weight:600;min-width:20px;height:20px;padding:0 6px;border-radius:999px;display:inline-grid;place-items:center;background:color-mix(in srgb,var(--status-warning-solid,#e0a43a) 18%,transparent);color:var(--status-warning-text,#f0c070)}
+.hm-sh a{font-size:13px;color:var(--text-tertiary);display:inline-flex;align-items:center;gap:6px}.hm-sh a:hover{color:var(--text-primary)}
+.hm-sh a .vz-icon{width:14px;height:14px}
+/* needs attention */
+.hm-att{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.hm-ac{display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:18px;background:var(--bg-surface-deep)}
+.hm-ac-top{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--text-tertiary);min-width:0}
+.hm-av{width:32px;height:32px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:11.5px;font-weight:700;color:#fff}
+.hm-ac-top>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hm-ac p{margin:0;font-size:14px;line-height:1.5;color:var(--text-secondary);flex:1}
+.hm-ac p b{color:var(--text-primary);font-weight:600}
+.hm-ac .vz-btn{align-self:flex-start}
+/* work */
+.hm-work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hm-box{padding:8px;border-radius:18px;background:var(--bg-surface-deep)}
+.hm-bh{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 10px}
+.hm-bh h3{margin:0;font-size:15px;font-weight:650;display:flex;align-items:center;gap:10px}
+.hm-bh h3 i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--bg-surface);color:var(--text-secondary)}
+.hm-bh h3 i .vz-icon{width:15px;height:15px}
+.hm-bh h3 em{font-style:normal;font-size:12.5px;font-weight:500;color:var(--text-tertiary)}
+.hm-bh a{font-size:13px;color:var(--text-tertiary);display:inline-flex;align-items:center;gap:6px}.hm-bh a:hover{color:var(--text-primary)}.hm-bh a .vz-icon{width:14px;height:14px}
+.hm-row{display:flex;align-items:center;gap:14px;padding:12px;border-radius:12px;transition:background .15s}
+.hm-row:hover{background:var(--bg-surface)}
+.hm-th{width:44px;height:44px;border-radius:10px;flex:none}
+.hm-rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.hm-rt b{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hm-rm{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-tertiary);min-width:0;white-space:nowrap}
+.hm-st{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:999px;background:var(--bg-surface);color:var(--text-secondary);font-size:12px;font-weight:600;flex:none}
+.hm-st i{width:7px;height:7px;border-radius:50%;background:var(--neutral-500)}
+.hm-st.ok i{background:var(--status-success-text,#7ddc9b)}.hm-st.ready i{background:#7E9FD6}.hm-st.draft i{background:none;box-shadow:inset 0 0 0 1.5px var(--neutral-400)}
+.hm-pend{color:var(--status-warning-text,#f0c070)}
+.hm-go{flex:none;font-size:13px;font-weight:600;color:var(--text-secondary);display:inline-flex;align-items:center;gap:4px}
+.hm-row:hover .hm-go{color:var(--text-primary)}
+.hm-go .vz-icon{width:14px;height:14px}
+.hm-calm{display:flex;align-items:center;gap:10px;margin:0 0 44px;padding:14px 18px;border-radius:14px;background:var(--bg-surface-deep);font-size:13.5px;color:var(--text-secondary)}
+.hm-calm .vz-icon{width:16px;height:16px;color:var(--status-success-text,#7ddc9b)}
+/* empty state */
+.hm-first{max-width:880px;margin:0 auto;text-align:center;padding-top:40px}
+.hm-first h1{margin:0;font-family:var(--font-marketing);font-size:40px;font-weight:650;letter-spacing:-.025em}
+.hm-first>p{margin:12px auto 0;max-width:560px;font-size:16px;line-height:1.6;color:var(--text-secondary);text-wrap:pretty}
+.hm-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:44px;text-align:left}
+.hm-path{position:relative;overflow:hidden;isolation:isolate;display:flex;flex-direction:column;padding:28px;border-radius:22px;background:var(--bg-surface-deep);transition:background .2s}
+.hm-path::before{content:'';position:absolute;inset:-30%;z-index:-1;background:radial-gradient(55% 50% at 20% 18%,color-mix(in srgb,var(--hc) 16%,transparent),transparent 70%);transition:transform .9s cubic-bezier(.2,.7,.2,1),opacity .9s;opacity:.8}
+.hm-path:hover::before{transform:translate(8%,6%) scale(1.1);opacity:1}
+.hm-path:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.hm-path.c{--hc:var(--data-blue,#7E9FD6)}.hm-path.p{--hc:var(--data-sage,#6FB09A)}
+.hm-pi{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:color-mix(in srgb,var(--hc) 16%,transparent);color:var(--hc);margin-bottom:28px}
+.hm-pi .vz-icon{width:20px;height:20px}
+.hm-pk{font-size:12px;font-weight:600;color:var(--text-tertiary);margin-bottom:6px}
+.hm-path h2{margin:0;font-size:21px;font-weight:650;letter-spacing:-.01em}
+.hm-path p{margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--text-secondary);flex:1}
+.hm-pf{display:flex;align-items:center;justify-content:space-between;margin-top:28px}
+.hm-pf small{font-size:12.5px;color:var(--text-tertiary);display:inline-flex;align-items:center;gap:6px}
+.hm-pf small .vz-icon{width:13px;height:13px}
+.hm-pf span.vz-btn{pointer-events:none}
+.hm-alt{margin-top:36px;font-size:13.5px;color:var(--text-tertiary)}
+.hm-alt a{color:var(--text-secondary);display:inline-flex;align-items:center;gap:5px;margin-left:6px}.hm-alt a:hover{color:var(--text-primary)}.hm-alt .vz-icon{width:13px;height:13px}
+@media (prefers-reduced-motion:reduce){.hm-path::before{transition:none}}
+@media (max-width:900px){.hm-att,.hm-work,.hm-paths{grid-template-columns:1fr}.hm-hd{flex-direction:column;align-items:flex-start}}
+</style>
+</helmet>
+<dc-import name="TopNav" flow-links="true" active="home" bell="rest" brand="lockup" brand-tone="white" brand-size="24" nav-layout="centered" search-mode="takeover" header-width="fluid" tone="raised" account="avatar" hint-size="100%,60px"></dc-import>
+
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{false}}">
+<main class="hm"><div class="hm-first">
+<h1>Welcome to Venzza</h1>
+<p>Create a campaign to find projects for your brand, or a project to attract sponsors. You can always do both.</p>
+<div class="hm-paths">
+<a class="hm-path c" href="OB-Campaign-FirstTime.dc.html" aria-label="Create a campaign, guided, 5 steps"><span class="hm-pi"><svg class="vz-icon" aria-hidden="true"><use href="#i-target"></use></svg></span><span class="hm-pk">For brands and sponsors</span><h2>Create a campaign</h2><p>Set your goals, audience and budget. Venzza matches you with projects that fit.</p><span class="hm-pf"><small><svg class="vz-icon" aria-hidden="true"><use href="#i-clock"></use></svg>5 steps · about 4 min</small><span class="vz-btn vz-btn--primary sm">Start<svg class="vz-icon sm" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span></span></a>
+<a class="hm-path p" href="OB-Project-FirstTime.dc.html" aria-label="Create a project, guided, 4 steps"><span class="hm-pi"><svg class="vz-icon" aria-hidden="true"><use href="#i-briefcase"></use></svg></span><span class="hm-pk">For creators and organizers</span><h2>Create a project</h2><p>Show your work, reach and audience so the right sponsors can find you.</p><span class="hm-pf"><small><svg class="vz-icon" aria-hidden="true"><use href="#i-clock"></use></svg>4 steps · about 3 min</small><span class="vz-btn vz-btn--primary sm">Start<svg class="vz-icon sm" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span></span></a>
+</div>
+<div class="hm-alt">Not ready yet?<a href="#" title="Marketplace (outside this file)">Explore the marketplace<svg class="vz-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
+</div></main>
+</sc-if>
+
+<sc-if value="{{isFull}}" hint-placeholder-val="{{true}}">
+<main class="hm">
+<div class="hm-hd"><div><h1>Welcome back, Orion</h1><p>{{sub}}</p></div><div class="hm-new"><a class="vz-btn vz-btn--secondary sm" href="OB-Campaign-FirstTime.dc.html"><svg class="vz-icon sm" aria-hidden="true"><use href="#i-plus"></use></svg>New campaign</a><a class="vz-btn vz-btn--secondary sm" href="OB-Project-FirstTime.dc.html"><svg class="vz-icon sm" aria-hidden="true"><use href="#i-plus"></use></svg>New project</a></div></div>
+
+<sc-if value="{{hasAtt}}" hint-placeholder-val="{{true}}"><section class="hm-sec" aria-labelledby="hm-att-h"><div class="hm-sh"><h2 id="hm-att-h">Needs your attention <small>{{attN}}</small></h2><a href="CG-Deals.dc.html">All negotiations<svg class="vz-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
+<div class="hm-att"><sc-for list="{{att}}" as="a" hint-placeholder-count="3"><article class="hm-ac"><div class="hm-ac-top"><span class="hm-av" style="background: {{a.c}}">{{a.i}}</span><span>{{a.where}} · {{a.when}}</span></div><p>{{a.pre}}<b>{{a.who}}</b>{{a.mid}}<b>{{a.what}}</b>{{a.post}}</p><a class="{{a.btnCls}}" href="{{a.href}}">{{a.btn}}</a></article></sc-for></div></section></sc-if>
+
+<sc-if value="{{noAtt}}" hint-placeholder-val="{{false}}"><p class="hm-calm"><svg class="vz-icon" aria-hidden="true"><use href="#i-circle-check"></use></svg>You’re all caught up. Nothing needs your attention right now.</p></sc-if>
+
+<section class="hm-work" aria-label="Your work">
+<sc-if value="{{hasCamps}}" hint-placeholder-val="{{true}}"><div class="hm-box"><div class="hm-bh"><h3><i><svg class="vz-icon" aria-hidden="true"><use href="#i-target"></use></svg></i>Campaigns <em>{{campN}}</em></h3><a href="CP-Campaigns.dc.html">View all<svg class="vz-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
+<sc-for list="{{camps}}" as="r" hint-placeholder-count="3"><a class="hm-row" href="{{r.href}}"><span class="hm-th" style="background: {{r.bg}}"></span><span class="hm-rt"><b>{{r.n}}</b><span class="hm-rm"><span class="{{r.stCls}}"><i></i>{{r.st}}</span><span>{{r.meta}}</span></span></span><span class="hm-go">{{r.go}}<svg class="vz-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></span></a></sc-for></div></sc-if>
+<sc-if value="{{hasProjs}}" hint-placeholder-val="{{true}}"><div class="hm-box"><div class="hm-bh"><h3><i><svg class="vz-icon" aria-hidden="true"><use href="#i-briefcase"></use></svg></i>Projects <em>{{projN}}</em></h3><a href="PN-Projects.dc.html">View all<svg class="vz-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
+<sc-for list="{{projs}}" as="r" hint-placeholder-count="3"><a class="hm-row" href="{{r.href}}"><span class="hm-th" style="background: {{r.bg}}"></span><span class="hm-rt"><b>{{r.n}}</b><span class="hm-rm"><span class="{{r.stCls}}"><i></i>{{r.st}}</span><span class="{{r.metaCls}}">{{r.meta}}</span></span></span><span class="hm-go">{{r.go}}<svg class="vz-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></span></a></sc-for></div></sc-if>
+</section>
+</main>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"state":{"editor":"enum","options":["empty","active","attention"],"default":"attention","section":"State"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+  componentDidMount() { document.documentElement.setAttribute('data-theme', 'dark'); document.documentElement.classList.add('vz-color'); if (window.Venzza) window.Venzza.mountIcons(); }
+  renderVals() {
+    const st = this.props.state || 'attention';
+    const ATT = [
+      { i: 'PA', c: '#5b6ee1', where: 'Aurora Field Sessions', when: '12m ago', pre: '', who: 'Pulse Agency', mid: ' countered your Supporter package at ', what: '$18,000', post: '.', btn: 'Review offer', href: 'CG-Deals.dc.html', btnCls: 'vz-btn vz-btn--primary sm' },
+      { i: 'MO', c: '#8a6bd1', where: 'Desert Vibes Festival 2026', when: '40m ago', pre: '', who: 'Maya Okonkwo', mid: ' replied to your offer with ', what: '$12,000 for 3 posts', post: '.', btn: 'Reply', href: 'CG-Deals.dc.html', btnCls: 'vz-btn vz-btn--secondary sm' },
+      { i: 'BK', c: '#c0455e', where: 'Aurora Field Sessions', when: '2h ago', pre: '', who: 'Basecamp Kitchen', mid: '’s offer expires in ', what: '2 days', post: '.', btn: 'Respond', href: 'CG-Deals.dc.html', btnCls: 'vz-btn vz-btn--secondary sm' }
+    ];
+    const CAMPS = [
+      { n: 'Desert Vibes Festival 2026', st: 'Active', stCls: 'hm-st ok', meta: '3 in wishlist · 1 in negotiation', go: 'Open', href: 'CG-Campaign.dc.html', bg: 'linear-gradient(140deg,#6b2d6b,#c0455e)' },
+      { n: 'Trail Shoe Launch', st: 'Active', stCls: 'hm-st ok', meta: 'Matching projects', go: 'Open', href: 'CG-Campaign.dc.html', bg: 'linear-gradient(140deg,#1e6b5c,#2a9d8f)' },
+      { n: 'Summer Launch 2027', st: 'Draft', stCls: 'hm-st draft', meta: 'Step 2 of 4', go: 'Continue setup', href: 'OB-Campaign-Returning.dc.html', bg: 'linear-gradient(140deg,#1f4e79,#2a9d8f)' }
+    ];
+    const PROJS = [
+      { n: 'Sahara Sound Festival 2027', st: 'Published', stCls: 'hm-st ok', meta: '3 edits pending', metaCls: 'hm-pend', go: 'Review & publish', href: 'PN-Project-AsSponsor.dc.html', bg: 'linear-gradient(140deg,#a0522d,#e8a87c)' },
+      { n: 'Summer Bass Series', st: 'Ready', stCls: 'hm-st ready', meta: 'Ready to publish', metaCls: '', go: 'Publish', href: 'PN-Project-Owner.dc.html', bg: 'linear-gradient(140deg,#1f4e79,#2a9d8f)' },
+      { n: 'Alpine Light Installation', st: 'Draft', stCls: 'hm-st draft', meta: '3 of 5 sections done', metaCls: '', go: 'Continue setup', href: 'PN-Overview.dc.html', bg: 'linear-gradient(140deg,#1e6b5c,#4a3f8c)' }
+    ];
+    const active = st === 'active';
+    const camps = active ? CAMPS.slice(2) : CAMPS, projs = active ? [Object.assign({}, PROJS[0], { meta: 'Live · 1,240 page views this month', metaCls: '', go: 'View page', href: 'PN-Project-Owner.dc.html' })] : PROJS;
+    return {
+      isEmpty: st === 'empty', isFull: st !== 'empty',
+      hasAtt: st === 'attention', noAtt: active, att: ATT, attN: String(ATT.length),
+      sub: st === 'attention' ? '3 things need you today. Everything else is on track.' : 'Here’s where your campaigns and projects stand.',
+      hasCamps: camps.length > 0, camps, campN: String(camps.length),
+      hasProjs: projs.length > 0, projs, projN: String(projs.length)
+    };
+  }
+}
+</script>
+</body>
+</html>

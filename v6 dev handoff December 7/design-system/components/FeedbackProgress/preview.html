@@ -1,0 +1,30 @@
+<!-- @dsCard group="Feedback & status" height=240 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<p class="g-note" style="margin-bottom:var(--space-6)">Show how far along something is &mdash; an upload, a multi-step form, an overall completion. Linear for inline and in-row; the ring for a compact, glanceable percent. Determinate whenever you know the total; indeterminate only when you truly don&rsquo;t.</p>
+      <div class="panel">
+        <div class="panel-label">Linear &middot; determinate</div>
+        <div style="display:flex;flex-direction:column;gap:var(--space-5)">
+          <div class="vzprog"><div class="vzprog-top"><span>Uploading assets</span><span class="val">62%</span></div><div class="vzprog-track"><div class="vzprog-fill" style="width:62%"></div></div></div>
+          <div class="vzprog"><div class="vzprog-top"><span>Small</span><span class="val">30%</span></div><div class="vzprog-track sm"><div class="vzprog-fill" style="width:30%"></div></div></div>
+          <div class="vzprog"><div class="vzprog-top"><span>Large</span><span class="val">85%</span></div><div class="vzprog-track lg"><div class="vzprog-fill" style="width:85%"></div></div></div>
+        </div>
+        <div class="panel-label" style="margin:var(--space-8) 0 var(--space-5)">Status variants</div>
+        <div style="display:flex;flex-direction:column;gap:var(--space-5)">
+          <div class="vzprog"><div class="vzprog-top"><span>Complete</span><span class="val">100%</span></div><div class="vzprog-track"><div class="vzprog-fill success" style="width:100%"></div></div></div>
+          <div class="vzprog"><div class="vzprog-top"><span>Approaching limit</span><span class="val">80%</span></div><div class="vzprog-track"><div class="vzprog-fill warning" style="width:80%"></div></div></div>
+          <div class="vzprog"><div class="vzprog-top"><span>Over budget</span><span class="val">96%</span></div><div class="vzprog-track"><div class="vzprog-fill error" style="width:96%"></div></div></div>
+        </div>
+        <div class="panel-label" style="margin:var(--space-8) 0 var(--space-5)">Indeterminate</div>
+        <div class="vzprog"><div class="vzprog-track indet"><div class="vzprog-fill"></div></div></div>
+        <div class="panel-label" style="margin:var(--space-8) 0 var(--space-5)">Ring</div>
+        <div class="demo-row" style="align-items:center;gap:var(--space-8)">
+          <div class="vzring sm"><svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15.915"/><circle class="fg" cx="18" cy="18" r="15.915" stroke-dasharray="100" stroke-dashoffset="75"/></svg><span class="lbl">25%</span></div>
+          <div class="vzring "><svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15.915"/><circle class="fg" cx="18" cy="18" r="15.915" stroke-dasharray="100" stroke-dashoffset="28"/></svg><span class="lbl">72%</span></div>
+          <div class="vzring lg"><svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15.915"/><circle class="fg" cx="18" cy="18" r="15.915" stroke-dasharray="100" stroke-dashoffset="50"/></svg><span class="lbl">50%</span></div>
+          <div class="vzring  done"><svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15.915"/><circle class="fg" cx="18" cy="18" r="15.915" stroke-dasharray="100" stroke-dashoffset="0"/></svg><span class="lbl"><svg class="vz-icon"><use href="#i-check"/></svg></span></div>
+        </div>
+      </div>
+
+      <!-- TOKENS -->
+</div>
+<script>Venzza.mountIcons()</script>

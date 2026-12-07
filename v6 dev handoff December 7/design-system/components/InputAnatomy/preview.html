@@ -1,0 +1,27 @@
+<!-- @dsCard group="Forms & inputs" height=240 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<div class="panel">
+        <div class="anatomy">
+          <div class="fig">
+            <div class="vzf" style="max-width:320px">
+              <label class="vzf-label">Billing email <span class="req">*</span></label>
+              <div class="vzf-ctrl s-focus"><svg class="vz-icon sm"><use href="#i-mail"/></svg><input value="orion@venzza.app" readonly tabindex="-1"><svg class="vz-icon sm s-ic-success"><use href="#i-circle-check-fill"/></svg></div>
+              <div class="vzf-hint">We only use this for receipts.</div>
+            </div>
+          </div>
+          <ol>
+            <li><b>Label</b> — always visible; names what the field holds.</li>
+            <li><b>Required marker</b> — or an “optional” tag; never leave it ambiguous.</li>
+            <li><b>Container</b> — surface, border, and radius from tokens.</li>
+            <li><b>Leading icon</b> — optional; clarifies the field’s purpose.</li>
+            <li><b>Value / placeholder</b> — placeholder is an example, not the label.</li>
+            <li><b>Trailing slot</b> — status icon, clear, reveal, or steppers.</li>
+            <li><b>Focus ring</b> — brand-green, 2px + halo, on <code>:focus-visible</code>.</li>
+            <li><b>Helper / error text</b> — guidance below, tied via <code>aria-describedby</code>.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- VARIANTS -->
+</div>
+<script>Venzza.mountIcons()</script>

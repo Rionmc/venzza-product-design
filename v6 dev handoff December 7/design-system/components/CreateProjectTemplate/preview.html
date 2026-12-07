@@ -1,0 +1,31 @@
+<!-- @dsCard group="Templates" height=600 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<p class="g-note" style="margin-bottom:var(--space-6)">The full-screen entry point &mdash; no modal, no checklist. Fill Project Basics to get started, watch Project Strength climb, then Continue into the project, where each remaining section is filled in inline, card by card.</p>
+      <div class="tpl">
+        <div class="tpl-createhead">
+          <div class="tpl-createhead-t"><h3>Create New Project</h3><p>Build your sponsorship opportunity with our guided creation tool.</p></div>
+          <button class="vz-btn vz-btn--secondary sm"><svg class="vz-icon sm"><use href="#i-arrow-left"/></svg> Back to Projects</button>
+        </div>
+        <div class="tpl-createbody">
+          <div class="vzstrength"><div class="vzstrength-top"><span class="vzstrength-lbl">Project Strength</span><span class="vzstrength-pct">0%</span></div><div class="vzstrength-track"><div class="vzstrength-fill" style="width:0%"></div></div><div class="vzstrength-hint">Just getting started &mdash; 0 of 8 sections filled</div></div>
+          <button class="vzdisclose" type="button" aria-expanded="false"><span class="vzdisclose-l"><svg class="vz-icon"><use href="#i-file-text"/></svg> Import from Document <span class="vzdisclose-sub">Auto-fill Basics from a deck or brief</span></span><svg class="vz-icon vzdisclose-chev"><use href="#i-chevron-down"/></svg></button>
+          <div class="tpl-formcard">
+            <div class="tpl-formcard-h"><h3>Project Basics</h3><p>The essentials sponsors see first.</p></div>
+            <div class="tpl-formbody">
+              <div class="vzf"><label class="vzf-label">Project image</label><div class="vzup tall" data-upload role="button" tabindex="0" aria-label="Upload project image"><div class="vzup-ic"><svg class="vz-icon"><use href="#i-image"/></svg></div><div class="vzup-t"><b>Click to upload</b> or drag &amp; drop</div><div class="vzup-h">Recommended 1200&times;600px or larger</div></div></div>
+              <div class="vzf"><label class="vzf-label">Project title <span class="req">*</span></label><div class="vzf-ctrl"><input value="" placeholder="e.g., Palmeiras Match Day Experience" aria-label="Project title"></div></div>
+              <div class="tpl-row2"><div class="vzf"><label class="vzf-label">Primary category <span class="req">*</span></label><div class="vzpop" data-kind="select"><button class="vzpop-trigger vzsel-trigger" aria-haspopup="listbox" aria-expanded="false"><span class="vzsel-value vzsel-placeholder">Select a category</span><svg class="vz-icon sm vzsel-caret"><use href="#i-chevron-down"/></svg></button><div class="vzpop-panel" role="listbox"><div class="vzopt" role="option" aria-selected="false" data-label="Music Festival">Music Festival <svg class="vz-icon sm vzopt-check"><use href="#i-check"/></svg></div><div class="vzopt" role="option" aria-selected="false" data-label="Conference">Conference <svg class="vz-icon sm vzopt-check"><use href="#i-check"/></svg></div><div class="vzopt" role="option" aria-selected="false" data-label="Sports">Sports <svg class="vz-icon sm vzopt-check"><use href="#i-check"/></svg></div><div class="vzopt" role="option" aria-selected="false" data-label="Cultural">Cultural <svg class="vz-icon sm vzopt-check"><use href="#i-check"/></svg></div></div></div></div><div class="vzf"><label class="vzf-label">Primary location <span class="req">*</span></label><div class="vzf-ctrl"><svg class="vz-icon sm"><use href="#i-map-pin"/></svg><input value="" placeholder="City, State &mdash; helps sponsors find you" aria-label="Primary location"></div></div></div>
+              <div class="tpl-switchrow"><label class="vz-switch"><input type="checkbox"><span class="track"></span></label><span class="lbl">Recurring project</span></div>
+              <div class="vzf" data-daterange><label class="vzf-label">Project period</label><div class="vzrange"><div class="vzf-ctrl"><input type="text" value="" placeholder="Start" aria-label="Start date" autocomplete="off"></div><span class="vzrange-arrow"><svg class="vz-icon sm"><use href="#i-arrow-right"/></svg></span><div class="vzf-ctrl"><input type="text" value="" placeholder="End" aria-label="End date" autocomplete="off"></div><button class="vzrange-cal" data-cal-btn type="button" aria-label="Open calendar"><svg class="vz-icon sm"><use href="#i-calendar"/></svg></button></div></div>
+              <div class="vzf"><label class="vzf-label">Hero tagline</label><div class="vzf-ctrl"><input placeholder="A punchy one-line sponsor pitch" aria-label="Hero tagline"></div><div class="vzf-hint">Shown near the project tags on sponsor-facing pages.</div></div>
+              <div class="vzf"><label class="vzf-label">Description <span class="req">*</span></label><textarea class="vzf-ctrl" rows="3" style="height:auto;padding:10px 12px;resize:vertical" placeholder="Describe the opportunity sponsors are buying into." aria-label="Description"></textarea></div>
+            </div>
+            <div class="tpl-formfoot">
+              <button class="vz-btn vz-btn--ghost">Save draft &amp; exit</button>
+              <button class="vz-btn vz-btn--primary">Continue <svg class="vz-icon sm"><use href="#i-arrow-right"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+</div>
+<script>Venzza.mountIcons()</script>

@@ -1,0 +1,25 @@
+<!-- @dsCard group="Navigation" height=240 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<p class="g-note" style="margin-bottom:var(--space-6)">Show the path and let people jump back up it. Collapse the middle when it gets long.</p>
+      <div class="panel" style="display:flex;flex-direction:column;gap:var(--space-6)">
+        <nav class="vzcrumb" aria-label="Breadcrumb">
+          <a href="#nav-crumb"><svg class="vz-icon sm"><use href="#i-home"/></svg> Home</a>
+          <span class="sep"><svg class="vz-icon"><use href="#i-chevron-right"/></svg></span>
+          <a href="#nav-crumb">Projects</a>
+          <span class="sep"><svg class="vz-icon"><use href="#i-chevron-right"/></svg></span>
+          <a href="#nav-crumb">aurora-landing</a>
+          <span class="sep"><svg class="vz-icon"><use href="#i-chevron-right"/></svg></span>
+          <span class="current" aria-current="page">Settings</span>
+        </nav>
+        <nav class="vzcrumb" aria-label="Breadcrumb (collapsed)">
+          <a href="#nav-crumb"><svg class="vz-icon sm"><use href="#i-home"/></svg> Home</a>
+          <span class="sep"><svg class="vz-icon"><use href="#i-chevron-right"/></svg></span>
+          <button class="crumb" aria-label="Show hidden levels"><svg class="vz-icon"><use href="#i-ellipsis"/></svg></button>
+          <span class="sep"><svg class="vz-icon"><use href="#i-chevron-right"/></svg></span>
+          <span class="current" aria-current="page">Deploy logs</span>
+        </nav>
+      </div>
+
+      <!-- PAGINATION -->
+</div>
+<script>Venzza.mountIcons()</script>

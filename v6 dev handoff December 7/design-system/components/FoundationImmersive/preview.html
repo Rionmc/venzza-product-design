@@ -1,0 +1,25 @@
+<!-- @dsCard group="Foundations" height=740 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<section class="g-sec" style="padding-bottom:0;margin-bottom:0;border-bottom:0">
+<div class="eyebrow">Foundations · v2.1</div>
+<h2>Immersive surfaces</h2>
+<p class="lead">Full-screen media (the gallery viewer, deliverable review) and the mood picker sit on one dark background in both themes, so photos and video read true. Text and controls on top of media always get a scrim.</p>
+<div style="border-radius:var(--radius-xl);background:var(--bg-immersive);padding:24px;display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center">
+<span style="width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--immersive-control);color:#fff"><svg class="vz-icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg></span>
+<div style="position:relative;height:220px;border-radius:var(--radius-lg);background:linear-gradient(135deg,var(--mood-premium-1),var(--mood-premium-2));overflow:hidden">
+<span style="position:absolute;left:12px;bottom:12px;padding:5px 10px;border-radius:var(--radius-pill);background:var(--media-scrim);font-size:12px;color:var(--neutral-100)">Main stage, Saturday sunset</span>
+<span style="position:absolute;right:12px;bottom:12px;padding:4px 9px;border-radius:var(--radius-pill);background:var(--media-scrim);font-size:12px;font-weight:600;color:var(--neutral-100)">1:42</span>
+<span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:var(--media-play);color:var(--bg-immersive);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"></path></svg></span>
+</div>
+<span style="width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--immersive-control-hover);color:#fff"><svg class="vz-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></span>
+</div>
+<table class="toktable" style="margin-top:var(--space-5)"><thead><tr><th>Token</th><th>Applied to</th></tr></thead><tbody>
+<tr><td><code>--bg-immersive</code></td><td>Full-screen viewer and mood picker background</td></tr>
+<tr><td><code>--media-scrim</code></td><td>Captions, counts, video length and arrows placed on media</td></tr>
+<tr><td><code>--media-play</code></td><td>Play button disc; glyph in <code>--bg-immersive</code></td></tr>
+<tr><td><code>--immersive-control</code> / <code>-hover</code></td><td>Close and arrow buttons on the immersive background (right arrow shown hovered)</td></tr>
+<tr><td><code>--ring-selected</code></td><td>Selected package card, input being edited. Keyboard focus stays <code>--focus-ring</code></td></tr>
+</tbody></table>
+</section>
+</div>
+<script>Venzza.mountIcons()</script>

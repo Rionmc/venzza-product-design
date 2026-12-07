@@ -1,0 +1,22 @@
+<!-- @dsCard group="Inputs" height=420 -->
+<div style="padding:var(--space-7);background:var(--bg-canvas);font-family:var(--font-product);color:var(--text-primary);display:flex;flex-direction:column;gap:var(--space-4)">
+  <div class="vzbox-item" style="display:flex;align-items:center;gap:16px;padding:14px 16px">
+    <b style="flex:0 0 110px;font-size:14px">Jan 31, 2027</b>
+    <span style="flex:1;display:flex;flex-direction:column;gap:3px"><span style="font-size:14px">Last day to secure a package</span><span style="font-size:13px;color:var(--text-tertiary)">Packages after this date miss the printed program.</span></span>
+    <button type="button" class="vz-btn vz-btn--ghost sm" aria-label="Edit key date"><svg class="vz-icon" aria-hidden="true"><use href="#i-pencil"></use></svg></button>
+  </div>
+  <div class="vzbox-item" style="display:block;padding:16px;background:var(--bg-surface-raised)">
+    <div style="display:grid;grid-template-columns:180px 1fr;gap:12px;margin-bottom:12px">
+      <div class="vz-field"><label class="vz-label" for="ie-d">Date</label><input id="ie-d" class="vz-input" type="date" value="2027-03-01"></div>
+      <div class="vz-field"><label class="vz-label" for="ie-t">What happens</label><input id="ie-t" class="vz-input" value="Brand assets due for stage screens"></div>
+    </div>
+    <div class="vzedit-acts"><button type="button" class="vz-btn vz-btn--primary sm">Save</button><button type="button" class="vz-btn vz-btn--ghost sm">Cancel</button><button type="button" class="vz-btn vz-btn--ghost sm vzedit-del">Remove</button></div>
+  </div>
+  <div class="vzbox-item" style="display:block;padding:16px;background:var(--bg-surface-raised)">
+    <div style="display:grid;grid-template-columns:180px 1fr;gap:12px;margin-bottom:12px">
+      <div class="vz-field"><label class="vz-label" for="ie-d2">Date</label><input id="ie-d2" class="vz-input" type="date"></div>
+      <div class="vz-field"><label class="vz-label" for="ie-t2">What happens</label><input id="ie-t2" class="vz-input" placeholder="e.g. Last day to secure a package"></div>
+    </div>
+    <div class="vzedit-acts"><button type="button" class="vz-btn vz-btn--primary sm" disabled>Add</button><button type="button" class="vz-btn vz-btn--ghost sm">Cancel</button></div>
+  </div>
+</div>

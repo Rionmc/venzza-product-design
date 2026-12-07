@@ -1,0 +1,32 @@
+<!-- @dsCard group="Dialogs & overlays" height=240 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<p class="g-note" style="margin-bottom:var(--space-6)">Edge-anchored panels for secondary flows — a side drawer for settings, a bottom sheet for quick actions on touch.</p>
+      <div class="panel">
+        <div class="demo-row">
+          <button class="vz-btn vz-btn--secondary" data-open="dlg-drawer"><svg class="vz-icon sm"><use href="#i-settings"/></svg> Open drawer</button>
+          <button class="vz-btn vz-btn--secondary" data-open="dlg-sheet"><svg class="vz-icon sm"><use href="#i-share-2"/></svg> Open bottom sheet</button>
+        </div>
+      </div>
+
+      <!-- TOOLTIP --><div class="panel-label" style="margin-top:var(--space-7)">Open state</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:var(--space-5)"><div style="position:relative;height:520px;border-radius:var(--radius-xl);overflow:hidden;border:var(--bw-hairline) solid var(--border-subtle)"><div class="vzdlg-backdrop right open" style="position:absolute" id="dlg-drawer">
+        <div class="vzdrawer" role="dialog" aria-modal="true" aria-labelledby="dlg-drawer-t">
+          <div class="vzdlg-head" style="padding:var(--space-7)"><h3 class="vzdlg-title" id="dlg-drawer-t">Project settings</h3><button class="vz-btn vz-btn--ghost vzdlg-x" data-close aria-label="Close"><svg class="vz-icon"><use href="#i-x"/></svg></button></div>
+          <div class="vzdlg-body" style="flex:1;display:flex;flex-direction:column;gap:var(--space-6)">
+            <div class="vzf"><label class="vzf-label">Display name</label><div class="vzf-ctrl"><input value="Aurora Landing"></div></div>
+            <div class="vzf"><label class="vzf-label">Visibility</label><div class="vzf-ctrl"><input value="Private" readonly></div></div>
+            <span style="display:inline-flex;align-items:center;gap:10px"><label class="vz-switch"><input type="checkbox" checked><span class="track"></span></label> <span style="font-size:14px;color:var(--text-secondary)">Auto-deploy on push</span></span>
+          </div>
+          <div class="vzdlg-foot" style="border-top:var(--bw-hairline) solid var(--border-subtle);padding-top:var(--space-6)"><button class="vz-btn vz-btn--ghost" data-close>Cancel</button><button class="vz-btn vz-btn--primary" data-close>Save changes</button></div>
+        </div>
+      </div></div><div style="position:relative;height:520px;border-radius:var(--radius-xl);overflow:hidden;border:var(--bw-hairline) solid var(--border-subtle)"><div class="vzdlg-backdrop bottom open" style="position:absolute" id="dlg-sheet">
+        <div class="vzsheet" role="dialog" aria-modal="true" aria-labelledby="dlg-sheet-t">
+          <div class="vzsheet-grip"></div>
+          <div class="vzdlg-head"><h3 class="vzdlg-title" id="dlg-sheet-t">Share project</h3><button class="vz-btn vz-btn--ghost vzdlg-x" data-close aria-label="Close"><svg class="vz-icon"><use href="#i-x"/></svg></button></div>
+          <div class="vzdlg-body" style="padding-top:0">
+            <div class="vzf-ctrl" style="margin-bottom:var(--space-4)"><svg class="vz-icon sm"><use href="#i-link"/></svg><input value="venzza.app/p/aurora-landing" readonly><button class="vzf-btn" aria-label="Copy"><svg class="vz-icon sm"><use href="#i-copy"/></svg></button></div>
+            <div class="demo-row"><button class="vz-btn vz-btn--secondary" data-close><svg class="vz-icon sm"><use href="#i-mail"/></svg> Email</button><button class="vz-btn vz-btn--secondary" data-close><svg class="vz-icon sm"><use href="#i-users"/></svg> Add people</button></div>
+          </div>
+        </div>
+      </div></div></div>
+</div>
+<script>Venzza.mountIcons()</script>

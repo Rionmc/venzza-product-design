@@ -1,0 +1,33 @@
+<!-- @dsCard group="Forms & inputs" height=240 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<div class="panel">
+        <div class="panel-label">Checkbox</div>
+        <div class="demo-row" style="gap:var(--space-8)">
+          <label class="vz-check"><input type="checkbox"> Unchecked</label>
+          <label class="vz-check"><input type="checkbox" checked> Checked</label>
+          <label class="vz-check"><input type="checkbox" data-indeterminate> Indeterminate</label>
+          <label class="vz-check" style="opacity:.5"><input type="checkbox" checked disabled> Disabled</label>
+        </div>
+        <div class="panel-label" style="margin:var(--space-7) 0 var(--space-5)">Radio</div>
+        <div class="demo-row" style="gap:var(--space-8)">
+          <label class="vz-check"><input type="radio" name="rq" checked> Selected</label>
+          <label class="vz-check"><input type="radio" name="rq"> Unselected</label>
+          <label class="vz-check" style="opacity:.5"><input type="radio" name="rq2" disabled> Disabled</label>
+        </div>
+        <div class="panel-label" style="margin:var(--space-7) 0 var(--space-5)">Switch</div>
+        <div class="demo-row" style="gap:var(--space-8)">
+          <span style="display:inline-flex;align-items:center;gap:10px"><label class="vz-switch"><input type="checkbox"><span class="track"></span></label> Off</span>
+          <span style="display:inline-flex;align-items:center;gap:10px"><label class="vz-switch"><input type="checkbox" checked><span class="track"></span></label> On</span>
+          <span style="display:inline-flex;align-items:center;gap:10px;opacity:.5"><label class="vz-switch"><input type="checkbox" checked disabled><span class="track"></span></label> Disabled</span>
+        </div>
+        <div class="panel-label" style="margin:var(--space-7) 0 var(--space-5)">Segmented control</div>
+        <div class="vzseg" role="tablist" aria-label="View">
+          <button role="tab" aria-selected="true">Day</button>
+          <button role="tab" aria-selected="false">Week</button>
+          <button role="tab" aria-selected="false">Month</button>
+        </div>
+      </div>
+
+      <!-- REPEATER -->
+</div>
+<script>Venzza.mountIcons()</script>

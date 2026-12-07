@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C3.7 · Notes · deliverable specs</title>
+<script src="./resources.js"></script>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/venzza/components/bundle.css">
+<link rel="stylesheet" href="shared/venzza-dark.css">
+<link rel="stylesheet" href="shared/venzza-app.css">
+<link rel="stylesheet" href="shared/cc-concepts.css">
+<link rel="stylesheet" href="shared/dl.css">
+<script src="ds/venzza/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--bg-canvas)}
+.tl-notes-g section,.tl-notes section{border:0!important;background:var(--bg-surface-deep)!important;border-radius:16px!important}
+</style>
+</helmet>
+<main class="tl-notes"><p class="tl-notes-k">Design notes · Simple tasks deliverables</p><h1>Deliverable specs · “What’s agreed”</h1><p class="tl-notes-l">A short, labeled spec on every deliverable that says what counts as done. It lives with the deliverable, not in a separate overlay, and stays hidden until the deliverable is opened.</p><div class="tl-notes-g"><section><h2>Why</h2><ul><li>“2 Instagram posts” is the contract line, not the definition of done. Sponsor and creator both need the specifics.</li><li>Suggest tasks drafts from the spec, not just the title, so suggestions get specific.</li><li>Disputes (“that’s not what we agreed”) have one place to point to.</li><li>The creator knows exactly what to submit; the sponsor knows exactly what to check.</li></ul></section><section><h2>Where it shows</h2><ul><li>Collapsed deliverable row: nothing changes. The list stays scannable.</li><li>Expanded deliverable (any view): “What’s agreed” sits at the top of the darker panel, above its tasks. 3 lines, then “Show all”.</li><li>Session or month (Session or Month view): the Must include and Timing lines sit at the top of the open panel.</li><li>Approval moment: when a session is For approval, its Must include items appear as a checklist next to Approve / Changes. Guidance only; it never blocks approving.</li><li>Task window: the deliverable in the breadcrumb opens the same spec in a small popover.</li></ul></section><section><h2>When it’s created and changed</h2><ul><li>Created with the package: each package line starts as a spec with only its source filled in.</li><li>Negotiation: anything agreed in the thread can be added. “Draft from negotiation” (AI) writes a draft; it is never saved until someone reviews and chooses Save.</li><li>After signing: either side can propose a change. It shows “Maya proposed a change to Timing” until the other side chooses Accept or Keep current. No silent edits; the spec is effectively the contract.</li><li>Every saved spec keeps its source line: package, negotiation date, or accepted change.</li></ul></section><section><h2>Rules</h2><ul><li>Optional. A deliverable with no spec shows a one-line empty state and the Draft button.</li><li>Capped to a handful of labeled lines: Format, Must include, Timing, Approval, Usage. No free-form essays.</li><li>Same spec for every session of a recurring deliverable. A session-specific detail belongs in that session’s tasks or notes.</li><li>Both sides can read it. Proposing a change needs the other side to accept.</li></ul></section><section><h2>Data (for engineering)</h2><ul><li>spec: { format, mustInclude: string[], timing, approval, usage, source, updatedAt }</li><li>proposedChange: { field, value, note, by: sponsor | creator, at, state: pending | accepted | declined }</li><li>draft (AI): same shape as spec plus fromThreadId; stored as a draft until saved, then becomes spec.</li><li>Approval checklist is derived from spec.mustInclude; checked items are per occurrence and not stored on the spec.</li><li>Activity events: spec drafted, spec saved, change proposed, change accepted, change kept.</li></ul></section></div><p class="tl-notes-f">The same notes ship inside the prototype’s data (TL.SPEC_NOTES), so they travel with the developer handoff.</p></main>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1252}}'>
+class Component extends DCLogic {
+  componentDidMount() { document.documentElement.setAttribute('data-theme', 'dark'); document.documentElement.classList.add('vz-color'); if (window.Venzza) window.Venzza.mountIcons(); }
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

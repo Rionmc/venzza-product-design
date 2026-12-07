@@ -1,0 +1,21 @@
+<!-- @dsCard group="Feedback & status" height=240 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<p class="g-note" style="margin-bottom:var(--space-6)">Transient, self-dismissing confirmation. Click to fire — hover to pause the timer, or dismiss manually.</p>
+      <div class="panel">
+        <div class="panel-label">Variants · bottom-center</div>
+        <div class="demo-row">
+          <button class="vz-btn vz-btn--secondary" data-toast="success" data-title="Deployment live" data-msg="venzza.app is serving the new build.">Success</button>
+          <button class="vz-btn vz-btn--secondary" data-toast="error" data-title="Build failed" data-msg="Step 3 exited with code 1." data-action="View logs">Error</button>
+          <button class="vz-btn vz-btn--secondary" data-toast="warning" data-title="Usage at 80%" data-msg="You're approaching your build minutes.">Warning</button>
+          <button class="vz-btn vz-btn--secondary" data-toast="info" data-title="Update available" data-msg="A new CLI version is ready." data-action="Update">Info</button>
+        </div>
+        <div class="panel-label" style="margin:var(--space-7) 0 var(--space-5)">Position · top-right</div>
+        <div class="demo-row">
+          <button class="vz-btn vz-btn--secondary" data-toast="success" data-pos="tr" data-title="Copied to clipboard">Top-right toast</button>
+          <button class="vz-btn vz-btn--secondary" data-toast="info" data-pos="tr" data-title="Invite sent" data-msg="orion@venzza.app will receive a link." data-action="Undo">With action</button>
+        </div>
+      </div>
+
+      <!-- BANNER --><div class="panel-label" style="margin-top:var(--space-7)">Rendered</div><div style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><div class="vztoast success"><span class="ti"><svg class="vz-icon vz-icon--fill"><use href="#i-circle-check-fill"/></svg></span><div class="tc"><div class="tt">Deployment live</div><div class="tm">venzza.app is serving the new build.</div></div><button class="tx" aria-label="Dismiss"><svg class="vz-icon sm"><use href="#i-x"/></svg></button></div><div class="vztoast error"><span class="ti"><svg class="vz-icon vz-icon--fill"><use href="#i-circle-x-fill"/></svg></span><div class="tc"><div class="tt">Build failed</div><div class="tm">Step 3 exited with code 1.</div><div class="ta"><button class="vz-btn vz-btn--secondary sm">View logs</button></div></div><button class="tx" aria-label="Dismiss"><svg class="vz-icon sm"><use href="#i-x"/></svg></button></div><div class="vztoast warning"><span class="ti"><svg class="vz-icon vz-icon--fill"><use href="#i-circle-alert-fill"/></svg></span><div class="tc"><div class="tt">Usage at 80%</div><div class="tm">You’re approaching your monthly build minutes.</div></div><button class="tx" aria-label="Dismiss"><svg class="vz-icon sm"><use href="#i-x"/></svg></button></div><div class="vztoast info"><span class="ti"><svg class="vz-icon vz-icon--fill"><use href="#i-info-fill"/></svg></span><div class="tc"><div class="tt">New comment</div><div class="tm">Mira left feedback on aurora-landing.</div></div><button class="tx" aria-label="Dismiss"><svg class="vz-icon sm"><use href="#i-x"/></svg></button></div></div>
+</div>
+<script>Venzza.mountIcons()</script>

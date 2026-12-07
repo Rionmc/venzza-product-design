@@ -1,0 +1,25 @@
+<!-- @dsCard group="Dialogs & overlays" height=240 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<p class="g-note" style="margin-bottom:var(--space-6)">Compact <code>alertdialog</code>s for a single decision. Destructive confirms lead with the danger icon and a red action.</p>
+      <div class="panel">
+        <div class="demo-row">
+          <button class="vz-btn vz-btn--danger" data-open="dlg-confirm"><svg class="vz-icon sm"><use href="#i-trash-2"/></svg> Delete project</button>
+          <button class="vz-btn vz-btn--secondary" data-open="dlg-alert">Show alert</button>
+        </div>
+      </div>
+
+      <!-- DRAWER + SHEET --><div class="panel-label" style="margin-top:var(--space-7)">Open state</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:var(--space-5)"><div style="position:relative;height:340px;border-radius:var(--radius-xl);overflow:hidden;border:var(--bw-hairline) solid var(--border-subtle)"><div class="vzdlg-backdrop open" style="position:absolute" id="dlg-confirm">
+        <div class="vzdlg sm" role="alertdialog" aria-modal="true" aria-labelledby="dlg-confirm-t">
+          <div class="vzdlg-head"><div class="vzdlg-ic danger"><svg class="vz-icon"><use href="#i-trash-2"/></svg></div><h3 class="vzdlg-title" id="dlg-confirm-t">Delete project?</h3></div>
+          <div class="vzdlg-body">This permanently removes <b>aurora-landing</b> and all of its deploys. This can’t be undone.</div>
+          <div class="vzdlg-foot"><button class="vz-btn vz-btn--ghost" data-close>Cancel</button><button class="vz-btn vz-btn--danger" data-close>Delete project</button></div>
+        </div>
+      </div></div><div style="position:relative;height:340px;border-radius:var(--radius-xl);overflow:hidden;border:var(--bw-hairline) solid var(--border-subtle)"><div class="vzdlg-backdrop open" style="position:absolute" id="dlg-alert">
+        <div class="vzdlg sm" role="alertdialog" aria-modal="true" aria-labelledby="dlg-alert-t">
+          <div class="vzdlg-head"><div class="vzdlg-ic info"><svg class="vz-icon"><use href="#i-info"/></svg></div><h3 class="vzdlg-title" id="dlg-alert-t">Session expired</h3></div>
+          <div class="vzdlg-body">For your security, you’ve been signed out. Sign in again to pick up where you left off.</div>
+          <div class="vzdlg-foot"><button class="vz-btn vz-btn--primary" data-close>Sign in</button></div>
+        </div>
+      </div></div></div>
+</div>
+<script>Venzza.mountIcons()</script>

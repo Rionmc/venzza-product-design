@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>H2.1 · Notifications · all</title>
+<script src="./resources.js"></script>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/venzza/components/bundle.css">
+<link rel="stylesheet" href="shared/venzza-dark.css">
+<link rel="stylesheet" href="shared/venzza-app.css">
+<link rel="stylesheet" href="shared/handoff.css">
+<script src="ds/venzza/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+a{color:inherit}
+.nt-backw{max-width:860px;margin:0 auto -26px;position:relative;z-index:1}
+.nt-back{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;color:var(--text-secondary)!important;font-size:13px;text-decoration:none}
+.nt-back:hover{color:var(--text-primary)!important}
+.nt-back .vz-icon{width:16px;height:16px}
+.nt-back:focus-visible{outline:2px solid var(--border-focus,#7aa2ff);outline-offset:2px;border-radius:4px}
+</style>
+</helmet>
+<div class="app">
+<dc-import name="TopNav" active="none" bell="rest" notif-role="{{role}}" hint-size="100%,59px"></dc-import>
+<main class="canvas"><div class="nt-backw"><a class="nt-back" href="PN-Home.dc.html" onClick="{{goBack}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>Back</a></div>
+<dc-import name="NotifPanel" layout="page" role="{{role}}" empty="{{empty}}" hint-size="100%,900px"></dc-import>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"role":{"editor":"enum","options":["both","creator","sponsor"],"default":"both","section":"State"},"empty":{"editor":"boolean","default":false,"section":"State"},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  componentDidMount() { document.documentElement.setAttribute('data-theme', 'dark'); if (window.Venzza) window.Venzza.mountIcons(); }
+  renderVals() { return { role: this.props.role || 'both', empty: !!this.props.empty, goBack: (e) => { try { if (window.history.length > 1 && document.referrer) { e.preventDefault(); window.history.back(); } } catch (x) {} } }; }
+}
+</script>
+</body>
+</html>

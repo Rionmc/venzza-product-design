@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mood picker</title>
+<script src="./resources.js"></script>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/venzza/components/bundle.css">
+<link rel="stylesheet" href="shared/venzza-dark.css">
+<link rel="stylesheet" href="shared/venzza-app.css">
+<script src="ds/venzza/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+.mvp{font-family:var(--font-product);color:var(--text-primary)}
+.mvp-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px;font-size:13px;font-weight:600}
+.mvp-h small{font-weight:400;font-size:12.5px;color:var(--text-tertiary)}
+.mvp.center .mv-chips{justify-content:center}.mvp.center .mv-hint,.mvp.center .mvp-h{text-align:center;justify-content:center}
+.mvp.nohead .mvp-h{display:none}
+/* Mood v2: one chip list; tap to add, star to make main (dev model: 1 main, many others, custom) */
+.mv-chips{display:flex;flex-wrap:wrap;gap:8px}
+.mv-chip{display:inline-flex;align-items:center;height:36px;border-radius:999px;background:var(--neutral-800);color:var(--text-secondary);transition:background .12s}
+.mv-chip:hover{background:var(--neutral-700)}
+.mv-chip button{all:unset;cursor:pointer;box-sizing:border-box;display:inline-flex;align-items:center;height:36px}
+.mv-chip button:focus-visible{box-shadow:var(--focus-ring);border-radius:999px}
+.mv-chip .mv-lbl{padding:0 14px;font:500 13.5px/1 var(--font-product);gap:8px}
+.mv-chip .mv-lbl em{display:none;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.02em;padding:3px 7px;border-radius:999px;background:var(--neutral-950);color:var(--lime-400,#C8FF2C)}
+.mv-chip.on{background:var(--neutral-50);color:var(--neutral-950)}
+.mv-chip.on:hover{background:var(--neutral-200,#e3e5e8)}
+.mv-chip.on .mv-lbl{padding-left:2px}
+.mv-chip .mv-star{position:relative;width:32px;justify-content:center;padding-left:6px;color:var(--neutral-500,#7b8188)}
+.mv-star svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.mv-star:hover{color:var(--neutral-900)}
+.mv-chip.is-main .mv-star{color:var(--neutral-950)}
+.mv-chip.is-main .mv-star svg{fill:currentColor}
+.mv-star::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,4px);white-space:nowrap;padding:6px 10px;border-radius:8px;background:var(--bg-surface-raised);box-shadow:var(--shadow-3);color:var(--text-primary);font:500 12px/1.2 var(--font-product);opacity:0;pointer-events:none;transition:opacity .14s ease,transform .14s ease;z-index:20}
+.mv-star:hover::after,.mv-star:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+.mv-chip .mv-del{width:30px;justify-content:center;padding-right:4px;color:inherit;opacity:.6}
+.mv-del:hover{opacity:1}
+.mv-del .vz-icon{width:13px;height:13px}
+.mv-chip.own .mv-lbl{padding-right:2px}
+.mv-chip.own.on .mv-lbl{padding-left:14px}
+.mv-add{all:unset;cursor:pointer;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1.5px dashed var(--neutral-700);color:var(--text-secondary);font:500 13.5px/1 var(--font-product)}
+.mv-add:hover{color:var(--text-primary);border-color:var(--neutral-500)}
+.mv-add:focus-visible{box-shadow:var(--focus-ring)}
+.mv-add .vz-icon{width:14px;height:14px}
+.mv-addf{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 4px 0 14px;border-radius:999px;background:var(--bg-inset);box-shadow:inset 0 0 0 1.5px var(--neutral-600)}
+.mv-in{all:unset;width:180px;font:500 13.5px/1 var(--font-product);color:var(--text-primary)}
+.mv-in::placeholder{color:var(--text-tertiary)}
+.mv-addb{all:unset;cursor:pointer;height:28px;padding:0 12px;border-radius:999px;background:var(--neutral-50);color:var(--neutral-950);font:600 12.5px/28px var(--font-product)}
+.mv-addb:focus-visible{box-shadow:var(--focus-ring)}
+.mv-chip.is-main .mv-lbl em{display:inline-block}
+.mv-chip,.mv-chip button{white-space:nowrap;flex:none}
+.mv-hint{margin:12px 0 0;font-size:12.5px;color:var(--text-tertiary)}
+@media (prefers-reduced-motion:reduce){.mv-star::after,.mv-chip{transition:none}}
+.mv-chip.own.on .mv-lbl{padding-left:14px}
+.mv-chip.is-main .mv-lbl em{display:inline-block}
+.mv-chip,.mv-chip button{white-space:nowrap;flex:none}
+.mv-warn{display:flex;align-items:flex-start;gap:8px;margin:14px 0 0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--status-warning-solid,#e0a43a) 12%,transparent);color:var(--status-warning-text,#f0c070);font-size:13px;line-height:1.45}
+.mv-warn .vz-icon{width:15px;height:15px;flex:none;margin-top:2px}
+
+/* roomier: more air between chips and around the header */
+.mvp .mv-chips{gap:10px}
+.mvp-h{margin-bottom:16px}
+.mvp .mv-hint{margin-top:16px}
+.mvp.nohint .mv-hint{display:none}
+</style>
+</helmet>
+<div class="{{mv.rootCls}}">
+<div class="mvp-h"><span>Moods</span><small>{{mv.meta}}</small></div>
+<div class="mv-chips" role="group" aria-label="Moods">
+<sc-for list="{{mv.chips}}" as="m" hint-placeholder-count="20"><span class="{{m.cls}}"><sc-if value="{{m.canStar}}" hint-placeholder-val="{{false}}"><button type="button" class="mv-star" aria-pressed="{{m.mainA}}" aria-label="{{m.starL}}" data-tip="{{m.starT}}" data-v="{{m.id}}" onClick="{{mvMain}}"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"></path></svg></button></sc-if><button type="button" class="mv-lbl" aria-pressed="{{m.onA}}" data-v="{{m.id}}" onClick="{{mvTog}}">{{m.n}}<em>Main</em></button><sc-if value="{{m.custom}}" hint-placeholder-val="{{false}}"><button type="button" class="mv-del" aria-label="{{m.delL}}" data-v="{{m.id}}" onClick="{{mvDel}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-x"></use></svg></button></sc-if></span></sc-for>
+<sc-if value="{{mv.addClosed}}" hint-placeholder-val="{{true}}"><button type="button" class="mv-add" onClick="{{mvAddOpen}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-plus"></use></svg>Add your own</button></sc-if>
+<sc-if value="{{mv.addOpen}}" hint-placeholder-val="{{false}}"><span class="mv-addf"><input id="mv-in" class="mv-in" aria-label="Your own mood" placeholder="Type a mood, then Enter" maxlength="24" value="{{mv.q}}" onInput="{{mvQ}}" onChange="{{mvQ}}" onKeyDown="{{mvKey}}"><button type="button" class="mv-addb" onClick="{{mvAdd}}">Add</button></span></sc-if>
+</div>
+<sc-if value="{{mv.needMain}}" hint-placeholder-val="{{false}}"><p class="mv-warn" role="status"><svg class="vz-icon" aria-hidden="true"><use href="#i-star"></use></svg>Choose your main mood: tap ☆ on the mood that fits best. Sponsors match on it.</p></sc-if>
+<p class="mv-hint">{{mv.hint}}</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"main":{"editor":"text","default":"Music"},"sel":{"editor":"text","default":"Music,Festivals,Art & Culture,Fashion,Lifestyle,Desert sunsets"},"own":{"editor":"text","default":"Desert sunsets"},"layout":{"editor":"enum","options":["left","center"],"default":"left"},"head":{"editor":"boolean","default":true},"hint":{"editor":"boolean","default":true},"noun":{"editor":"enum","options":["project","campaign"],"default":"project"},"onChange":{"editor":null},"$preview":{"width":720,"height":360}}'>
+class Component extends DCLogic {
+  componentDidMount() { document.documentElement.setAttribute('data-theme', 'dark'); }
+  csv(v) { return (v || '').split(',').map((x) => x.trim()).filter(Boolean); }
+  cur() { const s = this.state || {}; const P = this.props; return s.mv || { main: P.main !== undefined ? P.main : 'Music', sel: P.sel !== undefined ? this.csv(P.sel) : ['Music', 'Festivals', 'Art & Culture', 'Fashion', 'Lifestyle', 'Desert sunsets'], own: P.own !== undefined ? this.csv(P.own) : ['Desert sunsets'] }; }
+  put(mv, extra) { this.setState(Object.assign({ mv }, extra || {})); if (typeof this.props.onChange === 'function') this.props.onChange(mv); }
+  renderVals() {
+    const s = this.state || {}; const P = this.props;
+    const MV = ['Music', 'Festivals', 'Art & Culture', 'Fashion', 'Lifestyle', 'Entertainment', 'Food', 'Travel', 'Fitness', 'Sports', 'Technology', 'Gaming', 'Beauty', 'Education', 'Business', 'Wellness', 'Innovation', 'Cinema', 'Performing arts', 'Content', 'Luxury', 'Networking', 'Kids', 'Family', 'Community', 'Sustainability', 'Hospitality'];
+    const mv0 = this.cur();
+    const add = (raw) => { const q = (raw || '').trim(); if (!q) { this.setState({ mvAdd: false }); return; } const ex = mv0.own.concat(MV).find((x) => x.toLowerCase() === q.toLowerCase()); const n = ex || q; const own = ex ? mv0.own : mv0.own.concat([q]); const sel = mv0.sel.indexOf(n) > -1 ? mv0.sel : mv0.sel.concat([n]); this.put({ main: mv0.main, sel, own }, { mvAdd: false, mvQ: '' }); };
+    const all = mv0.own.concat(MV);
+    const ord = [mv0.main].filter(Boolean).concat(all.filter((x) => x !== mv0.main));
+    const chips = ord.map((n) => { const on = mv0.sel.indexOf(n) > -1, main = mv0.main === n, custom = mv0.own.indexOf(n) > -1; return { id: n, n, on, onA: on ? 'true' : 'false', main, mainA: main ? 'true' : 'false', custom, canStar: on && !custom, cls: 'mv-chip' + (on ? ' on' : '') + (main ? ' is-main' : '') + (custom ? ' own' : ''), starL: main ? n + ' is your main mood' : 'Make ' + n + ' your main mood', starT: main ? 'Main mood' : 'Make main', delL: 'Remove ' + n }; });
+    const others = Math.max(0, mv0.sel.length - (mv0.main ? 1 : 0));
+    return {
+      mv: { rootCls: 'mvp' + (P.layout === 'center' ? ' center' : '') + (P.hint === false || P.hint === 'false' ? ' nohint' : '') + (P.head === false || P.head === 'false' ? ' nohead' : ''), chips, meta: mv0.main ? 'Main: ' + mv0.main + (others ? ' · ' + others + ' more' : '') : (mv0.sel.length ? 'No main mood yet · ' + mv0.sel.length + ' picked' : 'None yet'), needMain: mv0.sel.length > 0 && !mv0.main, hint: 'Tap a mood to add or remove it. Tap ☆ on a picked mood to make it the main one. Moods you add yourself help describe the ' + (P.noun || 'project') + ' but can’t be the main mood.', addOpen: !!s.mvAdd, addClosed: !s.mvAdd, q: s.mvQ || '' },
+      mvTog: (e) => { const v = e.currentTarget.getAttribute('data-v'); const on = mv0.sel.indexOf(v) > -1; const sel = on ? mv0.sel.filter((x) => x !== v) : mv0.sel.concat([v]); this.put({ main: on && mv0.main === v ? '' : mv0.main, sel, own: mv0.own }); },
+      mvMain: (e) => { const v = e.currentTarget.getAttribute('data-v'); if (mv0.own.indexOf(v) > -1) return; this.put({ main: v, sel: mv0.sel, own: mv0.own }); },
+      mvDel: (e) => { const v = e.currentTarget.getAttribute('data-v'); const sel = mv0.sel.filter((x) => x !== v); this.put({ main: mv0.main === v ? '' : mv0.main, sel, own: mv0.own.filter((x) => x !== v) }); },
+      mvAddOpen: () => { this.setState({ mvAdd: true, mvQ: '' }); setTimeout(() => { const i = document.getElementById('mv-in'); if (i) i.focus(); }, 30); },
+      mvQ: (e) => this.setState({ mvQ: e.target.value }),
+      mvAdd: () => add(s.mvQ),
+      mvKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); add(e.target.value); } else if (e.key === 'Escape') this.setState({ mvAdd: false, mvQ: '' }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

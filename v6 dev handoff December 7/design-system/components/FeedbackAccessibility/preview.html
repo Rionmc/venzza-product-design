@@ -1,0 +1,20 @@
+<!-- @dsCard group="Feedback & status" height=620 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<div class="panel">
+        <ul style="margin:0;padding-left:18px;color:var(--text-secondary);font-size:14px;line-height:1.85">
+          <li>Toasts render into an <code>aria-live="polite"</code> region (assertive for errors) so screen readers announce them without stealing focus.</li>
+          <li>Auto-dismiss timers pause on hover and focus, giving everyone time to read and act.</li>
+          <li>Status is never conveyed by colour alone — every state pairs an icon, label, or shape with its colour.</li>
+          <li>Dismiss and action controls are real, keyboard-reachable buttons with labels.</li>
+          <li>Presence/health dots include a text label, so they’re meaningful without colour vision.</li>
+        <li style="list-style:none;margin:10px 0 4px -18px;font-weight:600;color:var(--text-primary)">v2.1 components</li><li>The compact toast uses <code>role="status"</code>; with an action it stays 8 seconds and pauses on hover and focus.</li><li>The strength ring carries <code>role="img"</code> and an <code>aria-label</code> with its value (“Project strength 70%”).</li><li>“Your turn” on a deal pairs the warning dot with text.</li><li>The onboarding glow is decorative (<code>aria-hidden</code>) and stops under <code>prefers-reduced-motion</code>.</li></ul>
+      </div>
+
+      <!-- DO / DON'T -->
+      <div class="g-sub">Do / Don't</div>
+      <div class="dodont">
+        <div class="dc do"><div class="dc-h"><svg class="vz-icon"><use href="#i-circle-check"/></svg>Do</div><ul><li>Use toasts for transient confirmations.</li><li>Use banners for persistent, page-level context.</li><li>Pair every status colour with an icon or label.</li><li>Give errors an action (“View logs”) when you can.</li></ul></div>
+        <div class="dc dont"><div class="dc-h"><svg class="vz-icon"><use href="#i-circle-x"/></svg>Don't</div><ul><li>Put critical, must-act info in an auto-dismissing toast.</li><li>Stack five toasts at once.</li><li>Rely on red/green alone to signal state.</li><li>Use the brand green for a “success” message.</li></ul></div>
+      </div>
+</div>
+<script>Venzza.mountIcons()</script>

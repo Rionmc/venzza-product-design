@@ -1,0 +1,32 @@
+<!-- @dsCard group="Dialogs & overlays" height=240 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<p class="g-note" style="margin-bottom:var(--space-6)">A focused task in a centered container. Try it — open, then close with the X, Cancel, Esc, or a click on the scrim.</p>
+      <div class="panel">
+        <div class="demo-row">
+          <button class="vz-btn vz-btn--primary" data-open="dlg-basic">Invite teammates</button>
+          <button class="vz-btn vz-btn--secondary" data-open="dlg-large">Large modal</button>
+        </div>
+      </div>
+
+      <!-- CONFIRMATION --><div class="panel-label" style="margin-top:var(--space-7)">Open state</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:var(--space-5)"><div style="position:relative;height:460px;border-radius:var(--radius-xl);overflow:hidden;border:var(--bw-hairline) solid var(--border-subtle)"><div class="vzdlg-backdrop open" style="position:absolute" id="dlg-basic">
+        <div class="vzdlg" role="dialog" aria-modal="true" aria-labelledby="dlg-basic-t">
+          <div class="vzdlg-head"><h3 class="vzdlg-title" id="dlg-basic-t">Invite teammates</h3><button class="vz-btn vz-btn--ghost vzdlg-x" data-close aria-label="Close"><svg class="vz-icon"><use href="#i-x"/></svg></button></div>
+          <div class="vzdlg-body">
+            <div class="vzf"><label class="vzf-label">Email addresses</label><div class="vzf-ctrl"><svg class="vz-icon sm"><use href="#i-mail"/></svg><input placeholder="name@company.com"></div><div class="vzf-hint">They’ll get an invite link that expires in 7 days.</div></div>
+          </div>
+          <div class="vzdlg-foot"><button class="vz-btn vz-btn--ghost" data-close>Cancel</button><button class="vz-btn vz-btn--primary" data-close>Send invites</button></div>
+        </div>
+      </div></div><div style="position:relative;height:460px;border-radius:var(--radius-xl);overflow:hidden;border:var(--bw-hairline) solid var(--border-subtle)"><div class="vzdlg-backdrop open" style="position:absolute" id="dlg-large">
+        <div class="vzdlg lg" role="dialog" aria-modal="true" aria-labelledby="dlg-large-t">
+          <div class="vzdlg-head"><h3 class="vzdlg-title" id="dlg-large-t">New project</h3><button class="vz-btn vz-btn--ghost vzdlg-x" data-close aria-label="Close"><svg class="vz-icon"><use href="#i-x"/></svg></button></div>
+          <div class="vzdlg-body">
+            <div class="inpgrid">
+              <div class="vzf"><label class="vzf-label">Project name</label><div class="vzf-ctrl"><input placeholder="aurora-landing"></div></div>
+              <div class="vzf"><label class="vzf-label">Region</label><div class="vzf-ctrl"><input value="us-east" readonly></div></div>
+            </div>
+          </div>
+          <div class="vzdlg-foot"><button class="vz-btn vz-btn--ghost" data-close>Cancel</button><button class="vz-btn vz-btn--primary" data-close>Create project</button></div>
+        </div>
+      </div></div></div>
+</div>
+<script>Venzza.mountIcons()</script>

@@ -1,0 +1,106 @@
+<!-- @dsCard group="Brand" height=720 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<section class="g-sec bview" id="brand-mk-components" style="padding-bottom:0;margin-bottom:0;border-bottom:0">
+<div class="eyebrow">Brand &middot; Marketing layer</div>
+  <h2>Marketing components <span class="pill">WIP</span></h2>
+  <p class="lead">The marketing site&rsquo;s components, reconciled onto our tokens and previewed on their native dark surface. Anything that diverges from the product design system is marked <span class="mk-badge">Brand-only</span> so it stays a candidate, not a silent override.</p>
+  <div class="mk-stage" style="margin-top:var(--space-6);padding:var(--space-7)">
+    <div style="display:flex;align-items:center;gap:var(--space-6);flex-wrap:wrap">
+      <span style="font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5)">Signal theme</span>
+      
+    </div>
+  </div>
+
+  <div class="mk-group">
+    <div class="mk-ghead"><h3>Buttons <span class="mk-badge">Brand-only &middot; not product canon</span></h3><span class="dim">uppercase, tracked, taller padding</span></div>
+    <p class="mk-p">The brand button is a different dialect from our product button &mdash; uppercase, letter-spaced, 15px vertical padding, and it fills via <code>--signal</code>. Reconciled to our radius/spacing/signal tokens but kept as a brand variant for you to promote or keep separate.</p>
+    <div class="mk-stage">
+      <div class="mk-btnrow">
+        <button class="mkc-btn mkc-btn--signal">Join Venzza</button>
+        <button class="mkc-btn mkc-btn--ghost">I&rsquo;m a creator</button>
+        <button class="mkc-btn mkc-btn--dark">Explore</button>
+        <button class="mkc-btn mkc-btn--signal mkc-btn--sm">Small</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mk-group">
+    <div class="mk-ghead"><h3>Display headline <span class="mk-badge">Brand-only font</span></h3><span class="dim">Helvetica Neue &middot; --mk-display-1</span></div>
+    <p class="mk-p">Set in <code>--font-marketing</code> (Helvetica Neue), matching the handoff. Their delta doc flags the Arial fallback as a weak point at this scale &mdash; a real display face (ABC Diatype, S&ouml;hne, Neue Haas, or Inter Display) is the open item before this becomes canon.</p>
+    <div class="mk-stage mk-stage--pad">
+      <span class="grain"></span>
+      <p class="mk-disp1" style="text-align:center">Create.<br>Sponsor. Grow.</p>
+      <p class="mk-leadtype" style="margin-inline:auto;text-align:center">The world&rsquo;s connective layer for modern sponsorship.</p>
+    </div>
+  </div>
+
+  <div class="mk-group">
+    <div class="mk-ghead"><h3>Glass nav</h3><span class="dim">backdrop-blur over void</span></div>
+    <div class="mk-stage mk-stage--pad">
+      <div class="mk-navbar">
+        <span class="wm">Venzza</span>
+        <span class="lk"><a href="#" onclick="return false">Platform</a><a href="#" onclick="return false">For sponsors</a><a href="#" onclick="return false">For creators</a><a href="#" onclick="return false">Pricing</a></span>
+        <button class="mkc-btn mkc-btn--signal mkc-btn--sm">Join</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mk-group">
+    <div class="mk-ghead"><h3>Tabs &amp; fit pill</h3><span class="dim">active state uses --signal-subtle / --signal-text</span></div>
+    <div class="mk-stage">
+      <div class="mk-tabs">
+        <button class="mk-tab" aria-selected="true">Marketplace</button>
+        <button class="mk-tab">Profiles</button>
+        <button class="mk-tab">Matching</button>
+        <button class="mk-tab">Proposals</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="mk-group">
+    <div class="mk-ghead"><h3>Creator card</h3><span class="dim">marketplace unit &middot; signal accent on hover &amp; fit</span></div>
+    <div class="mk-stage">
+      <div style="display:flex;gap:var(--space-6);flex-wrap:wrap">
+        <div class="mkccard">
+          <div class="mkccard__img"></div>
+          <div class="mkccard__body">
+            <p class="mkccard__name">Maya Okonkwo</p>
+            <p class="mkccard__meta">Outdoor &middot; Pacific NW</p>
+            <span class="mkccard__fit"><span class="dot"></span>Fit 92</span>
+          </div>
+        </div>
+        <div class="mkccard">
+          <div class="mkccard__img" style="background:linear-gradient(140deg,#A9BBC4,#5E6E7A)"></div>
+          <div class="mkccard__body">
+            <p class="mkccard__name">Devin Alarcón</p>
+            <p class="mkccard__meta">Film &middot; Long-form</p>
+            <span class="mkccard__fit"><span class="dot"></span>Fit 88</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mk-group">
+    <div class="mk-ghead"><h3>Match meter</h3><span class="dim">gradient fill --signal-deep &rarr; --signal</span></div>
+    <div class="mk-stage">
+      <div class="mk-meterwrap">
+        <div class="mk-mrow"><span class="l">Audience</span><span class="mk-meter"><span class="mk-meter__f" style="width:92%"></span></span><span class="v">92%</span></div>
+        <div class="mk-mrow"><span class="l">Values</span><span class="mk-meter"><span class="mk-meter__f" style="width:78%"></span></span><span class="v">78%</span></div>
+        <div class="mk-mrow"><span class="l">Content fit</span><span class="mk-meter"><span class="mk-meter__f" style="width:85%"></span></span><span class="v">85%</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mk-group">
+    <div class="mk-ghead"><h3>Full homepage showcase</h3><span class="dim">complete marketing page, reconciled on our token layer</span></div>
+    <p class="mk-p">The entire marketing homepage is reproduced as a standalone brand showcase &mdash; hero, marketplace stage, orbit, crossing panels, CTA and footer &mdash; built on the same shared token spine. Delivered as its own file so its full-viewport layout and parallax don&rsquo;t collide with the design-system shell.</p>
+    <div class="mk-linkcard">
+      <div><p class="t">Venzza &mdash; brand homepage</p><p class="d">Standalone reference &middot; opens outside the system shell</p></div>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg>
+    </div>
+  </div>
+</section>
+</div>
+<script>Venzza.mountIcons()</script>

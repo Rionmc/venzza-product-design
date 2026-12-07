@@ -1,0 +1,67 @@
+<!-- @dsCard group="Forms & inputs" height=240 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<p class="g-note" style="margin-bottom:var(--space-6)">Add, remove, and reorder a set of like items &mdash; channels, links, milestones, deliverables. One row anatomy, an &ldquo;Add&rdquo; affordance, and an empty first run. Drag the handle to reorder; the remove control hides once you hit the minimum. This is the workhorse behind most edit-mode sections.</p>
+      <div class="panel">
+        <div class="panel-label">Editable list &middot; drag to reorder</div>
+        <div data-repeater data-min="1" style="max-width:640px">
+          <div class="vzrep">
+            <div class="vzrep-row">
+              <button class="vzrep-grip" draggable="true" aria-label="Drag to reorder" tabindex="-1"><svg class="vz-icon"><use href="#i-grip-vertical"/></svg></button>
+              <span class="vzrep-num">1</span>
+              <div class="vzrep-fields">
+                <div class="vzf"><div class="vzf-ctrl"><input value="Instagram" aria-label="Channel"></div></div>
+                <div class="vzf"><div class="vzf-ctrl"><input value="@neonlotus" aria-label="Handle or URL"></div></div>
+              </div>
+              <button class="vzrep-del" aria-label="Remove row"><svg class="vz-icon"><use href="#i-trash-2"/></svg></button>
+            </div>
+            <div class="vzrep-row">
+              <button class="vzrep-grip" draggable="true" aria-label="Drag to reorder" tabindex="-1"><svg class="vz-icon"><use href="#i-grip-vertical"/></svg></button>
+              <span class="vzrep-num">2</span>
+              <div class="vzrep-fields">
+                <div class="vzf"><div class="vzf-ctrl"><input value="TikTok" aria-label="Channel"></div></div>
+                <div class="vzf"><div class="vzf-ctrl"><input value="@neon.lotus" aria-label="Handle or URL"></div></div>
+              </div>
+              <button class="vzrep-del" aria-label="Remove row"><svg class="vz-icon"><use href="#i-trash-2"/></svg></button>
+            </div>
+            <div class="vzrep-row">
+              <button class="vzrep-grip" draggable="true" aria-label="Drag to reorder" tabindex="-1"><svg class="vz-icon"><use href="#i-grip-vertical"/></svg></button>
+              <span class="vzrep-num">3</span>
+              <div class="vzrep-fields">
+                <div class="vzf"><div class="vzf-ctrl"><input value="Resident Advisor" aria-label="Channel"></div></div>
+                <div class="vzf"><div class="vzf-ctrl"><input value="ra.co/neonlotus" aria-label="Handle or URL"></div></div>
+              </div>
+              <button class="vzrep-del" aria-label="Remove row"><svg class="vz-icon"><use href="#i-trash-2"/></svg></button>
+            </div>
+          </div>
+          <template>
+            <div class="vzrep-row">
+              <button class="vzrep-grip" draggable="true" aria-label="Drag to reorder" tabindex="-1"><svg class="vz-icon"><use href="#i-grip-vertical"/></svg></button>
+              <span class="vzrep-num"></span>
+              <div class="vzrep-fields">
+                <div class="vzf"><div class="vzf-ctrl"><input placeholder="Channel" aria-label="Channel"></div></div>
+                <div class="vzf"><div class="vzf-ctrl"><input placeholder="Handle or URL" aria-label="Handle or URL"></div></div>
+              </div>
+              <button class="vzrep-del" aria-label="Remove row"><svg class="vz-icon"><use href="#i-trash-2"/></svg></button>
+            </div>
+          </template>
+          <button class="vzrep-add" style="margin-top:var(--space-3)"><svg class="vz-icon"><use href="#i-plus"/></svg> Add a channel</button>
+        </div>
+        <div class="panel-label" style="margin:var(--space-8) 0 var(--space-5)">Empty first run &middot; the list starts here</div>
+        <div data-repeater data-min="0" style="max-width:640px">
+          <div class="vzrep"></div>
+          <template>
+            <div class="vzrep-row">
+              <span class="vzrep-num"></span>
+              <div class="vzrep-fields">
+                <div class="vzf"><div class="vzf-ctrl"><svg class="vz-icon sm"><use href="#i-link"/></svg><input placeholder="https://&hellip;" aria-label="Link"></div></div>
+              </div>
+              <button class="vzrep-del" aria-label="Remove row"><svg class="vz-icon"><use href="#i-trash-2"/></svg></button>
+            </div>
+          </template>
+          <button class="vzrep-add"><svg class="vz-icon"><use href="#i-plus"/></svg> Add a link</button>
+        </div>
+      </div>
+
+      <!-- DATE PICKER -->
+</div>
+<script>Venzza.mountIcons()</script>

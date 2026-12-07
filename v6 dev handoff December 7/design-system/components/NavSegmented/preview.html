@@ -1,0 +1,10 @@
+<!-- @dsCard group="Navigation" height=140 -->
+<div style="padding:var(--space-7);background:var(--bg-canvas)">
+  <div class="vzseg" role="group" aria-label="Deliverable cadence" id="seg">
+    <button type="button" aria-pressed="true">All</button>
+    <button type="button" aria-pressed="false">Session</button>
+    <button type="button" aria-pressed="false">Month</button>
+    <button type="button" aria-pressed="false">Contract</button>
+  </div>
+</div>
+<script>document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',x===b)))</script>

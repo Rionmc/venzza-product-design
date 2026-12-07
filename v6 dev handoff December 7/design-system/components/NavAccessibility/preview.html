@@ -1,0 +1,20 @@
+<!-- @dsCard group="Navigation" height=670 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<div class="panel">
+        <ul style="margin:0;padding-left:18px;color:var(--text-secondary);font-size:14px;line-height:1.85">
+          <li>Tabs use <code>role="tablist"/"tab"/"tabpanel"</code>; arrow keys move between tabs (a single Tab stop enters the group), and each tab controls its panel.</li>
+          <li>Breadcrumbs are a <code>&lt;nav aria-label="Breadcrumb"&gt;</code> and mark the last item <code>aria-current="page"</code>.</li>
+          <li>Pagination marks the active page with <code>aria-current="page"</code>; prev/next disable at the ends.</li>
+          <li>The active sidebar item and current tab are conveyed by more than colour — weight, background, and the lime accent together.</li>
+          <li>Every control has a visible focus ring and meets the 44px hit target.</li>
+        <li style="list-style:none;margin:10px 0 4px -18px;font-weight:600;color:var(--text-primary)">v2.1 components</li><li>The section rail is a <code>&lt;nav&gt;</code> with <code>aria-current="page"</code> on the open section; each state dot has an <code>aria-label</code> (Complete, Needs attention, Not started, Changed).</li><li>Section tabs update <code>aria-current</code> as you scroll and move focus to the section they jump to.</li><li>The action dock appears only after a selection and never covers content; disabled actions explain why in a tooltip.</li><li>In the collapsed rail, every icon keeps its label as <code>title</code> and accessible name.</li></ul>
+      </div>
+
+      <!-- DO / DON'T -->
+      <div class="g-sub">Do / Don't</div>
+      <div class="dodont">
+        <div class="dc do"><div class="dc-h"><svg class="vz-icon"><use href="#i-circle-check"/></svg>Do</div><ul><li>Keep one clear “you are here” at every level.</li><li>Use tabs for peer views, steps for a sequence.</li><li>Collapse long breadcrumbs in the middle.</li><li>Disable prev/next at the first/last page.</li></ul></div>
+        <div class="dc dont"><div class="dc-h"><svg class="vz-icon"><use href="#i-circle-x"/></svg>Don't</div><ul><li>Nest tabs inside tabs.</li><li>Use tabs when order matters — use steps.</li><li>Hide the current location.</li><li>Paginate when infinite scroll fits better (or vice-versa).</li></ul></div>
+      </div>
+</div>
+<script>Venzza.mountIcons()</script>

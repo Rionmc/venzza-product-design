@@ -1,0 +1,765 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Groups · Project edit workspace</title>
+<script src="./resources.js"></script>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/venzza/components/bundle.css">
+<link rel="stylesheet" href="shared/venzza-dark.css">
+<link rel="stylesheet" href="shared/venzza-app.css">
+<link rel="stylesheet" href="shared/handoff.css">
+<script src="ds/venzza/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:var(--bg-canvas)}
+
+.au-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.au-grid>.au-box:first-child{grid-row:span 2}
+.au-box{background:var(--bg-surface-deep);border-radius:16px;padding:20px 20px 16px;display:flex;flex-direction:column;gap:14px}
+.au-h{display:flex;align-items:flex-start;gap:10px}.au-h>div{flex:1;min-width:0}.au-h h3{margin:0;font-size:15px;font-weight:600}.au-h p{margin:3px 0 0;font-size:12.5px;color:var(--text-tertiary)}
+.au-st{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:999px;font:600 12.5px var(--font-product);white-space:nowrap}
+.au-st .vz-icon{width:13px;height:13px}.au-st.ok{background:var(--bg-surface);color:var(--text-secondary)}.au-st.off{background:color-mix(in srgb,var(--warning-300) 16%,transparent);color:var(--warning-300)}
+.au-bar{display:flex;height:10px;border-radius:999px;overflow:hidden;background:var(--bg-inset);gap:2px}.au-bar i{display:block;height:100%}
+.au-rows{display:flex;flex-direction:column;gap:2px}
+.au-r{display:grid;grid-template-columns:112px minmax(0,1fr) 72px 30px;align-items:center;gap:12px;min-height:38px}
+.au-l{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-secondary)}.au-l i{width:8px;height:8px;border-radius:50%;flex:none}
+.au-sl{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;margin:0;cursor:pointer}
+.au-sl::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--neutral-50);border:0;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.au-sl::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--neutral-50);border:0}
+.au-sl:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.au-n{display:flex;align-items:center;gap:4px}.au-n .pe-in{width:52px;height:32px;padding:0 8px;text-align:right;font-variant-numeric:tabular-nums}.au-n b{font-weight:500;font-size:12.5px;color:var(--text-tertiary)}
+.au-lk{width:28px;height:28px;border:0;border-radius:8px;background:none;color:var(--text-disabled);display:grid;place-items:center;cursor:pointer}.au-lki{width:12px;height:12px}
+.au-lk:hover{background:var(--bg-surface);color:var(--text-secondary)}.au-lk[aria-pressed="true"]{color:var(--text-primary);background:none}.au-lk[aria-pressed="true"]:hover{background:var(--bg-surface)}.au-lk:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.au-sec{margin-bottom:16px;gap:16px}
+.au-pb{all:unset;position:relative;cursor:pointer;width:32px;height:32px;display:grid;place-items:center;border-radius:9px;color:var(--text-tertiary);flex:none}.au-pb:hover,.au-pb[aria-expanded="true"]{background:var(--bg-surface);color:var(--text-primary)}.au-pb:focus-visible{box-shadow:var(--focus-ring)}.au-pb .vz-icon{width:15px;height:15px}
+.au-pb::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);right:0;white-space:nowrap;padding:6px 10px;border-radius:8px;background:var(--bg-surface-raised);box-shadow:var(--shadow-3);color:var(--text-primary);font:500 12px/1.2 var(--font-product);opacity:0;pointer-events:none;transform:translateY(-4px);transition:opacity .14s ease,transform .14s ease;z-index:6}.au-pb:hover::after,.au-pb:focus-visible::after{opacity:1;transform:translateY(0)}.au-pb[aria-expanded="true"]::after{opacity:0}
+.au-paste{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:12px;background:var(--bg-surface)}
+.au-pl{display:flex;align-items:baseline;gap:10px;font-size:13px;font-weight:600}.au-pl small{font-size:12px;font-weight:400;color:var(--text-tertiary)}
+.au-paste textarea{resize:vertical;min-height:96px;line-height:1.5;--field-bg:var(--neutral-950)}
+.au-pv{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.au-pvl{font-size:12.5px;color:var(--text-tertiary);margin-right:4px}
+.au-pv .pv{height:26px;display:inline-flex;align-items:center;padding:0 10px;border-radius:999px;background:var(--bg-inset);font-size:12.5px;color:var(--text-secondary)}.au-pv .pv.dup{text-decoration:line-through;color:var(--text-disabled)}.au-pv .pv.no{text-decoration:line-through;color:var(--status-error-text,#ff8a8a);background:color-mix(in srgb,var(--status-error-text,#ff8a8a) 10%,transparent)}.au-pv .pv.fix{all:unset;cursor:pointer;height:26px;display:inline-flex;align-items:center;gap:5px;padding:0 10px;border-radius:999px;font-size:12.5px;color:var(--warning-300,#f0c070);background:color-mix(in srgb,var(--warning-300,#f0c070) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--warning-300,#f0c070) 40%,transparent)}.au-pv .pv.fix:hover{background:color-mix(in srgb,var(--warning-300,#f0c070) 22%,transparent)}.au-pv .pv.fix:focus-visible{box-shadow:var(--focus-ring)}.au-pv .pv.fix s{opacity:.7}.au-pv .pv.fix .vz-icon{width:12px;height:12px}.au-pv .pv.acc{color:var(--text-primary)}
+.au-pw{display:flex;align-items:flex-start;gap:8px;margin:0;font-size:12.5px;line-height:1.45;color:var(--text-tertiary)}.au-pw .vz-icon{width:14px;height:14px;flex:none;margin-top:1px;color:var(--status-error-text,#ff8a8a)}
+.au-none{padding:10px 12px;font-size:13px;color:var(--text-tertiary)}
+.au-near{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:14px;border-top:1px solid var(--border-subtle,rgba(255,255,255,.06))}.au-near-l{font-size:12.5px;color:var(--text-tertiary);margin-right:4px}
+.pe-tog.au-sugp{border-style:dashed}
+.au-add{all:unset;cursor:pointer;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1.5px dashed var(--neutral-700);color:var(--text-secondary);font:500 13px/1 var(--font-product)}.au-add:hover{color:var(--text-primary);border-color:var(--neutral-500)}.au-add:focus-visible{box-shadow:var(--focus-ring)}.au-add .vz-icon{width:13px;height:13px}
+.au-addw{position:relative;display:inline-flex}.au-addf:focus-within{box-shadow:inset 0 0 0 1.5px var(--neutral-400)}.au-addf{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 14px 0 12px;border-radius:999px;background:var(--bg-inset);box-shadow:inset 0 0 0 1.5px var(--neutral-600)}.au-addf .vz-icon{width:13px;height:13px;color:var(--text-tertiary)}
+.au-in{all:unset;width:200px;font:500 13px/1 var(--font-product);color:var(--text-primary)}.au-in::placeholder{color:var(--text-tertiary)}
+.au-sug{position:absolute;top:calc(100% + 6px);left:0;min-width:260px;z-index:20;padding:6px;border-radius:12px;background:var(--bg-surface-raised);box-shadow:var(--shadow-3);display:flex;flex-direction:column}
+.au-sug button{border:0;background:none;text-align:left;padding:9px 10px;border-radius:8px;color:var(--text-primary);font:500 13.5px var(--font-product);cursor:pointer}.au-sug button.on{background:var(--bg-surface)}.au-sug button.own{color:var(--text-secondary)}.au-sug button:hover{background:var(--bg-surface)}
+@media (max-width:900px){.au-grid{grid-template-columns:1fr}.au-grid>.au-box:first-child{grid-row:auto}}
+/* Mood v2: one chip list; tap to add, star to make main (dev model: 1 main, many others, custom) */
+.mv-chips{display:flex;flex-wrap:wrap;gap:8px}
+.mv-chip{display:inline-flex;align-items:center;height:36px;border-radius:999px;background:var(--neutral-800);color:var(--text-secondary);transition:background .12s}
+.mv-chip:hover{background:var(--neutral-700)}
+.mv-chip button{all:unset;cursor:pointer;box-sizing:border-box;display:inline-flex;align-items:center;height:36px}
+.mv-chip button:focus-visible{box-shadow:var(--focus-ring);border-radius:999px}
+.mv-chip .mv-lbl{padding:0 14px;font:500 13.5px/1 var(--font-product);gap:8px}
+.mv-chip .mv-lbl em{display:none;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.02em;padding:3px 7px;border-radius:999px;background:var(--neutral-950);color:var(--lime-400,#C8FF2C)}
+.mv-chip.on{background:var(--neutral-50);color:var(--neutral-950)}
+.mv-chip.on:hover{background:var(--neutral-200,#e3e5e8)}
+.mv-chip.on .mv-lbl{padding-left:2px}
+.mv-chip .mv-star{position:relative;width:32px;justify-content:center;padding-left:6px;color:var(--neutral-500,#7b8188)}
+.mv-star svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.mv-star:hover{color:var(--neutral-900)}
+.mv-chip.is-main .mv-star{color:var(--neutral-950)}
+.mv-chip.is-main .mv-star svg{fill:currentColor}
+.mv-star::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 8px);left:50%;transform:translate(-50%,4px);white-space:nowrap;padding:6px 10px;border-radius:8px;background:var(--bg-surface-raised);box-shadow:var(--shadow-3);color:var(--text-primary);font:500 12px/1.2 var(--font-product);opacity:0;pointer-events:none;transition:opacity .14s ease,transform .14s ease;z-index:20}
+.mv-star:hover::after,.mv-star:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+.mv-chip .mv-del{width:30px;justify-content:center;padding-right:4px;color:inherit;opacity:.6}
+.mv-del:hover{opacity:1}
+.mv-del .vz-icon{width:13px;height:13px}
+.mv-chip.own .mv-lbl{padding-right:2px}
+.mv-chip.own.on .mv-lbl{padding-left:14px}
+.mv-add{all:unset;cursor:pointer;box-sizing:border-box;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1.5px dashed var(--neutral-700);color:var(--text-secondary);font:500 13.5px/1 var(--font-product)}
+.mv-add:hover{color:var(--text-primary);border-color:var(--neutral-500)}
+.mv-add:focus-visible{box-shadow:var(--focus-ring)}
+.mv-add .vz-icon{width:14px;height:14px}
+.mv-addf{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 4px 0 14px;border-radius:999px;background:var(--bg-inset);box-shadow:inset 0 0 0 1.5px var(--neutral-600)}
+.mv-in{all:unset;width:180px;font:500 13.5px/1 var(--font-product);color:var(--text-primary)}
+.mv-in::placeholder{color:var(--text-tertiary)}
+.mv-addb{all:unset;cursor:pointer;height:28px;padding:0 12px;border-radius:999px;background:var(--neutral-50);color:var(--neutral-950);font:600 12.5px/28px var(--font-product)}
+.mv-addb:focus-visible{box-shadow:var(--focus-ring)}
+.mv-chip.is-main .mv-lbl em{display:inline-block}
+.mv-chip,.mv-chip button{white-space:nowrap;flex:none}
+.mv-hint{margin:12px 0 0;font-size:12.5px;color:var(--text-tertiary)}
+@media (prefers-reduced-motion:reduce){.mv-star::after,.mv-chip{transition:none}}
+.mv-warn{display:flex;align-items:flex-start;gap:8px;margin:14px 0 0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--status-warning-solid,#e0a43a) 12%,transparent);color:var(--status-warning-text,#f0c070);font-size:13px;line-height:1.45}
+.mv-warn .vz-icon{width:15px;height:15px;flex:none;margin-top:2px}
+.pe-li[draggable="true"]{cursor:grab}
+.pe-li.dragging{opacity:.4;box-shadow:inset 0 0 0 1.5px var(--neutral-600)}
+/* In the press: quote cards, star to feature (same star as moods) */
+.pq-col{display:flex;flex-direction:column;gap:20px;min-width:0}
+.hl-icw{position:relative;flex:none}.hl-ic{all:unset;cursor:pointer;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:var(--bg-inset);color:var(--text-secondary);position:relative}.hl-ic:hover{color:var(--text-primary);background:var(--bg-surface-raised)}.hl-ic:focus-visible{box-shadow:var(--focus-ring)}.hl-ic .vz-icon{width:17px;height:17px}
+.hl-ic::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translate(-50%,4px);white-space:nowrap;padding:6px 10px;border-radius:8px;background:var(--bg-surface-raised);box-shadow:var(--shadow-3);color:var(--text-primary);font:500 12px/1.2 var(--font-product);opacity:0;pointer-events:none;transition:opacity .14s,transform .14s;z-index:6}.hl-ic:hover::after{opacity:1;transform:translate(-50%,0)}.hl-ic[aria-expanded="true"]::after{opacity:0}
+.hl-pop{position:absolute;z-index:30;top:calc(100% + 6px);left:0;padding:10px;border-radius:14px;background:var(--bg-surface-raised);box-shadow:var(--shadow-3);display:flex;flex-direction:column;gap:8px}
+.hl-grid{display:grid;grid-template-columns:repeat(6,34px);gap:4px}.hl-o{all:unset;cursor:pointer;width:34px;height:34px;display:grid;place-items:center;border-radius:9px;color:var(--text-secondary)}.hl-o:hover{background:var(--bg-surface);color:var(--text-primary)}.hl-o[aria-pressed="true"]{background:var(--neutral-50);color:var(--neutral-950)}.hl-o:focus-visible{box-shadow:var(--focus-ring)}.hl-o .vz-icon{width:16px;height:16px}
+.hl-auto{all:unset;cursor:pointer;align-self:flex-start;padding:4px 6px;border-radius:6px;font:500 12.5px var(--font-product);color:var(--text-tertiary)}.hl-auto:hover{color:var(--text-primary)}
+.pq-li{align-items:flex-start}
+.pq-li .t .pq-q{font-weight:500;font-size:14px;line-height:1.5;text-wrap:pretty}
+.pq-li .t>span{display:flex!important;align-items:center;gap:8px}
+.pq-feat{font-style:normal;font-size:11px;font-weight:600;padding:2px 7px;border-radius:999px;background:var(--neutral-50);color:var(--neutral-950)}
+.pq-star{all:unset;position:relative;cursor:pointer;display:grid;place-items:center;width:28px;height:28px;margin-top:-4px;border-radius:8px;color:var(--text-tertiary);flex:none}
+.pq-star svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.pq-star:hover{color:var(--text-primary);background:var(--bg-surface-raised)}
+.pq-star:focus-visible{box-shadow:var(--focus-ring)}
+.pq-li.is-feat .pq-star{color:var(--text-primary)}
+.pq-li.is-hid .t{opacity:.5}.pe-aside .pe-quote p{font-family:ui-serif,"New York","Iowan Old Style",Georgia,serif;font-weight:400;letter-spacing:-.005em}.pq-hidt{font-style:normal;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--bg-inset);color:var(--text-tertiary)}
+.pq-eye{position:relative}.pq-eye::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translate(-50%,4px);white-space:nowrap;padding:6px 10px;border-radius:8px;background:var(--bg-surface-raised);box-shadow:var(--shadow-3);color:var(--text-primary);font:500 12px/1.2 var(--font-product);opacity:0;pointer-events:none;transition:opacity .14s,transform .14s;z-index:6}.pq-eye:hover::after,.pq-eye:focus-visible::after{opacity:1;transform:translate(-50%,0)}.pq-eye[disabled]{opacity:.35;cursor:default}
+.pq-li.is-feat .pq-star svg{fill:currentColor}
+.pq-star::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translate(-50%,4px);white-space:nowrap;padding:6px 10px;border-radius:8px;background:var(--bg-surface-raised);box-shadow:var(--shadow-3);color:var(--text-primary);font:500 12px/1.2 var(--font-product);opacity:0;pointer-events:none;transition:opacity .14s ease,transform .14s ease;z-index:20}
+.pq-star:hover::after,.pq-star:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+.pq-show{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:var(--text-secondary)}
+.pq-seg{display:flex;gap:2px;padding:3px;border-radius:10px;background:var(--bg-surface-deep)}
+.pq-seg>button{all:unset;cursor:pointer;padding:6px 12px;border-radius:8px;font:500 12.5px var(--font-product);color:var(--text-tertiary)}
+.pq-seg>button:hover:not([aria-pressed="true"]){color:var(--text-primary)}
+.pq-seg>button[aria-pressed="true"]{background:var(--neutral-50);color:var(--neutral-950);font-weight:600}
+.pq-seg>button:focus-visible{box-shadow:var(--focus-ring)}
+.pq-mini{margin-top:10px;padding:14px 16px;border-radius:14px;background:var(--bg-surface-deep)}
+.pq-mini p{margin:0;font-size:13px;line-height:1.5;color:var(--text-secondary)}
+.pq-mini span{display:block;margin-top:6px;font-size:12px;color:var(--text-tertiary)}
+.pqx-empty{font-size:13px;color:var(--text-tertiary)}
+@media (prefers-reduced-motion:reduce){.pq-star::after{transition:none}}
+/* Contact: contact cards, star = main contact; visibility switch sits in the header */
+.ct-vis{display:inline-flex;align-items:center;gap:10px;font-size:13px;color:var(--text-secondary);cursor:pointer}
+.ct-li{flex-direction:column;align-items:stretch!important;gap:14px;padding:16px 18px 18px!important}
+.ct-top{display:flex;align-items:center;gap:8px;height:32px}
+.ct-top .pq-star{margin-top:0}
+.ct-top .ct-del{width:32px;height:32px}
+.ct-top .pq-feat{line-height:16px}
+.ct-top b{font-size:14px;font-weight:650}
+.ct-del{margin-left:auto}
+.ct-li.is-feat .pq-star{color:var(--text-primary)}
+.ct-li.is-feat .pq-star svg{fill:currentColor}
+.ct-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.pe-list.cards>.ct-li:hover{background:var(--bg-surface)}
+.ct-note{margin:14px 2px 0;font-size:12.5px;color:var(--text-tertiary)}
+@media (max-width:720px){.ct-grid{grid-template-columns:1fr}}
+.ct-own{position:relative;display:block}.ct-own .pe-in{width:100%;padding-right:40px;box-sizing:border-box}.ct-own .pe-ibtn{position:absolute;right:6px;top:50%;transform:translateY(-50%)}
+/* gallery: captions edit in place, tile menu, drag to reorder */
+.pe-gal .gl-fig{border:0;background:var(--bg-surface)}
+.pe-gal .gl-fig[draggable="true"]{cursor:grab}
+.pe-gal .gl-fig.dragging{opacity:.4;box-shadow:inset 0 0 0 1.5px var(--neutral-600)}
+.pe-gal .gl-capbar{padding:6px 6px 8px}
+.gl-cap{all:unset;box-sizing:border-box;display:block;width:100%;padding:6px 8px;border-radius:8px;font:400 12.5px/1.4 var(--font-product);color:var(--text-secondary);cursor:text}
+.gl-cap::placeholder{color:var(--text-tertiary)}
+.gl-cap:hover{background:var(--bg-surface-hover)}
+.gl-cap:focus{background:var(--field-bg);color:var(--text-primary);box-shadow:inset 0 0 0 1px var(--border-default)}
+.gl-cap:focus-visible{box-shadow:var(--focus-ring)}
+.gl-m{all:unset;position:absolute;top:10px;right:10px;width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:rgba(10,10,11,.6);backdrop-filter:blur(6px);color:#fff;cursor:pointer;opacity:0;transition:opacity .12s}
+.gl-fig:hover .gl-m,.gl-m:focus-visible,.gl-m[aria-expanded="true"]{opacity:1}
+.gl-m:focus-visible{box-shadow:var(--focus-ring)}
+.gl-m .vz-icon{width:16px;height:16px}
+.gl-pop{position:absolute;top:46px;right:10px;z-index:5;display:flex;flex-direction:column;min-width:160px;padding:6px;border-radius:12px;background:var(--bg-surface-raised);box-shadow:var(--shadow-3)}
+.gl-pop button{all:unset;cursor:pointer;padding:8px 10px;border-radius:8px;font:500 13px var(--font-product);color:var(--text-primary)}
+.gl-pop button:hover,.gl-pop button:focus-visible{background:var(--bg-surface-hover)}
+.gl-pop button.danger{color:var(--status-danger-text,#ff8a8a)}
+@media (hover:none){.gl-m{opacity:1}}
+.gl-capw{position:relative;display:block}
+.gl-capw .gl-cap{padding-right:32px}
+.gl-clr{all:unset;position:absolute;right:4px;top:50%;transform:translateY(-50%);width:24px;height:24px;display:grid;place-items:center;border-radius:6px;color:var(--text-tertiary);cursor:pointer;opacity:0}
+.gl-capw:hover .gl-clr,.gl-capw:focus-within .gl-clr{opacity:1}
+.gl-clr:hover{color:var(--text-primary);background:var(--bg-surface-raised)}
+.gl-clr:focus-visible{opacity:1;box-shadow:var(--focus-ring)}
+.gl-clr .vz-icon{width:14px;height:14px}
+@media (hover:none){.gl-clr{opacity:1}}
+/* gallery tile actions: star = cover (same star as moods, quotes, contacts), trash = remove; tooltips */
+.gl-acts{position:absolute;top:10px;right:10px;display:flex;gap:6px}
+.gl-ib{all:unset;position:relative;width:30px;height:30px;display:grid;place-items:center;border-radius:8px;background:rgba(10,10,11,.6);backdrop-filter:blur(6px);color:#fff;cursor:pointer;opacity:0;transition:opacity .12s}
+.gl-fig:hover .gl-ib,.gl-ib:focus-visible,.gl-star[aria-pressed="true"]{opacity:1}
+.gl-ib:hover{background:rgba(10,10,11,.8)}
+.gl-ib:focus-visible{box-shadow:var(--focus-ring)}
+.gl-ib .vz-icon{width:15px;height:15px}
+.gl-star svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.gl-star[aria-pressed="true"] svg{fill:currentColor}
+.gl-ib::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);right:0;white-space:nowrap;padding:6px 10px;border-radius:8px;background:var(--bg-surface-raised);box-shadow:var(--shadow-3);color:var(--text-primary);font:500 12px/1.2 var(--font-product);opacity:0;pointer-events:none;transform:translateY(-4px);transition:opacity .14s ease,transform .14s ease;z-index:6}
+.gl-ib:hover::after,.gl-ib:focus-visible::after{opacity:1;transform:translateY(0)}
+@media (hover:none){.gl-ib{opacity:1}}
+@media (prefers-reduced-motion:reduce){.gl-ib::after{transition:none}}
+/* cover: view switch beside the title; image actions live on the image (hover), like gallery tiles */
+.cv-top{flex-direction:row!important;align-items:center!important;justify-content:space-between}
+.cv-acts{width:auto!important}
+.cv-top .pe-seg{background:none;border:0;padding:0;margin:0}
+.cv-top .pe-seg button{color:var(--text-tertiary)}
+.cv-top .pe-seg button[aria-pressed="true"]{background:var(--bg-surface-raised);box-shadow:none;color:var(--text-primary)}
+.cv-fw{position:relative}
+.cv-stage.mobile .cv-fw,.cv-stage.card .cv-fw{display:inline-block}
+.cv-stage.card .cv-fw{width:340px;max-width:100%}
+.cv-tools{position:absolute;top:12px;right:12px;z-index:4;display:flex;gap:6px}
+.cv-ib{all:unset;position:relative;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:rgba(10,10,11,.6);backdrop-filter:blur(6px);color:#fff;cursor:pointer;opacity:0;transition:opacity .12s}
+.cv-fw:hover .cv-ib,.cv-ib:focus-visible,.cv-fw:focus-within .cv-ib{opacity:1}
+.cv-ib:hover{background:rgba(10,10,11,.8)}
+.cv-ib:focus-visible{box-shadow:var(--focus-ring)}
+.cv-ib .vz-icon{width:16px;height:16px}
+.cv-ib::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);right:0;white-space:nowrap;padding:6px 10px;border-radius:8px;background:var(--bg-surface-raised);box-shadow:var(--shadow-3);color:var(--text-primary);font:500 12px/1.2 var(--font-product);opacity:0;pointer-events:none;transform:translateY(-4px);transition:opacity .14s ease,transform .14s ease}
+.cv-ib:hover::after,.cv-ib:focus-visible::after{opacity:1;transform:translateY(0)}
+.cv-glass{background:rgba(10,10,11,.6)!important;backdrop-filter:blur(6px);color:#fff!important;border-color:rgba(255,255,255,.18)!important}
+@media (hover:none){.cv-ib{opacity:1}}
+@media (prefers-reduced-motion:reduce){.cv-ib::after{transition:none}}
+.cv-stage.mobile,.cv-stage.card{border:0!important}
+.cv-top .pe-seg button,.cv-top .pe-seg button[aria-pressed="true"]{font-weight:500}
+/* cover lives in one soft container; switching views eases the height instead of jumping */
+.pe-body .cv{padding:18px 20px 16px;border-radius:20px;background:var(--bg-surface-deep)}
+.cv .cv-stage{margin-top:14px}
+.cv-body .cv-stage{animation:cv-in .26s ease}
+@keyframes cv-in{from{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.cv-body .cv-stage{animation:none}}
+.cv-foot p:empty{display:none}
+.cv-foot:has(p:empty){display:none}
+/* marketplace card preview: the project name reads as the title */
+.cv-mk b,.cv-mk b span{font-size:17px;line-height:1.3;font-weight:700;color:var(--text-primary)}
+.mv-col{min-width:0;display:flex;flex-direction:column}
+.pe-card.mv-card{padding:24px 24px 26px}
+.mv-out{margin:12px 4px 0;font-size:12.5px;line-height:1.5;color:var(--text-tertiary)}
+/* important dates: run dates + editable key dates (date, what happens, why it matters) */
+.kd-h{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;font-size:14px;font-weight:650}
+.kd-h small{font-size:12.5px;font-weight:400;color:var(--text-tertiary)}
+.kd-run{margin-bottom:32px}
+.kd-li{align-items:flex-start!important;gap:16px}
+.kd-when{flex:0 0 120px;font-size:14px;font-weight:650;padding-top:1px}
+.kd-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.kd-t b{font-size:14px;font-weight:500}
+.kd-t>span{font-size:13px;color:var(--text-tertiary);line-height:1.45}
+.kd-li.editing{display:block!important;background:var(--bg-surface-raised)!important}
+.kd-form{display:flex;flex-direction:column;gap:14px;width:100%}
+.kd-row{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px}
+.ed-acts{display:flex;gap:8px;align-items:center}.ed-del{margin-left:auto}
+.run-v{display:flex;align-items:center;gap:14px}.run-ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--bg-surface-raised);color:var(--text-secondary);flex:none}
+.run-err{margin:-4px 0 0;font-size:12.5px;color:var(--status-error-text)}
+input.pe-in[type="date"]{color-scheme:dark}
+@media (max-width:720px){.kd-row{grid-template-columns:1fr}}
+</style>
+</helmet>
+<dc-import name="TopNav" flow-links="true" active="projects" bell="rest" brand="lockup" brand-tone="white" brand-size="24" nav-layout="centered" search-mode="takeover" header-width="{{hw}}" divider="{{hdiv}}" tone="{{htone}}" account="avatar" hint-size="100%,60px"></dc-import>
+<div class="{{peCls}}">
+<aside class="pe-rail" aria-label="Project sections">
+<div class="pe-ctx">
+<div class="{{projCls}}" data-tip="{{f.name}}"><span class="th" aria-hidden="true" style="background: {{pm.bg}}">{{pm.i}}</span><span class="t"><b>{{f.name}}</b><span><i></i>{{projSt}}</span></span></div>
+<div class="pe-str"><div class="pe-str-top"><span>Project strength</span><b>{{strength}}%</b></div><div class="pe-bar-track"><i style="width: {{strength}}%"></i></div><p>{{strengthTxt}}</p></div>
+</div>
+<div class="pe-navc"><nav class="pe-nav">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="10"><sc-if value="{{n.g}}" hint-placeholder-val="{{false}}"><div class="pe-grp">{{n.g}}</div></sc-if><button type="button" class="pe-item" aria-current="{{n.cur}}" data-s="{{n.k}}" onClick="{{go}}"><svg class="vz-icon" aria-hidden="true"><use href="#{{n.i}}"></use></svg><span class="l">{{n.l}}</span><span class="{{n.stCls}}" aria-label="{{n.stLbl}}"><sc-if value="{{n.ok}}" hint-placeholder-val="{{true}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-check"></use></svg></sc-if></span></button></sc-for>
+</nav>
+<div class="pe-rail-foot"><button type="button" class="pe-colbtn" aria-label="{{collapseLbl}}" aria-pressed="{{collapseA}}" data-tip="{{collapseLbl}}" onClick="{{toggleRail}}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M9 4v16"></path><path class="pe-rail-ar" d="M15.5 10l-2 2 2 2"></path></svg></button><button type="button" class="vz-btn vz-btn--secondary sm" onClick="{{importDoc}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-upload"></use></svg>Import from document</button></div>
+</div>
+</aside>
+
+<main class="pe-main">
+<div class="pe-top">
+<a class="pe-back" href="{{backHref}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg><span>{{backLbl}}</span></a>
+<div class="pe-crumb"><span>Edit project</span><svg class="vz-icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg><b>{{secLabel}}</b></div>
+<div class="pe-top-end">
+<span class="{{saveCls}}" role="status"><sc-if value="{{isSaved}}" hint-placeholder-val="{{true}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-check"></use></svg></sc-if><sc-if value="{{notSaved}}" hint-placeholder-val="{{false}}"><i></i></sc-if>{{saveTxt}}</span>
+<button type="button" class="vz-btn vz-btn--secondary sm" onClick="{{pgPreview}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-eye"></use></svg>Sponsor preview</button>
+<sc-if value="{{hasChanges}}" hint-placeholder-val="{{true}}"><a class="vz-btn vz-btn--primary sm pe-pub" href="PN-Project-AsSponsor.dc.html">Review &amp; publish<span class="n">{{changes}}</span></a></sc-if><sc-if value="{{noChanges}}" hint-placeholder-val="{{false}}"><button type="button" class="vz-btn vz-btn--primary sm pe-pub" disabled title="{{pubTip}}">{{pubLbl}}</button></sc-if>
+</div>
+</div>
+
+<div class="pe-body">
+<sc-if value="{{s.overview}}" hint-placeholder-val="{{false}}">
+<sc-if value="{{ov.v2}}" hint-placeholder-val="{{false}}">
+<div class="pe-head"><div><h1>Overview</h1></div></div>
+<section class="ov-hero" aria-label="Project strength and next step">
+<div class="{{ov.ringCls}}" data-v="{{strength}}" data-k="{{f.name}}" role="img" aria-label="{{ov.ringAria}}"><svg viewBox="0 0 148 148" aria-hidden="true"><circle class="bg" cx="74" cy="74" r="64"></circle><circle class="fg" cx="74" cy="74" r="64" stroke-dasharray="{{ov.dash}}"></circle></svg><span><b>{{strength}}%</b><small>strength</small></span></div>
+<div class="ov-next">
+<small class="ov-eye">{{ov.eye}}</small>
+<h2>{{ov.nTitle}}</h2>
+<p>{{ov.nSub}}</p>
+<sc-if value="{{ov.hasNext}}" hint-placeholder-val="{{true}}"><button type="button" class="vz-btn vz-btn--primary" data-s="{{ov.nS}}" onClick="{{go}}">{{ov.nAct}}<svg class="vz-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button></sc-if>
+<sc-if value="{{ov.hasPub}}" hint-placeholder-val="{{false}}"><a class="vz-btn vz-btn--primary" href="PN-Project-AsSponsor.dc.html">Review &amp; publish<svg class="vz-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></sc-if>
+<sc-if value="{{ov.hasThen}}" hint-placeholder-val="{{true}}"><div class="ov-then"><span>Up next</span><sc-for list="{{ov.then}}" as="x" hint-placeholder-count="2"><button type="button" class="ov-tl" data-s="{{x.k}}" onClick="{{go}}">{{x.l}}<em>{{x.add}}</em></button></sc-for></div></sc-if>
+</div>
+</section>
+<sc-for list="{{ov.groups}}" as="g" hint-placeholder-count="4"><section class="ov-grp" aria-label="{{g.n}}"><h3>{{g.n}}</h3><div class="ov-list">
+<sc-for list="{{g.rows}}" as="r" hint-placeholder-count="2"><button type="button" class="ov-row" data-s="{{r.k}}" onClick="{{go}}"><svg class="vz-icon" aria-hidden="true"><use href="#{{r.i}}"></use></svg><span class="ov-t"><b>{{r.l}}</b><span>{{r.sum}}</span></span><span class="{{r.tagCls}}">{{r.tag}}</span><svg class="vz-icon ov-chev" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button></sc-for>
+<sc-if value="{{g.hasDone}}" hint-placeholder-val="{{true}}"><div class="ov-done"><svg class="vz-icon" aria-hidden="true"><use href="#i-check"></use></svg><span>{{g.doneN}}</span><sc-for list="{{g.done}}" as="d" hint-placeholder-count="1"><button type="button" data-s="{{d.k}}" onClick="{{go}}">{{d.l}}</button></sc-for></div></sc-if>
+</div></section></sc-for>
+</sc-if>
+<sc-if value="{{ov.v1}}" hint-placeholder-val="{{true}}">
+<div class="pe-head"><div><h1>Overview</h1><p>Everything sponsors see about this project, section by section. Pick one to edit it. Changes save as you go and go live when you publish.</p></div></div>
+<div class="pe-ov">
+<div class="pe-card"><div class="pe-ring"><div class="{{ringCls}}"><svg viewBox="0 0 92 92" aria-hidden="true"><circle class="bg" cx="46" cy="46" r="40"></circle><circle class="fg" cx="46" cy="46" r="40" stroke-dasharray="{{ringDash}}"></circle></svg><b>{{strength}}%</b></div><div><h3>Project strength</h3><p>{{strengthTxt}}. Complete projects get about 3× more sponsor requests.</p><sc-if value="{{galleryEmpty}}" hint-placeholder-val="{{true}}"><button type="button" class="vz-btn vz-btn--secondary sm" data-s="{{ringGo}}" onClick="{{go}}"><svg class="vz-icon" aria-hidden="true"><use href="#{{ringIc}}"></use></svg>{{ringLbl}}</button></sc-if></div></div></div>
+<div class="pe-card"><h2>Before you publish</h2><p class="sub">{{pubNote}}</p>
+<div class="pe-todo">
+<sc-for list="{{todo}}" as="t" hint-placeholder-count="3"><div class="pe-todo-r"><svg class="{{t.icCls}}" aria-hidden="true"><use href="#{{t.ic}}"></use></svg><span class="t">{{t.title}}<span>{{t.sub}}</span></span><sc-if value="{{t.hasGo}}" hint-placeholder-val="{{true}}"><button type="button" class="pe-go" data-s="{{t.s}}" onClick="{{go}}">{{t.act}}<svg class="vz-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button></sc-if></div></sc-for>
+</div></div>
+</div>
+<div class="pe-secs"><sc-for list="{{secCards}}" as="c" hint-placeholder-count="9"><button type="button" class="pe-sc" data-s="{{c.k}}" onClick="{{go}}"><span class="pe-sc-h"><svg class="vz-icon" aria-hidden="true"><use href="#{{c.i}}"></use></svg>{{c.l}}<span class="{{c.stCls}}"><sc-if value="{{c.ok}}" hint-placeholder-val="{{true}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-check"></use></svg></sc-if></span></span><span>{{c.sum}}</span></button></sc-for></div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{s.basics}}" hint-placeholder-val="{{false}}">
+<div class="pe-head"><div><h1>Project basics</h1><p>The first thing sponsors read. Keep the name and tagline short.</p></div></div>
+<sc-if value="{{cvHero}}" hint-placeholder-val="{{true}}"><section class="cv" aria-labelledby="cv-h"><div class="cv-top"><div><h2 id="cv-h" class="cv-t">Cover image</h2></div><sc-if value="{{cvHas}}" hint-placeholder-val="{{true}}"><div class="cv-acts"><div class="pe-seg" role="group" aria-label="Preview size"><sc-for list="{{cvTabs}}" as="t" hint-placeholder-count="3"><button type="button" aria-pressed="{{t.on}}" data-v="{{t.k}}" onClick="{{cvTab}}">{{t.l}}</button></sc-for></div></div></sc-if></div><sc-if value="{{cvHas}}" hint-placeholder-val="{{true}}"><div class="cv-body"><div class="{{cvStageCls}}"><div class="cv-fw"><div class="cv-tools"><sc-if value="{{cvIdle}}" hint-placeholder-val="{{true}}"><button type="button" class="cv-ib" aria-label="Reposition the cover" data-tip="Reposition" onClick="{{cvRepoStart}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-arrow-up-down"></use></svg></button><button type="button" class="cv-ib" aria-label="Replace the cover" data-tip="Replace" onClick="{{cvUpload}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-upload"></use></svg></button><button type="button" class="cv-ib" aria-label="Remove the cover" data-tip="Remove" onClick="{{cvRemove}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-trash-2"></use></svg></button></sc-if><sc-if value="{{cvRepo}}" hint-placeholder-val="{{false}}"><button type="button" class="vz-btn vz-btn--secondary sm cv-glass" onClick="{{cvCancel}}">Cancel</button><button type="button" class="vz-btn sm pe-solid" onClick="{{cvSave}}">Save position</button></sc-if></div><div class="{{cvFrameCls}}" tabIndex="0" role="{{cvRole}}" aria-label="{{cvAria}}" aria-roledescription="{{cvRd}}" onPointerDown="{{cvDown}}" onKeyDown="{{cvKey}}"><img class="cv-img" src="_blob/7152c5d91748ce4f24981c97bec4308f" alt="" draggable="false" style="object-position: {{cvPos}}"><div class="cv-grid" aria-hidden="true"><i></i><i></i></div><div class="cv-ov" aria-hidden="true"><div class="cv-ttl"><span class="zl">Title area</span><span class="by"><i>SS</i>by Sahara Sound Collective</span><b>{{f.name}}</b><span class="tg">{{f.tag}}</span></div><div class="cv-card"><span class="zl">Sponsorship card</span><span class="k">Sponsorship</span><b>From $50,000</b><span class="ln"></span><span class="bt"></span></div></div><sc-if value="{{cvRepo}}" hint-placeholder-val="{{false}}"><span class="cv-hint"><svg class="vz-icon" aria-hidden="true"><use href="#i-arrow-up-down"></use></svg>Drag to reposition</span></sc-if></div></div><div class="cv-mk"><b>{{f.name}}</b><span>{{f.tag}}</span><span class="m">Music · Indio, CA · From $50,000</span></div></div><div class="cv-foot"><p>{{cvNote}}</p></div><sc-if value="{{cvLow}}" hint-placeholder-val="{{false}}"><div class="cv-warn" role="status"><svg class="vz-icon" aria-hidden="true"><use href="#i-alert-triangle"></use></svg><span><b>This image may look soft on large screens.</b> It’s 1200px wide; covers are shown up to 2400px wide. <button type="button" class="cv-lnk" onClick="{{cvUpload}}">Replace image</button></span></div></sc-if></div></sc-if><sc-if value="{{cvEmpty}}" hint-placeholder-val="{{false}}"><div class="cv-drop"><svg class="vz-icon" aria-hidden="true"><use href="#i-image"></use></svg><b>Add a cover image</b><p>It’s the first thing sponsors see: full width at the top of your project and on your marketplace card. Use a landscape photo at least 2400px wide.</p><div class="cv-drop-a"><button type="button" class="vz-btn sm pe-solid" onClick="{{cvUpload}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-upload"></use></svg>Upload image</button><button type="button" class="vz-btn vz-btn--secondary sm" onClick="{{cvUpload}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-images"></use></svg>Choose from gallery</button></div><span class="cv-meta">JPG or PNG · up to 20 MB · or drop a file here</span></div></sc-if></section></sc-if>
+<div class="pe-split"><div class="pe-card"><div class="pe-form">
+<div class="pe-f"><label for="b-name">Project name <small>{{f.nameN}}/60</small></label><input id="b-name" class="pe-in" maxlength="60" value="{{f.name}}" data-k="name" onChange="{{field}}" onInput="{{field}}"></div>
+<div class="pe-f"><label for="b-tag">Tagline <small>{{f.tagN}}/90</small></label><input id="b-tag" class="pe-in" maxlength="90" value="{{f.tag}}" data-k="tag" onChange="{{field}}" onInput="{{field}}"></div>
+<div class="pe-2"><div class="pe-f"><label for="b-cat">Category</label><select id="b-cat" class="pe-in" value="{{f.cat}}" data-k="cat" onChange="{{field}}"><option>Music</option><option>Live events</option><option>Art &amp; culture</option><option>Film &amp; series</option><option>Sports</option><option>Food &amp; drink</option><option>Technology</option><option>Gaming</option><option>Fashion &amp; beauty</option><option>Travel &amp; outdoors</option></select></div><div class="pe-f"><label for="b-loc">Location</label><input id="b-loc" class="pe-in" value="{{f.loc}}" data-k="loc" onChange="{{field}}" onInput="{{field}}"></div></div>
+<div class="pe-f"><label for="b-org">Organizer</label><input id="b-org" class="pe-in" value="{{f.org}}" data-k="org" onChange="{{field}}" onInput="{{field}}"></div>
+<div class="pe-f"><label for="b-desc">Description <small>{{f.descN}}/1,200</small></label><textarea id="b-desc" class="pe-in" rows="5" maxlength="1200" value="{{f.desc}}" data-k="desc" onChange="{{field}}" onInput="{{field}}"></textarea></div>
+<sc-if value="{{cvThumb}}" hint-placeholder-val="{{false}}"><div class="pe-f"><div class="lb">Cover image</div><div class="pe-cover"><img class="img" src="_blob/7152c5d91748ce4f24981c97bec4308f" alt="Festival crowd at sunset" style="object-fit:cover"><div><button type="button" class="vz-btn vz-btn--secondary sm"><svg class="vz-icon" aria-hidden="true"><use href="#i-upload"></use></svg>Replace</button><p class="hint">16:9, at least 1600px wide. Shown at the top of your project and in the marketplace.</p></div></div></div></sc-if>
+</div></div>
+<div class="pe-aside"><div class="pe-tip"><b><svg class="vz-icon" aria-hidden="true"><use href="#i-sparkle"></use></svg>What works</b>Lead with the audience, not the event: “120,000 music fans over two weekends” beats “Our annual festival”.</div><div class="pe-tip"><b><svg class="vz-icon" aria-hidden="true"><use href="#i-eye"></use></svg>Sponsors see</b>Name, tagline and cover on every marketplace card. The description appears on your project page.</div></div>
+</div>
+</sc-if>
+
+<sc-if value="{{s.mood}}" hint-placeholder-val="{{false}}">
+<div class="pe-head"><div><h1>Mood</h1><p>Pick every mood that fits. Star the one that fits best: that’s your main mood, and sponsors match on it.</p></div></div>
+<div class="pe-split"><div class="mv-col"><div class="pe-card mv-card"><div class="pe-form">
+<dc-import name="MV-Moods" head="false" hint="false" main="{{mvMainP}}" sel="{{mvSelP}}" own="{{mvOwnP}}" on-change="{{mvSet}}" hint-size="100%,300px"></dc-import>
+</div></div><p class="mv-out">Tap a mood to add or remove it, and ☆ to make it the main one. Moods you add yourself can’t be the main mood.</p></div>
+<div class="pe-aside"><div class="pe-tip"><b><svg class="vz-icon" aria-hidden="true"><use href="#i-eye"></use></svg>Where it shows</b>Your main mood appears as a chip on your marketplace card and is what sponsors match on. Other moods help sponsors find you when they filter.</div></div>
+</div>
+</sc-if>
+
+<sc-if value="{{s.dates}}" hint-placeholder-val="{{false}}">
+<div class="pe-head"><div><h1>Important dates</h1><p>When the project runs, and the deadlines sponsors plan around.</p></div></div>
+<h3 class="kd-h">When it runs</h3>
+<div class="pe-card kd-run"><sc-if value="{{run.view}}" hint-placeholder-val="{{true}}"><div class="run-v"><span class="run-ic"><svg class="vz-icon" aria-hidden="true"><use href="#i-calendar"></use></svg></span><span class="kd-t"><b>{{run.range}}</b><span>{{run.len}}</span></span><button type="button" class="pe-ibtn bare" aria-label="Edit when it runs" onClick="{{runEdit}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-pencil"></use></svg></button></div></sc-if><sc-if value="{{run.edit}}" hint-placeholder-val="{{false}}"><div class="kd-form"><div class="pe-2"><div class="pe-f"><label for="d-s">First day</label><input id="d-s" class="pe-in" type="date" value="{{run.s}}" data-k="s" onChange="{{runField}}" onInput="{{runField}}"></div><div class="pe-f"><label for="d-e">Last day</label><input id="d-e" class="pe-in" type="date" min="{{run.s}}" value="{{run.e}}" data-k="e" onChange="{{runField}}" onInput="{{runField}}"></div></div><sc-if value="{{run.bad}}" hint-placeholder-val="{{false}}"><p class="run-err">The last day can’t be before the first day.</p></sc-if><span class="ed-acts"><button type="button" class="vz-btn pe-solid sm" disabled="{{run.noSave}}" onClick="{{runSave}}">Save</button><sc-if value="{{run.canCancel}}" hint-placeholder-val="{{true}}"><button type="button" class="vz-btn vz-btn--ghost sm" onClick="{{runCancel}}">Cancel</button></sc-if></span></div></sc-if></div>
+<h3 class="kd-h">Key dates <small>Deadlines and milestones sponsors see on your page</small></h3>
+<div class="pe-list pe-dates cards">
+<sc-for list="{{kd.items}}" as="d" hint-placeholder-count="3"><div class="{{d.cls}}">
+<sc-if value="{{d.view}}" hint-placeholder-val="{{true}}"><b class="kd-when">{{d.when}}</b><span class="kd-t"><b>{{d.titleV}}</b><sc-if value="{{d.hasWhy}}" hint-placeholder-val="{{true}}"><span>{{d.why}}</span></sc-if></span><button type="button" class="pe-ibtn bare" aria-label="{{d.editL}}" data-i="{{d.i}}" onClick="{{kdEdit}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-pencil"></use></svg></button></sc-if>
+<sc-if value="{{d.edit}}" hint-placeholder-val="{{false}}"><div class="kd-form"><div class="kd-row"><div class="pe-f"><label for="{{d.idD}}">Date</label><input id="{{d.idD}}" class="pe-in" type="date" value="{{d.date}}" data-i="{{d.i}}" data-k="date" onChange="{{kdField}}" onInput="{{kdField}}"></div><div class="pe-f"><label for="{{d.idT}}">What happens</label><input id="{{d.idT}}" class="pe-in" placeholder="e.g. Last day to secure a package" maxlength="60" value="{{d.title}}" data-i="{{d.i}}" data-k="title" onChange="{{kdField}}" onInput="{{kdField}}"></div></div><div class="pe-f"><label for="{{d.idW}}">Why it matters <small>Optional</small></label><input id="{{d.idW}}" class="pe-in" placeholder="e.g. Sponsors after this date miss the printed program" maxlength="120" value="{{d.why}}" data-i="{{d.i}}" data-k="why" onChange="{{kdField}}" onInput="{{kdField}}"></div><span class="ed-acts"><button type="button" class="vz-btn pe-solid sm" disabled="{{d.noSave}}" onClick="{{edSave}}">{{d.saveL}}</button><button type="button" class="vz-btn vz-btn--ghost sm" onClick="{{edCancel}}">Cancel</button><sc-if value="{{d.canDel}}" hint-placeholder-val="{{true}}"><button type="button" class="vz-btn vz-btn--ghost sm pe-danger-ghost ed-del" data-i="{{d.i}}" onClick="{{kdDel}}">Remove</button></sc-if></span></div></sc-if>
+</div></sc-for>
+<button type="button" class="pe-add" onClick="{{kdAdd}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-plus"></use></svg>Add a key date</button>
+</div>
+</sc-if>
+
+<sc-if value="{{s.highlights}}" hint-placeholder-val="{{false}}">
+<div class="pe-head"><div><h1>Highlights &amp; differentials</h1><p>Three to five reasons a sponsor should pick you. Drag to set the order sponsors see them in.</p></div></div>
+<div class="pe-list cards">
+<sc-for list="{{hls}}" as="h" hint-placeholder-count="4"><div class="{{h.cls}}" data-i="{{h.i}}" data-flip="{{h.fk}}" draggable="{{h.dragA}}" onDragStart="{{hlDS}}" onDragOver="{{hlOv}}" onDrop="{{hlDp}}" onDragEnd="{{hlEnd}}"><svg class="vz-icon grip" aria-hidden="true"><use href="#i-grip-vertical"></use></svg>
+<sc-if value="{{h.view}}" hint-placeholder-val="{{true}}"><span class="hl-icw"><button type="button" class="hl-ic" aria-label="{{h.icL}}" aria-expanded="{{h.icOpen}}" data-tip="Change icon" data-i="{{h.i}}" onClick="{{hlIcT}}"><svg class="vz-icon" aria-hidden="true"><use href="{{h.ic}}"></use></svg></button><sc-if value="{{h.icOpen}}" hint-placeholder-val="{{false}}"><div class="hl-pop" role="dialog" aria-label="Choose an icon"><div class="hl-grid"><sc-for list="{{h.icons}}" as="o" hint-placeholder-count="12"><button type="button" class="hl-o" aria-pressed="{{o.on}}" aria-label="{{o.l}}" title="{{o.l}}" data-i="{{o.i}}" data-ic="{{o.id}}" onClick="{{hlIcSet}}"><svg class="vz-icon" aria-hidden="true"><use href="{{o.ic}}"></use></svg></button></sc-for></div><button type="button" class="hl-auto" data-i="{{h.i}}" data-ic="auto" onClick="{{hlIcSet}}">Use suggested</button></div></sc-if></span><span class="t"><b>{{h.title}}</b><span>{{h.text}}</span></span><span class="acts"><button type="button" class="pe-ibtn bare" aria-label="Move up" data-i="{{h.i}}" data-k="-1" disabled="{{h.first}}" onClick="{{hlMove}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></button><button type="button" class="pe-ibtn bare" aria-label="Move down" data-i="{{h.i}}" data-k="1" disabled="{{h.last}}" onClick="{{hlMove}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg></button><button type="button" class="pe-ibtn bare" aria-label="{{h.editLbl}}" data-i="{{h.i}}" onClick="{{hlEdit}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-pencil"></use></svg></button></span></sc-if>
+<sc-if value="{{h.edit}}" hint-placeholder-val="{{false}}"><span class="t"><input class="pe-in" aria-label="Highlight title" value="{{h.title}}" data-i="{{h.i}}" data-k="title" onChange="{{hlField}}" onInput="{{hlField}}"><textarea class="pe-in" rows="2" aria-label="Highlight detail" value="{{h.text}}" data-i="{{h.i}}" data-k="text" onChange="{{hlField}}" onInput="{{hlField}}"></textarea><span class="ed-acts"><button type="button" class="vz-btn pe-solid sm" disabled="{{h.noSave}}" onClick="{{edSave}}">{{h.saveL}}</button><button type="button" class="vz-btn vz-btn--ghost sm" onClick="{{edCancel}}">Cancel</button><sc-if value="{{h.canDel}}" hint-placeholder-val="{{true}}"><button type="button" class="vz-btn vz-btn--ghost sm pe-danger-ghost ed-del" data-i="{{h.i}}" onClick="{{hlDel}}">Remove</button></sc-if></span></span></sc-if>
+</div></sc-for>
+<sc-if value="{{hlCanAdd}}" hint-placeholder-val="{{true}}"><button type="button" class="pe-add" onClick="{{hlAdd}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-plus"></use></svg>Add a highlight</button></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{s.press}}" hint-placeholder-val="{{false}}">
+<div class="pe-head"><div><h1>In the press</h1><p>Star one to feature it. Show up to two more, or hide them for now.</p></div></div>
+<div class="pe-split"><div class="pq-col">
+<div class="pe-list cards">
+<sc-for list="{{pq.items}}" as="q" hint-placeholder-count="3"><div class="{{q.cls}}">
+<sc-if value="{{q.view}}" hint-placeholder-val="{{true}}"><button type="button" class="pq-star" aria-pressed="{{q.featA}}" aria-label="{{q.starL}}" data-tip="{{q.starT}}" data-i="{{q.i}}" onClick="{{pqFeat}}"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"></path></svg></button><span class="t"><b class="pq-q">{{q.qq}}</b><span>{{q.src}}<sc-if value="{{q.feat}}" hint-placeholder-val="{{false}}"><em class="pq-feat">Featured</em></sc-if><sc-if value="{{q.hid}}" hint-placeholder-val="{{false}}"><em class="pq-hidt">Hidden</em></sc-if></span></span><span class="acts"><sc-if value="{{q.canHide}}" hint-placeholder-val="{{true}}"><button type="button" class="pe-ibtn bare pq-eye" aria-pressed="{{q.eyeA}}" aria-label="{{q.eyeL}}" data-tip="{{q.eyeT}}" disabled="{{q.eyeDis}}" data-i="{{q.i}}" onClick="{{pqHide}}"><svg class="vz-icon" aria-hidden="true"><use href="{{q.eyeIc}}"></use></svg></button></sc-if><button type="button" class="pe-ibtn bare" aria-label="{{q.editL}}" data-i="{{q.i}}" onClick="{{pqEdit}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-pencil"></use></svg></button></span></sc-if>
+<sc-if value="{{q.edit}}" hint-placeholder-val="{{false}}"><span class="t"><textarea class="pe-in" rows="3" maxlength="240" aria-label="Quote" placeholder="What they said" value="{{q.q}}" data-i="{{q.i}}" data-k="q" onChange="{{pqField}}" onInput="{{pqField}}"></textarea><span class="pe-2"><input class="pe-in" aria-label="Who said it" placeholder="Who said it" value="{{q.by}}" data-i="{{q.i}}" data-k="by" onChange="{{pqField}}" onInput="{{pqField}}"><input class="pe-in" aria-label="Publication" placeholder="Publication" value="{{q.pub}}" data-i="{{q.i}}" data-k="pub" onChange="{{pqField}}" onInput="{{pqField}}"></span><span class="ed-acts"><button type="button" class="vz-btn pe-solid sm" disabled="{{q.noSave}}" onClick="{{edSave}}">{{q.saveL}}</button><button type="button" class="vz-btn vz-btn--ghost sm" onClick="{{edCancel}}">Cancel</button><sc-if value="{{q.canDel}}" hint-placeholder-val="{{true}}"><button type="button" class="vz-btn vz-btn--ghost sm pe-danger-ghost ed-del" data-i="{{q.i}}" onClick="{{pqDel}}">Remove</button></sc-if></span></span></sc-if>
+</div></sc-for>
+<sc-if value="{{pq.canAdd}}" hint-placeholder-val="{{true}}"><button type="button" class="pe-add" onClick="{{pqAdd}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-plus"></use></svg>Add a quote</button></sc-if>
+</div>
+
+</div>
+<div class="pe-aside"><div class="pe-eyebrow">Preview</div><sc-if value="{{pq.has}}" hint-placeholder-val="{{true}}"><div class="pe-quote"><svg class="vz-icon" aria-hidden="true"><use href="#i-quote"></use></svg><p>{{pq.fq}}</p><span>{{pq.fsrc}}</span></div><sc-for list="{{pq.others}}" as="o" hint-placeholder-count="2"><div class="pq-mini"><p>{{o.q}}</p><span>{{o.src}}</span></div></sc-for></sc-if><sc-if value="{{pq.none}}" hint-placeholder-val="{{false}}"><p class="pqx-empty">Your featured quote shows here.</p></sc-if></div></div>
+</sc-if>
+
+<sc-if value="{{s.reach}}" hint-placeholder-val="{{false}}">
+<div class="pe-head"><div><h1>Reach</h1><p>Where your audience follows you. Sponsors compare these numbers across projects, so keep them current.</p></div><div class="pe-head-end"><button type="button" class="vz-btn vz-btn--secondary sm"><svg class="vz-icon" aria-hidden="true"><use href="#i-plus"></use></svg>Add channel</button></div></div>
+<div class="pe-stats" style="margin-bottom:16px"><div><b>642K</b><span>Total followers</span></div><div><b>2.1M</b><span>Monthly impressions</span></div><div><b>5.6%</b><span>Avg. engagement</span></div><div><b>120K</b><span>On-site attendance</span></div></div>
+<div class="pe-list cards">
+<div class="pe-ch h"><span></span><span>Channel</span><span>Followers</span><span>Impressions / mo</span><span>Engagement</span><span></span></div>
+<div class="pe-ch"><span class="av"><svg class="vz-icon" aria-hidden="true"><use href="#i-camera"></use></svg></span><span><b>Instagram</b><small>@saharasound</small></span><span class="num">480K</span><span class="num">1.2M</span><span class="num">6.2%</span><button type="button" class="pe-ibtn bare" aria-label="Edit Instagram"><svg class="vz-icon" aria-hidden="true"><use href="#i-pencil"></use></svg></button></div>
+<div class="pe-ch"><span class="av"><svg class="vz-icon" aria-hidden="true"><use href="#i-video"></use></svg></span><span><b>YouTube</b><small>Sahara Sound</small></span><span class="num">120K</span><span class="num">860K</span><span class="num">4.1%</span><button type="button" class="pe-ibtn bare" aria-label="Edit YouTube"><svg class="vz-icon" aria-hidden="true"><use href="#i-pencil"></use></svg></button></div>
+<div class="pe-ch"><span class="av"><svg class="vz-icon" aria-hidden="true"><use href="#i-mail"></use></svg></span><span><b>Newsletter</b><small>Weekly, 42% open rate</small></span><span class="num">42K</span><span class="num">—</span><span class="num">42%</span><button type="button" class="pe-ibtn bare" aria-label="Edit newsletter"><svg class="vz-icon" aria-hidden="true"><use href="#i-pencil"></use></svg></button></div>
+</div>
+</sc-if>
+
+<sc-if value="{{s.audience}}" hint-placeholder-val="{{false}}">
+<div class="pe-head"><div><h1>Audience</h1><p>Who shows up. Each breakdown adds up to 100% on its own; sponsors use it to match your project with their campaigns.</p></div></div>
+<div class="au-grid"><sc-for list="{{aud.groups}}" as="a" hint-placeholder-count="3"><section class="au-box" aria-label="{{a.t}}">
+<div class="au-h"><div><h3>{{a.t}}</h3><sc-if value="{{a.hasSub}}" hint-placeholder-val="{{true}}"><p>{{a.sub}}</p></sc-if></div><span class="{{a.stCls}}"><sc-if value="{{a.ok}}" hint-placeholder-val="{{true}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-check"></use></svg></sc-if>{{a.st}}</span><sc-if value="{{a.off}}" hint-placeholder-val="{{false}}"><button type="button" class="vz-btn vz-btn--secondary sm" data-g="{{a.g}}" onClick="{{aud.bal}}">Balance to 100%</button></sc-if></div>
+<div class="au-bar" role="img" aria-label="{{a.t}} breakdown"><sc-for list="{{a.segs}}" as="sg" hint-placeholder-count="4"><i style="width: {{sg.w}}; background: {{sg.c}}" title="{{sg.l}}"></i></sc-for></div>
+<div class="au-rows"><sc-for list="{{a.rows}}" as="r" hint-placeholder-count="5"><div class="au-r"><span class="au-l"><i style="background: {{r.c}}"></i>{{r.l}}</span><input type="range" class="au-sl" min="0" max="100" step="1" value="{{r.v}}" aria-label="{{r.l}} percent" data-g="{{r.g}}" data-k="{{r.k}}" style="{{r.fill}}" onInput="{{aud.slide}}"><span class="au-n"><input class="pe-in" inputmode="numeric" value="{{r.v}}" aria-label="{{r.l}} percent" data-g="{{r.g}}" data-k="{{r.k}}" onChange="{{aud.slide}}"><b>%</b></span><button type="button" class="au-lk" aria-pressed="{{r.lock}}" aria-label="{{r.lockL}}" data-g="{{r.g}}" data-k="{{r.k}}" onClick="{{aud.lock}}"><sc-if value="{{r.locked}}" hint-placeholder-val="{{false}}"><svg class="au-lki" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10.5" width="16" height="11" rx="2.5" fill="currentColor" stroke="none"></rect><path d="M7.5 10.5V7a4.5 4.5 0 0 1 9 0v3.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg></sc-if><sc-if value="{{r.unlocked}}" hint-placeholder-val="{{true}}"><svg class="au-lki" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10.5" width="16" height="11" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"></rect><path d="M7.5 10.5V7a4.5 4.5 0 0 1 8.7-1.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></sc-if></button></div></sc-for></div>
+</section></sc-for></div>
+<section class="au-box au-sec" aria-label="Where the audience comes from"><div class="au-h"><div><h3>Where they’re from</h3><p>Cities, regions or countries your audience comes from</p></div><button type="button" class="au-pb" aria-label="Paste a list of places" data-tip="Paste a list" aria-expanded="{{aud.pasteA}}" onClick="{{aud.pasteTog}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-clipboard"></use></svg></button></div><sc-if value="{{aud.pasteOn}}" hint-placeholder-val="{{false}}"><div class="au-paste"><label class="au-pl" for="au-pt">Paste places <small>One per line or separated by commas, like a spreadsheet column</small></label><textarea id="au-pt" class="pe-in" rows="4" placeholder="Paste or type places here" value="{{aud.pasteT}}" onInput="{{aud.pasteIn}}"></textarea><sc-if value="{{aud.pasteHas}}" hint-placeholder-val="{{false}}"><div class="au-pv"><span class="au-pvl">{{aud.pasteL}}</span><sc-for list="{{aud.pasteList}}" as="x" hint-placeholder-count="4"><sc-if value="{{x.isPlain}}" hint-placeholder-val="{{true}}"><span class="{{x.cls}}">{{x.l}}</span></sc-if><sc-if value="{{x.isFix}}" hint-placeholder-val="{{false}}"><button type="button" class="pv fix" aria-label="{{x.fixL}}" data-r="{{x.raw}}" onClick="{{aud.pasteFix}}"><s>{{x.from}}</s><svg class="vz-icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>{{x.lq}}</button></sc-if></sc-for></div><sc-if value="{{aud.pasteWarn}}" hint-placeholder-val="{{false}}"><p class="au-pw"><svg class="vz-icon" aria-hidden="true"><use href="#i-alert-circle"></use></svg>{{aud.pasteWarnT}}</p></sc-if></sc-if><span class="ed-acts"><button type="button" class="vz-btn pe-solid sm" disabled="{{aud.pasteNo}}" onClick="{{aud.pasteAdd}}">{{aud.pasteBtn}}</button><button type="button" class="vz-btn vz-btn--ghost sm" onClick="{{aud.pasteTog}}">Cancel</button></span></div></sc-if><div class="pe-togs"><sc-for list="{{aud.locs}}" as="l" hint-placeholder-count="5"><button type="button" class="pe-tog sel" aria-label="{{l.aria}}" data-l="{{l.l}}" onClick="{{aud.locRm}}">{{l.l}}<svg class="vz-icon" aria-hidden="true"><use href="#i-x"></use></svg></button></sc-for><span class="au-addw"><span class="au-addf"><svg class="vz-icon" aria-hidden="true"><use href="#i-search"></use></svg><input id="au-in" class="au-in" placeholder="Add a city, region or country" value="{{aud.locQ}}" onInput="{{aud.locIn}}" onKeyDown="{{aud.locKey}}" aria-label="Add a city, region or country" role="combobox" aria-expanded="{{aud.hasSug}}" aria-activedescendant="{{aud.actId}}" autocomplete="off"></span><sc-if value="{{aud.noHit}}" hint-placeholder-val="{{false}}"><div class="au-sug au-none" role="status">{{aud.noHitT}}</div></sc-if><sc-if value="{{aud.hasSug}}" hint-placeholder-val="{{false}}"><div class="au-sug" role="listbox"><sc-for list="{{aud.sug}}" as="o" hint-placeholder-count="3"><button type="button" role="option" id="{{o.id}}" class="{{o.cls}}" aria-selected="{{o.sel}}" data-l="{{o.l}}" onPointerDown="{{aud.noBlur}}" onClick="{{aud.locAdd}}">{{o.txt}}</button></sc-for></div></sc-if></span></div><sc-if value="{{aud.hasNear}}" hint-placeholder-val="{{true}}"><div class="au-near"><span class="au-near-l">{{aud.nearL}}</span><sc-for list="{{aud.near}}" as="n" hint-placeholder-count="4"><button type="button" class="pe-tog au-sugp" aria-label="{{n.aria}}" data-l="{{n.l}}" onClick="{{aud.locAdd}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-plus"></use></svg>{{n.l}}</button></sc-for></div></sc-if></section>
+<section class="au-box au-sec" aria-label="Interests"><div class="au-h"><div><h3>Interests</h3><p>What your audience cares about</p></div></div><div class="pe-togs"><sc-for list="{{ints}}" as="a" hint-placeholder-count="8"><button type="button" class="pe-tog" aria-pressed="{{a.on}}" data-g="ints" data-v="{{a.v}}" onClick="{{chip}}">{{a.v}}</button></sc-for></div></section>
+</sc-if>
+
+<sc-if value="{{pkOrDl}}" hint-placeholder-val="{{true}}">
+<dc-import name="PE-Groups" back-label="{{libBackL}}" view="{{gView}}" editor="{{gEditor}}" gid="{{gId}}" cover="{{gCover}}" tpl="{{gTpl}}" placing="{{gPlacing}}" preview="{{gPreview}}" pk-edit="{{gPkEdit}}" library="{{gLib}}" pview="{{gPview}}" cell="{{gCell}}" mfull="{{gMfull}}" hint-size="100%,1300px"></dc-import>
+</sc-if>
+
+<sc-if value="{{s.gallery}}" hint-placeholder-val="{{false}}">
+<div class="pe-head"><div><h1>Creator gallery</h1><p>Photos and video from past editions. Sponsors want to picture their brand here.</p></div><sc-if value="{{galleryFull}}" hint-placeholder-val="{{false}}"><div class="pe-head-end"><button type="button" class="vz-btn vz-btn--secondary sm" onClick="{{addPhotos}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-upload"></use></svg>Upload</button></div></sc-if></div>
+<sc-if value="{{galleryEmpty}}" hint-placeholder-val="{{true}}"><div class="pe-drop"><span class="ic"><svg class="vz-icon" aria-hidden="true"><use href="#i-images"></use></svg></span><h3>Show sponsors what it looks like</h3><p>Drop photos or short videos here. Projects with a gallery get about 3× more sponsor requests. Six to twelve images is plenty.</p><button type="button" class="vz-btn pe-solid sm" onClick="{{addPhotos}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-upload"></use></svg>Upload images</button><span class="hint" style="font-size:12px;color:var(--text-tertiary)">JPG, PNG or MP4 · up to 50 MB each</span></div></sc-if>
+<sc-if value="{{galleryFull}}" hint-placeholder-val="{{false}}"><div class="pe-gal"><sc-for list="{{gal}}" as="g" hint-placeholder-count="3"><figure class="{{g.cls}}" data-gid="{{g.id}}" data-flip="{{g.fk}}" draggable="true" onDragStart="{{glDS}}" onDragOver="{{glOv}}" onDrop="{{glDp}}" onDragEnd="{{glEnd}}"><img class="img" src="{{g.src}}" alt="{{g.alt}}" loading="lazy" draggable="false" style="width:100%;object-fit:cover;display:block"><sc-if value="{{g.cover}}" hint-placeholder-val="{{false}}"><span class="pe-chip badge">Cover</span></sc-if><span class="gl-acts"><button type="button" class="gl-ib gl-star" aria-pressed="{{g.coverA}}" aria-label="{{g.coverL}}" data-tip="{{g.coverT}}" data-gid="{{g.id}}" onClick="{{glCover}}"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"></path></svg></button><button type="button" class="gl-ib" aria-label="{{g.delL}}" data-tip="Remove" data-gid="{{g.id}}" onClick="{{glDel}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-trash-2"></use></svg></button></span><div class="gl-capbar"><span class="gl-capw"><input class="gl-cap" id="{{g.capId}}" aria-label="{{g.capL}}" placeholder="Add a caption" maxlength="80" value="{{g.cap}}" data-gid="{{g.id}}" onInput="{{glCap}}" onChange="{{glCap}}" onKeyDown="{{glCapKey}}"><sc-if value="{{g.hasCap}}" hint-placeholder-val="{{true}}"><button type="button" class="gl-clr" aria-label="{{g.clrL}}" data-gid="{{g.id}}" onClick="{{glClr}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-x"></use></svg></button></sc-if></span></div></figure></sc-for><button type="button" class="add" onClick="{{addPhotos}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-plus"></use></svg>Add more</button></div></sc-if>
+</sc-if>
+
+<sc-if value="{{s.contact}}" hint-placeholder-val="{{false}}">
+<div class="pe-head"><div><h1>Contact</h1><p>Who sponsors should talk to. Star the main contact; they get every new request.</p></div><div class="pe-head-end"><label class="ct-vis"><span>Visible to sponsors</span><span class="pe-sw"><input type="checkbox" aria-label="Show contact details to sponsors" checked="{{f.contactPub}}" data-k="contactPub" onChange="{{field}}"><i></i></span></label></div></div>
+<div class="pe-list cards ct-list">
+<sc-for list="{{ct.items}}" as="c" hint-placeholder-count="2"><div class="{{c.cls}}">
+<div class="ct-top"><button type="button" class="pq-star ct-star" aria-pressed="{{c.mainA}}" aria-label="{{c.starL}}" data-tip="{{c.starT}}" data-i="{{c.i}}" onClick="{{ctMain}}"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z"></path></svg></button><b>{{c.title}}</b><sc-if value="{{c.main}}" hint-placeholder-val="{{false}}"><em class="pq-feat">Main contact</em></sc-if><sc-if value="{{c.canDel}}" hint-placeholder-val="{{true}}"><button type="button" class="pe-ibtn bare ct-del" aria-label="{{c.delL}}" data-i="{{c.i}}" onClick="{{ctDel}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-x"></use></svg></button></sc-if></div>
+<div class="ct-grid">
+<div class="pe-f"><label for="{{c.idN}}">Name</label><input id="{{c.idN}}" class="pe-in" value="{{c.name}}" data-i="{{c.i}}" data-k="name" onChange="{{ctField}}" onInput="{{ctField}}"></div>
+<div class="pe-f"><label for="{{c.idR}}">Role</label><sc-if value="{{c.roleList}}" hint-placeholder-val="{{true}}"><select id="{{c.idR}}" class="pe-in" value="{{c.roleSel}}" data-i="{{c.i}}" onChange="{{ctRole}}"><option value="" disabled>Choose a role</option><option>Partnerships lead</option><option>Founder</option><option>Marketing</option><option>Production</option><option>Finance</option><option>Agent</option><option value="__other">Other…</option></select></sc-if><sc-if value="{{c.roleOwn}}" hint-placeholder-val="{{false}}"><span class="ct-own"><input id="{{c.idR}}" class="pe-in" placeholder="Type the role" value="{{c.role}}" data-i="{{c.i}}" data-k="role" onChange="{{ctField}}" onInput="{{ctField}}"><button type="button" class="pe-ibtn bare" aria-label="Back to the role list" data-i="{{c.i}}" onClick="{{ctRoleList}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-x"></use></svg></button></span></sc-if></div>
+<div class="pe-f"><label for="{{c.idE}}">Email</label><input id="{{c.idE}}" class="pe-in" type="email" value="{{c.email}}" data-i="{{c.i}}" data-k="email" onChange="{{ctField}}" onInput="{{ctField}}"></div>
+<div class="pe-f"><label for="{{c.idP}}">Phone <small>Optional</small></label><input id="{{c.idP}}" class="pe-in" type="tel" value="{{c.phone}}" data-i="{{c.i}}" data-k="phone" onChange="{{ctField}}" onInput="{{ctField}}"></div>
+</div>
+</div></sc-for>
+<sc-if value="{{ct.canAdd}}" hint-placeholder-val="{{true}}"><button type="button" class="pe-add" onClick="{{ctAdd}}"><svg class="vz-icon" aria-hidden="true"><use href="#i-plus"></use></svg>Add a contact</button></sc-if>
+</div>
+<p class="ct-note">{{ct.note}}</p>
+</sc-if>
+</div>
+</main>
+</div>
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{false}}"><div class="pe-toast" role="status"><svg class="vz-icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>{{toast}}</div></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"gEditor":{"editor":"enum","options":["none","edit","create"],"default":"none","section":"Groups"},"gId":{"editor":"enum","options":["g1","g2","g3"],"default":"g1","section":"Groups"},"gCover":{"editor":"enum","options":["","upload","text"],"default":"","section":"Groups"},"gTpl":{"editor":"enum","options":["","stage","map","arena","jersey","screen","blank"],"default":"","section":"Groups"},"gPlacing":{"editor":"string","default":"","section":"Groups"},"gPreview":{"editor":"boolean","default":false,"section":"Groups"},"gPkEdit":{"editor":"string","default":"","section":"Groups"},"gLib":{"editor":"boolean","default":false,"section":"Groups"},"gPview":{"editor":"enum","options":["grp","cmp"],"default":"grp","section":"Groups"},"gCell":{"editor":"string","default":"","section":"Groups"},"gMfull":{"editor":"boolean","default":false,"section":"Groups"},"audOff":{"editor":"boolean","default":false,"section":"State"},"section":{"editor":"enum","options":["overview","basics","mood","dates","highlights","press","reach","audience","packages","deliverables","gallery","contact"],"default":"packages","section":"State"},"moodPicker":{"editor":"boolean","default":false,"section":"State"},"compact":{"editor":"boolean","default":false,"section":"State"},"colorMode":{"editor":"enum","options":["auto","subtle","mono"],"default":"auto","section":"Prototype"},"newDraft":{"editor":"boolean","default":false,"section":"State"},"coverStyle":{"editor":"enum","options":["hero","thumb"],"default":"hero","section":"Cover"},"coverView":{"editor":"enum","options":["page","mobile","card"],"default":"page","section":"Cover"},"coverReposition":{"editor":"boolean","default":false,"section":"Cover"},"coverState":{"editor":"enum","options":["filled","empty","lowres"],"default":"filled","section":"Cover"},"headerWidth":{"editor":"enum","options":["default","app"],"default":"app","section":"Layout"},"headerDivider":{"editor":"boolean","default":false,"section":"Layout"},"railTone":{"editor":"enum","options":["same","darker"],"default":"same","section":"Layout"},"headerTone":{"editor":"enum","options":["flat","raised"],"default":"raised","section":"Layout"},"saveState":{"editor":"enum","options":["saved","saving","unsaved"],"default":"saved","section":"State"},"unpublished":{"editor":"int","default":3,"min":0,"max":20,"section":"State"},"galleryFilled":{"editor":"boolean","default":true,"section":"State"},"pkgView":{"editor":"enum","options":["cards","compare"],"default":"cards","section":"Packages"},"pkgScenario":{"editor":"enum","options":["ready","issues","empty"],"default":"ready","section":"Packages"},"pkgEditor":{"editor":"enum","options":["none","edit","create"],"default":"none","section":"Packages"},"pkgEditId":{"editor":"enum","options":["p1","p2","p3"],"default":"p2","section":"Packages"},"pkgLibrary":{"editor":"boolean","default":false,"section":"Packages"},"pkgEditorStyle":{"editor":"enum","options":["panel","fullscreen"],"default":"fullscreen","section":"Packages"},"pkgCell":{"editor":"string","default":"","section":"Packages"},"$preview":{"width":1440,"height":1100}}'>
+class Component extends DCLogic {
+  componentDidMount() { this.onDocDown = (e) => { const st = this.state || {}; if (st.hlIcOpen !== undefined && st.hlIcOpen > -1 && e.target.closest && !e.target.closest('.hl-icw')) this.setState({ hlIcOpen: -1 }); if (st.locQ && e.target.closest && !e.target.closest('.au-addw')) this.setState({ locQ: '' }); if (!st.glMenu) return; const el = e.target; if (el.closest && (el.closest('.gl-pop') || el.closest('.gl-m'))) return; this.setState({ glMenu: '' }); }; document.addEventListener('pointerdown', this.onDocDown, true); this.onDocKey = (e) => { if (e.key === 'Escape' && (this.state || {}).glMenu) { const id = this.state.glMenu; this.setState({ glMenu: '' }); setTimeout(() => { const b = document.querySelector('.gl-m[data-gid="' + id + '"]'); if (b) b.focus(); }, 20); } }; document.addEventListener('keydown', this.onDocKey); setTimeout(() => this.ringAnim(), 60);
+    document.documentElement.setAttribute('data-theme', 'dark');
+    this.applyColor(this.colorMode());
+    if (window.Venzza) window.Venzza.mountIcons();
+    this.onGoto = (e) => { const cur = (this.state || {}).sec || this.props.section || 'packages'; this.setState({ sec: e.detail, from: e.detail !== cur ? cur : (this.state || {}).from }); }; window.addEventListener('pg-goto', this.onGoto); this.onBack = (e) => { const st = this.state || {}; const cur = st.sec || this.props.section || 'packages'; const to = st.from && st.from !== cur ? st.from : (e.detail || 'overview'); this.setState({ sec: to, from: '' }); try { window.scrollTo(0, 0); } catch (x) {} }; window.addEventListener('pg-back', this.onBack);
+    if (this.props.newDraft === true || this.props.newDraft === 'true') { this.setState({ toast: 'Project created as a draft. Only you can see it until you publish.', changes: 0 }); this.tt = setTimeout(() => this.setState({ toast: '' }), 6000); }
+    this.onChg = (e) => { const d = (e && e.detail) || {}; const s = this.state || {}; this.setState({ save: 'saving', changes: this.changes() + 1, pkgCount: d.count, pkgWarn: d.warn }); clearTimeout(this.st); this.st = setTimeout(() => this.setState({ save: 'saved' }), 700); };
+    this.onStats = (e) => { const d = (e && e.detail) || {}; this.setState({ pkgCount: d.count, pkgWarn: d.warn }); };
+    this.onMd = (e) => { const x = (e && e.detail) || {}; if (!(this.state || {}).mdOpen) return; this.setState({ md: { p: x.p || '', sup: x.sup || [] } }); this.changed(); }; window.addEventListener('md-change', this.onMd); this.onMdKey = (e) => { if (e.key === 'Escape' && (this.state || {}).mdOpen) this.setState({ mdOpen: false }); }; document.addEventListener('keydown', this.onMdKey); if (this.props.moodPicker === true || this.props.moodPicker === 'true') this.setState({ mdOpen: true });
+    window.addEventListener('pe-change', this.onChg); window.addEventListener('pe-stats', this.onStats);
+    if (window.__pePk) this.setState({ pkgCount: window.__pePk.count, pkgWarn: window.__pePk.warn });
+  }
+  colorMode() { return this.props.colorMode === 'mono' ? 'mono' : 'subtle'; }
+  applyColor(m) { document.documentElement.classList.toggle('vz-color', m === 'subtle'); }
+  componentWillUnmount() { window.removeEventListener('md-change', this.onMd); document.removeEventListener('keydown', this.onMdKey); window.removeEventListener('pe-change', this.onChg); window.removeEventListener('pg-back', this.onBack); document.removeEventListener('pointerdown', this.onDocDown, true); document.removeEventListener('keydown', this.onDocKey); window.removeEventListener('pe-stats', this.onStats); }
+
+  flipSnap(pre) { const m = {}; document.querySelectorAll('[data-flip^="' + pre + '"]').forEach((el) => { const r = el.getBoundingClientRect(); m[el.getAttribute('data-flip')] = [r.left, r.top]; }); this._fl = m; }
+  canSwap(e, dragKey) { if (Date.now() < (this._animTill || 0)) return null; const T = e.currentTarget.getBoundingClientRect(); let de = null; document.querySelectorAll('[data-flip]').forEach((el) => { if (el.getAttribute('data-flip') === dragKey) de = el; }); if (!de) return { after: e.clientY > T.top + T.height / 2 }; const D = de.getBoundingClientRect(); const y = e.clientY; if (D.top < T.top) return y >= T.bottom - D.height ? { after: true } : null; return y <= T.top + D.height ? { after: false } : null; }
+  flipRun() { const m = this._fl; if (!m) return; this._fl = null; try { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (x) {} document.querySelectorAll('[data-flip]').forEach((el) => { const k = el.getAttribute('data-flip'); if (!(k in m)) return; const r = el.getBoundingClientRect(); const dx = m[k][0] - r.left, dy = m[k][1] - r.top; if (Math.abs(dy) < 1 && Math.abs(dx) < 1) return; el.style.transition = 'none'; el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)'; el.getBoundingClientRect(); el.style.transition = 'transform 220ms cubic-bezier(.2,.8,.2,1)'; el.style.transform = ''; this._animTill = Date.now() + 200; }); }
+  ringAnim() {
+    const host = document.querySelector('.ov-ring'); if (!host) { this._ringOn = false; return; } if (this._ringOn) return; this._ringOn = true;
+    const to = Number(host.getAttribute('data-v')) || 0; const key = 'vz-ring:' + (host.getAttribute('data-k') || 'x');
+    this._seen = this._seen || {}; const from = key in this._seen ? this._seen[key] : 0; this._seen[key] = to;
+    let reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (x) {}
+    if (reduce || from === to) return;
+    const fg = host.querySelector('.fg'), num = host.querySelector('b'); const C = 2 * Math.PI * 64; const t0 = performance.now(), D = 700; const full = host.classList.contains('full'); host.classList.remove('full'); host.classList.add('anim');
+    const step = (now) => { const p = Math.max(0, Math.min(1, (now - t0) / D)); const e = 1 - Math.pow(1 - p, 3); const v = from + (to - from) * e; if (fg) fg.setAttribute('stroke-dasharray', (C * v / 100).toFixed(1) + ' 999'); if (num) num.textContent = Math.round(v) + '%'; if (p < 1) requestAnimationFrame(step); else { host.classList.remove('anim'); if (full) host.classList.add('full'); } };
+    if (fg) fg.setAttribute('stroke-dasharray', (C * from / 100).toFixed(1) + ' 999'); if (num) num.textContent = Math.round(from) + '%';
+    requestAnimationFrame(step);
+  }
+  componentDidUpdate(prev) { setTimeout(() => this.ringAnim(), 0); this.flipRun(); const P = this.props; if (prev.section !== P.section || prev.compact !== P.compact || prev.saveState !== P.saveState || prev.galleryFilled !== P.galleryFilled || prev.unpublished !== P.unpublished || prev.coverView !== P.coverView || prev.coverReposition !== P.coverReposition || prev.coverState !== P.coverState) this.setState({ cvTab: undefined, cvRepo: undefined, cvState: undefined, cv: undefined, sec: undefined, compact: undefined, save: undefined, gallery: undefined, changes: undefined }); }
+  changes() { const s = this.state || {}; return s.changes !== undefined ? s.changes : Number(this.props.unpublished ?? 3); }
+  changed() { this.setState({ save: 'saving', changes: this.changes() + 1 }); clearTimeout(this.st); this.st = setTimeout(() => this.setState({ save: 'saved' }), 700); }
+  audVM() {
+    const s = this.state || {}; const P = this.props;
+    const D0 = { age: [['13–17', 0], ['18–24', 38], ['25–34', 34], ['35–44', 16], ['45–54', 8], ['55+', 4]], gender: [['Female', 54], ['Male', 44], ['Non-binary', 2]], cls: [['Class A', 18], ['Class B', 44], ['Class C', 30], ['Class D', 6], ['Class E', 2]] };
+    if (P.audOff === true || P.audOff === 'true') D0.age[1][1] = 44;
+    const A = s.aud || D0; const L = s.audLock || {};
+    const TONES = ['#7E9FD6', '#D6AD6E', '#6FB09A', '#A596D3', '#CF8FAA', '#878F98'];
+    const TMAP = { gender: [4, 0, 3] }; const tone = (g, i) => TONES[(TMAP[g] ? TMAP[g][i] : i) % 6];
+    const META = { age: ['Age', 'Who attends or watches, by age'], gender: ['Gender', ''], cls: ['Social class', 'Household income band, A highest'] };
+    const set = (g, fn) => { const N = JSON.parse(JSON.stringify(A)); fn(N[g]); this.setState({ aud: N }); this.changed && this.changed(); };
+    const balance = (rows, g) => { let tot = rows.reduce((a, r) => a + r[1], 0); let diff = 100 - tot; const free = rows.map((r, i) => i).filter((i) => !L[g + i]); if (!free.length) return;
+      const base = free.reduce((a, i) => a + rows[i][1], 0); free.forEach((i) => { const share = base ? rows[i][1] / base : 1 / free.length; rows[i][1] = Math.max(0, Math.round(rows[i][1] + diff * share)); });
+      tot = rows.reduce((a, r) => a + r[1], 0); if (tot !== 100) { const big = free.slice().sort((a, b) => rows[b][1] - rows[a][1])[0]; rows[big][1] = Math.max(0, rows[big][1] + 100 - tot); } };
+    const groups = ['age', 'gender', 'cls'].map((g) => { const rows = A[g]; const tot = rows.reduce((a, r) => a + r[1], 0); const ok = tot === 100;
+      return { g, t: META[g][0], sub: META[g][1], hasSub: !!META[g][1], ok, off: !ok, stCls: 'au-st' + (ok ? ' ok' : ' off'), st: ok ? '100%' : tot < 100 ? (100 - tot) + '% left' : (tot - 100) + '% over',
+        segs: rows.filter((r) => r[1] > 0).map((r) => ({ w: Math.min(r[1], 100) + '%', c: tone(g, rows.indexOf(r)), l: r[0] + ' ' + r[1] + '%' })),
+        rows: rows.map((r, i) => ({ l: r[0], v: String(r[1]), c: tone(g, i), k: String(i), g, lock: L[g + i] ? 'true' : 'false', lockL: (L[g + i] ? 'Unlock ' : 'Lock ') + r[0], locked: !!L[g + i], unlocked: !L[g + i], fill: 'background: linear-gradient(90deg, ' + tone(g, i) + ' ' + r[1] + '%, var(--bg-inset) ' + r[1] + '%)' })),
+        bal: () => set(g, (rr) => balance(rr, g)) }; });
+    const ND = P.newDraft === true || P.newDraft === 'true';
+    const locs = s.locs || (ND ? [] : ['Los Angeles, CA', 'Palm Springs, CA', 'San Francisco, CA', 'New York, NY', 'United States', 'Mexico', 'Brazil']);
+    const NEAR = ND ? ['Ericeira, Portugal', 'Lisbon, Portugal', 'Portugal', 'Spain', 'United Kingdom'] : ['Indio, CA', 'San Diego, CA', 'Phoenix, AZ', 'Las Vegas, NV'];
+    const near = NEAR.filter((x) => locs.indexOf(x) < 0).slice(0, 5);
+    const q = (s.locQ || '').trim().toLowerCase();
+    const SUG = 'New York, NY|Los Angeles, CA|Chicago, IL|Houston, TX|Phoenix, AZ|Philadelphia, PA|San Antonio, TX|San Diego, CA|Dallas, TX|Austin, TX|San Jose, CA|Jacksonville, FL|Fort Worth, TX|Columbus, OH|Charlotte, NC|San Francisco, CA|Indianapolis, IN|Seattle, WA|Denver, CO|Washington, DC|Boston, MA|Nashville, TN|Detroit, MI|Portland, OR|Las Vegas, NV|Memphis, TN|Louisville, KY|Baltimore, MD|Milwaukee, WI|Albuquerque, NM|Tucson, AZ|Fresno, CA|Sacramento, CA|Atlanta, GA|Kansas City, MO|Miami, FL|Miami Beach, FL|Orlando, FL|Tampa, FL|Fort Lauderdale, FL|West Palm Beach, FL|Raleigh, NC|Minneapolis, MN|New Orleans, LA|Cleveland, OH|Pittsburgh, PA|St. Louis, MO|Salt Lake City, UT|Honolulu, HI|Oakland, CA|Long Beach, CA|Palm Springs, CA|Joshua Tree, CA|Twentynine Palms, CA|San Bernardino, CA|Riverside, CA|Irvine, CA|Anaheim, CA|Pasadena, CA|Tempe, AZ|Reno, NV|Boulder, CO|Santa Barbara, CA|Santa Monica, CA|Scottsdale, AZ|Brooklyn, NY|Indio, CA|Coachella Valley, CA|California|Florida|Texas|New York State|Arizona|Nevada|Toronto, Canada|Vancouver, Canada|Montreal, Canada|Mexico City, Mexico|Guadalajara, Mexico|Monterrey, Mexico|Tijuana, Mexico|São Paulo, Brazil|Rio de Janeiro, Brazil|Buenos Aires, Argentina|Bogotá, Colombia|Medellín, Colombia|Lima, Peru|Santiago, Chile|London, UK|Manchester, UK|Paris, France|Berlin, Germany|Munich, Germany|Amsterdam, Netherlands|Madrid, Spain|Barcelona, Spain|Ibiza, Spain|Lisbon, Portugal|Porto, Portugal|Ericeira, Portugal|Milan, Italy|Rome, Italy|Dublin, Ireland|Stockholm, Sweden|Copenhagen, Denmark|Tokyo, Japan|Seoul, South Korea|Sydney, Australia|Melbourne, Australia|Dubai, UAE|Singapore|Mumbai, India|Lagos, Nigeria|Cape Town, South Africa|United States|Canada|Mexico|Brazil|United Kingdom|Ireland|France|Germany|Spain|Portugal|Italy|Netherlands|Japan|South Korea|Australia|Argentina|Colombia|Chile|India|Europe|Latin America|North America|Asia'.split('|');
+    const norm = (x) => x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+    const nq = norm(s.locQ || '');
+    // Prototype stand-in for the places API: resolves "City + US state" in any form (warwick rhode island, Warwick, RI) and full state names.
+    const ST = 'Alabama:AL|Alaska:AK|Arizona:AZ|Arkansas:AR|California:CA|Colorado:CO|Connecticut:CT|Delaware:DE|Florida:FL|Georgia:GA|Hawaii:HI|Idaho:ID|Illinois:IL|Indiana:IN|Iowa:IA|Kansas:KS|Kentucky:KY|Louisiana:LA|Maine:ME|Maryland:MD|Massachusetts:MA|Michigan:MI|Minnesota:MN|Mississippi:MS|Missouri:MO|Montana:MT|Nebraska:NE|Nevada:NV|New Hampshire:NH|New Jersey:NJ|New Mexico:NM|New York:NY|North Carolina:NC|North Dakota:ND|Ohio:OH|Oklahoma:OK|Oregon:OR|Pennsylvania:PA|Rhode Island:RI|South Carolina:SC|South Dakota:SD|Tennessee:TN|Texas:TX|Utah:UT|Vermont:VT|Virginia:VA|Washington:WA|West Virginia:WV|Wisconsin:WI|Wyoming:WY|District of Columbia:DC'.split('|').map((x) => x.split(':'));
+    const tc = (w) => w.split(' ').map((x) => x ? x[0].toUpperCase() + x.slice(1) : x).join(' ');
+    const geoR = (x) => { const n = norm(x); if (!n) return ''; for (const [nm, cd] of ST) { const sn = nm.toLowerCase(); if (n === sn) return nm; for (const suf of [' ' + sn, ' ' + cd.toLowerCase()]) { if (n.endsWith(suf)) { const city = n.slice(0, -suf.length).trim(); if (city.length >= 2 && /^[a-z .'-]+$/.test(city)) { const hit = SUG.find((p) => norm(p) === city + ' ' + cd.toLowerCase()); return hit || tc(city) + ', ' + cd; } } } } return ''; };
+    const hits0 = nq ? SUG.filter((x) => locs.indexOf(x) < 0 && (' ' + norm(x)).indexOf(' ' + nq) > -1).sort((a, b) => (norm(b).indexOf(nq) === 0) - (norm(a).indexOf(nq) === 0)).slice(0, 6) : [];
+    const gq = nq ? geoR(s.locQ || '') : ''; const hits = gq && hits0.indexOf(gq) < 0 && locs.indexOf(gq) < 0 ? [gq].concat(hits0).slice(0, 6) : hits0;
+    const raw = (s.locQ || '').trim(); const exact = SUG.concat(locs).some((x) => norm(x) === nq);
+    const lev = (a, b) => { if (Math.abs(a.length - b.length) > 2) return 9; const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; };
+    const near1 = (x) => { const n = norm(x); if (n.length < 3) return ''; const tol = n.length < 5 ? 1 : 2; let best = '', bd = 9; SUG.forEach((p) => { const d = Math.min(lev(n, norm(p)), lev(n, norm(p.split(',')[0]))); if (d < bd) { bd = d; best = p; } }); return bd <= tol ? best : ''; };
+    const fixQ = !hits.length && raw.length > 2 && !exact ? near1(raw) : '';
+    const opts = hits.map((l) => ({ l, txt: l })).concat(fixQ && locs.indexOf(fixQ) < 0 ? [{ l: fixQ, txt: 'Did you mean ' + fixQ + '?' , own: true }] : []);
+    const act = Math.min(s.locAct || 0, Math.max(0, opts.length - 1));
+    const noHit = !!raw && !opts.length && !exact;
+    const find = (x) => { const n = norm(x); if (!n) return ''; return SUG.find((p) => norm(p) === n) || SUG.find((p) => norm(p.split(',')[0]) === n) || geoR(x) || ''; };
+    const parse = (txt) => { const raws = []; (txt || '').split(/[\n\t;|]+/).forEach((seg) => { seg = seg.trim(); if (!seg) return; if (find(seg) && norm(find(seg)) === norm(seg)) { raws.push(seg); return; } const tk = seg.split(',').map((x) => x.trim()).filter(Boolean); for (let i = 0; i < tk.length; i++) { const two = tk[i + 1] ? tk[i] + ', ' + tk[i + 1] : ''; if (two && (find(two) || /^[A-Za-z]{2}$/.test(tk[i + 1]))) { raws.push(two); i++; } else raws.push(tk[i]); } });
+      const seen = {}; return raws.map((r0) => { const f = find(r0); if (f) return { raw: r0, kind: 'ok', l: f }; const c = near1(r0); return c ? { raw: r0, kind: 'fix', l: c } : { raw: r0, kind: 'no', l: r0 }; }).filter((x) => { const k = x.kind === 'no' ? 'no:' + norm(x.raw) : norm(x.l); if (seen[k]) return false; seen[k] = 1; return true; }); };
+    const pOk = s.pasteOk || {};
+    const pz = parse(s.pasteT); const willAdd = (x) => (x.kind === 'ok' || (x.kind === 'fix' && pOk[x.raw])) && locs.indexOf(x.l) < 0;
+    const pNew = []; pz.forEach((x) => { if (willAdd(x) && pNew.indexOf(x.l) < 0) pNew.push(x.l); });
+    const nFix = pz.filter((x) => x.kind === 'fix' && !pOk[x.raw]).length, nNo = pz.filter((x) => x.kind === 'no').length, nDup = pz.filter((x) => x.kind !== 'no' && locs.indexOf(x.l) > -1).length;
+    return { groups, pasteOn: !!s.pasteOn, pasteA: s.pasteOn ? 'true' : 'false', pasteT: s.pasteT || '', pasteHas: pz.length > 0, pasteNo: !pNew.length, pasteBtn: pNew.length ? 'Add ' + pNew.length + (pNew.length === 1 ? ' place' : ' places') : 'Add places', pasteL: [pNew.length + ' to add', nFix ? nFix + ' to check' : '', nNo ? nNo + ' not found' : '', nDup ? nDup + ' already added' : ''].filter(Boolean).join(' · '), pasteWarn: nNo > 0, pasteWarnT: nNo === 1 ? 'One place wasn’t found and will be skipped. Check the spelling, or add a nearby city.' : nNo + ' places weren’t found and will be skipped. Check the spelling, or add a nearby city.', pasteList: pz.map((x) => { const dup = x.kind !== 'no' && locs.indexOf(x.l) > -1; const acc = x.kind === 'fix' && pOk[x.raw]; return { raw: x.raw, isFix: x.kind === 'fix' && !acc && !dup, isPlain: !(x.kind === 'fix' && !acc && !dup), l: x.kind === 'no' ? x.raw : x.l, lq: x.l + '?', from: x.raw, fixL: 'Use ' + x.l + ' instead of ' + x.raw, cls: 'pv' + (dup ? ' dup' : '') + (x.kind === 'no' ? ' no' : '') + (acc ? ' acc' : '') }; }),
+      pasteFix: (e) => { const k = e.currentTarget.getAttribute('data-r'); this.setState({ pasteOk: Object.assign({}, pOk, { [k]: true }) }); },
+      noHit, noHitT: 'No places match “' + raw + '”. Check the spelling.',
+      pasteTog: () => { const on = !s.pasteOn; this.setState({ pasteOn: on, pasteT: '', pasteOk: {} }); if (on) setTimeout(() => { const el = document.getElementById('au-pt'); if (el) el.focus(); }, 40); },
+      pasteIn: (e) => this.setState({ pasteT: e.currentTarget.value }),
+      pasteAdd: () => { this.setState({ locs: locs.concat(pNew), pasteOn: false, pasteT: '', pasteOk: {} }); this.changed && this.changed(); },
+      hasNear: near.length > 0, nearL: ND ? 'Suggested for Ericeira, Portugal' : 'Suggested for Indio, CA', near: near.map((l) => ({ l, aria: 'Add ' + l })), locs: locs.map((l) => ({ l, aria: 'Remove ' + l })), locQ: s.locQ || '', hasSug: opts.length > 0, sug: opts.map((o, k) => ({ l: o.l, txt: o.txt, cls: 'au-opt' + (k === act ? ' on' : '') + (o.own ? ' own' : ''), sel: k === act ? 'true' : 'false', id: 'au-o' + k })), actId: opts.length ? 'au-o' + act : '',
+      slide: (e) => { const g = e.currentTarget.getAttribute('data-g'); const i = +e.currentTarget.getAttribute('data-k'); const v = Math.max(0, Math.min(100, parseInt(e.currentTarget.value, 10) || 0)); set(g, (rr) => { rr[i][1] = v; }); },
+      lock: (e) => { const g = e.currentTarget.getAttribute('data-g'); const i = e.currentTarget.getAttribute('data-k'); const N = Object.assign({}, L); N[g + i] = !N[g + i]; this.setState({ audLock: N }); },
+      bal: (e) => { const g = e.currentTarget.getAttribute('data-g'); set(g, (rr) => balance(rr, g)); },
+      locRm: (e) => { const l = e.currentTarget.getAttribute('data-l'); this.setState({ locs: locs.filter((x) => x !== l) }); },
+      locIn: (e) => this.setState({ locQ: e.currentTarget.value, locAct: 0 }),
+      locKey: (e) => { const k = e.key; if (k === 'Escape') { e.preventDefault(); this.setState({ locQ: '', locAct: 0 }); e.currentTarget.value = ''; return; } if (k === 'ArrowDown' || k === 'ArrowUp') { if (!opts.length) return; e.preventDefault(); this.setState({ locAct: (act + (k === 'ArrowDown' ? 1 : opts.length - 1)) % opts.length }); return; } if (k !== 'Enter') return; e.preventDefault(); const o = opts[act]; if (!o) return; this.setState({ locs: locs.indexOf(o.l) > -1 ? locs : locs.concat([o.l]), locQ: '', locAct: 0 }); e.currentTarget.value = ''; },
+      noBlur: (e) => e.preventDefault(),
+      locAdd: (e) => { const l = e.currentTarget.getAttribute('data-l'); const fromQ = !!(s.locQ || '').trim(); this.setState({ locs: locs.concat([l]), locQ: '' }); const el = document.getElementById('au-in'); if (el) { el.value = ''; if (fromQ) setTimeout(() => el.focus(), 40); } } };
+  }
+  renderVals() {
+    const P = this.props, s = this.state || {};
+    const sec = s.sec || P.section || 'packages';
+    const compact = s.compact !== undefined ? s.compact : !!P.compact;
+    const save = s.save || P.saveState || 'saved';
+    const changes = this.changes();
+    const gallery = s.gallery !== undefined ? s.gallery : (P.newDraft === true || P.newDraft === 'true') ? false : !(P.galleryFilled === false || P.galleryFilled === 'false');
+    const ND = P.newDraft === true || P.newDraft === 'true';
+    const pkScenario = ND ? 'empty' : (P.pkgScenario || 'ready');
+    const pkgCount = s.pkgCount !== undefined ? s.pkgCount : pkScenario === 'empty' ? 0 : pkScenario === 'issues' ? 4 : 3;
+    const pkgWarn = s.pkgWarn !== undefined ? s.pkgWarn : pkScenario === 'issues' ? 3 : 0;
+    const f = Object.assign({ name: 'Sahara Sound Festival 2027', tag: 'Two weekends of music, art and desert sunsets for 120,000 fans', cat: 'Music', loc: 'Indio, CA', org: 'Sahara Sound Collective', desc: 'Sahara Sound brings 120,000 music fans to the desert across two April weekends. Six stages, large-scale art and a food program built with local chefs. Our audience is young, creative and highly social: last year’s edition reached 2.1M people online.', start: 'Apr 9, 2027', end: 'Apr 18, 2027', quote: 'The most forward-looking festival in the desert, and the one brands are quietly lining up for.', quoteBy: 'Maya Torres', quotePub: 'Festival Weekly', contactPub: true, email: 'partnerships@saharasound.example', phone: '+1 760 555 2025' }, ND ? { name: (() => { try { return sessionStorage.getItem('vz:newProject') || 'Coastline Cup 2027'; } catch (e) { return 'Coastline Cup 2027'; } })(), tag: 'Pro surf competition with a global livestream', cat: 'Sports', loc: 'Ericeira, Portugal', org: 'Coastline Sports', desc: 'A four-day pro surf competition on Portugal’s Atlantic coast, streamed live worldwide.', start: '', end: '', quote: '', quoteBy: '', quotePub: '', contactPub: false, email: 'team@coastlinecup.example', phone: '' } : {}, s.f || {});
+    const hls = s.hls || [
+      { title: '120,000 attendees across two weekends', text: 'Sold out for three straight years, with 38% of tickets bought by first-time visitors.' },
+      { title: 'Audience that posts', text: '2.1M social impressions during last year’s festival, 6.2% average engagement on Instagram.' },
+      { title: 'Built-in content', text: 'Our in-house crew films every stage, so partners get edited content within 48 hours.' }
+    ];
+    // Highlight icons: suggested from the words; the creator can change it.
+    const HLI = [['i-users', 'People'], ['i-trending-up', 'Growth'], ['i-camera', 'Content'], ['i-megaphone', 'Media'], ['i-star', 'Recognition'], ['i-globe', 'Reach'], ['i-music', 'Music'], ['i-heart', 'Community'], ['i-zap', 'Energy'], ['i-map-pin', 'Place'], ['i-calendar', 'Time'], ['i-sparkle', 'Other']];
+    const HLR = [['i-camera', /\b(content|film|films|filmed|photo|photos|video|videos|crew|shoot|footage|creator)/i], ['i-trending-up', /\b(impressions?|engagement|reach|views|followers|growth|posts?|social|clicks|%)/i], ['i-users', /\b(attendees?|fans|crowd|visitors|people|guests|audience|community|members|capacity)/i], ['i-megaphone', /\b(press|media|coverage|pr|announce|campaign)/i], ['i-star', /\b(award|awards|best|top|rated|featured|winner)/i], ['i-globe', /\b(international|countries|global|worldwide|nations?)/i], ['i-music', /\b(music|stage|stages|artists?|lineup|dj|band)/i], ['i-map-pin', /\b(venue|location|city|desert|beach)/i], ['i-calendar', /\b(years?|annual|edition|weekends?|days)/i]];
+    const hlAuto = (h) => { for (const src of [h.title || '', h.text || '']) { for (const [ic, re] of HLR) if (re.test(src)) return ic; } return 'i-sparkle'; };
+    const hlIcOpen = s.hlIcOpen === undefined ? -1 : s.hlIcOpen;
+    const pkgOk = pkgCount > 0 && !pkgWarn;
+    const MOODS = [{ id: 'energetic', n: 'Energetic', c1: '#FF6A3D' }, { id: 'euphoric', n: 'Euphoric', c1: '#FF4FB0' }, { id: 'chill', n: 'Chill', c1: '#46C7F0' }, { id: 'dreamy', n: 'Dreamy', c1: '#C8A8F0' }, { id: 'bold', n: 'Bold', c1: '#FF3B5C' }, { id: 'underground', n: 'Underground', c1: '#8A8A96' }, { id: 'premium', n: 'Premium', c1: '#D9B77A' }, { id: 'playful', n: 'Playful', c1: '#FFC94A' }, { id: 'wholesome', n: 'Wholesome', c1: '#7FD48A' }, { id: 'artsy', n: 'Artsy', c1: '#8E8CF0' }, { id: 'adventurous', n: 'Adventurous', c1: '#2FB7A0' }, { id: 'nocturnal', n: 'Nocturnal', c1: '#5B6BFF' }];
+    const mdDef = (this.props.newDraft === true || this.props.newDraft === 'true') ? { p: '', sup: [] } : { p: 'euphoric', sup: ['energetic', 'dreamy'] };
+    const md = s.md || mdDef;
+    const mdName = (id) => (MOODS.find((x) => x.id === id) || {}).n || '';
+    const MV = ['Music', 'Festivals', 'Art & Culture', 'Fashion', 'Lifestyle', 'Entertainment', 'Food', 'Travel', 'Fitness', 'Sports', 'Technology', 'Gaming', 'Beauty', 'Education', 'Business', 'Wellness', 'Innovation', 'Cinema', 'Performing arts', 'Content', 'Luxury', 'Networking', 'Kids', 'Family', 'Community', 'Sustainability', 'Hospitality'];
+    const mvDef = (this.props.newDraft === true || this.props.newDraft === 'true') ? { main: '', sel: [], own: [] } : { main: 'Music', sel: ['Music', 'Festivals', 'Art & Culture', 'Fashion', 'Lifestyle', 'Desert sunsets'], own: ['Desert sunsets'] };
+    const mv0 = s.mv || mvDef;
+    const mdSumTxt = mv0.main ? mv0.main + (mv0.sel.length > 1 ? ' · with ' + (mv0.sel.length - 1) + ' more' : '') : '';
+    const pqs = s.pqs || (ND ? [] : [{ q: f.quote, by: f.quoteBy, pub: f.quotePub }, { q: 'Real crowds, real content, and a team that actually delivers on the deck.', by: 'Jordan Lee', pub: 'Brand Desk', hid: true }, { q: 'Sahara Sound is what festival sponsorship should look like.', by: 'Priya Nair', pub: 'Live Events Today', hid: true }]);
+    const pqF = Math.min(s.pqF !== undefined ? s.pqF : 0, Math.max(0, pqs.length - 1));
+    const pqShowV = 'all'; const pqVis = pqs.filter((x, k) => k !== pqF && !x.hid).length;
+    const pqEd = s.pqEd === undefined ? -1 : s.pqEd;
+    const srcOf = (x) => [x.by, x.pub].filter(Boolean).join(', ') || 'Add who said it';
+    const cts = s.cts || (ND ? [{ name: '', role: '', email: '', phone: '' }] : [{ name: 'Lena Ortiz', role: 'Partnerships lead', email: f.email, phone: f.phone }, { name: 'Sam Okafor', role: 'Production', email: 'production@saharasound.example', phone: '' }]);
+    const ROLES = ['Partnerships lead', 'Founder', 'Marketing', 'Production', 'Finance', 'Agent'];
+    const ctM = Math.min(s.ctM !== undefined ? s.ctM : 0, cts.length - 1);
+    const GLPOOL = ['_blob/7152c5d91748ce4f24981c97bec4308f', '_blob/dd8568896bec82ce590086cc47e3b221', '_blob/db59788908e3aa4c295b6db48be364a3', '_blob/7b4b6af92b173fee2d203059d4be9f29', '_blob/abd760a1fe822a9777c81bc5fc1a431c'];
+    const gl = s.gl || [{ id: 'a', src: GLPOOL[0], cap: 'Main stage, Saturday sunset' }, { id: 'b', src: GLPOOL[1], cap: 'Desert art walk' }, { id: 'c', src: GLPOOL[2], cap: 'Installation by Studio Nordlys' }, { id: 'd', src: GLPOOL[3], cap: 'Opening film, 2026 edition' }];
+    const glCov = s.glCov || (gl[0] && gl[0].id) || '';
+    const glView = (s.glDrag && s.glPrev) ? s.glPrev.map((id) => gl.find((x) => x.id === id)).filter(Boolean) : gl;
+    const kds = s.kds || (ND ? [] : [{ id: 'k1', date: '2026-11-15', title: 'Sponsorship applications open', why: '' }, { id: 'k2', date: '2027-01-31', title: 'Last day to secure a package', why: 'Packages after this date miss the printed program.' }, { id: 'k3', date: '2027-03-01', title: 'Brand assets due for stage screens', why: 'Logos in by this date go on every stage screen.' }]);
+    const kdEd = s.kdEd || '';
+    const keep = (k) => { const ed = k === 'kds' ? (s.kds || []).find((x) => x.id === s.kdEd) : k === 'pqs' ? (s.pqs || [])[s.pqEd] : (s.hls || [])[s.hlEdit]; if (!ed) return false; return k === 'kds' ? !!(ed.date && (ed.title || '').trim()) : k === 'pqs' ? !!(ed.q || '').trim() : !!(ed.title || '').trim(); };
+    const snap = s.snap || null, snapNew = !!(snap && snap.n);
+    const closeEd = (revert) => { const o = { kdEd: '', pqEd: -1, hlEdit: -1, snap: null }; if (snap && (revert || snap.n)) { if (revert || !keep(snap.k)) o[snap.k] = snap.a; } return o; };
+    const fmtD = (iso) => { if (!iso) return 'No date yet'; const p = iso.split('-').map(Number); if (p.length < 3 || !p[0]) return iso; return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][p[1] - 1] + ' ' + p[2] + ', ' + p[0]; };
+    const runS = (s.f && s.f.kdStart !== undefined) ? s.f.kdStart : (ND ? '' : '2027-04-09'), runE = (s.f && s.f.kdEnd !== undefined) ? s.f.kdEnd : (ND ? '' : '2027-04-18');
+    const runBad = !!(runS && runE && runE < runS), runSet = !!(runS && runE) && !runBad;
+    const runDays = runSet ? Math.round((Date.parse(runE) - Date.parse(runS)) / 864e5) + 1 : 0;
+    const runRange = (() => { if (!runSet) return ''; const a = fmtD(runS), b = fmtD(runE); if (runS.slice(0, 4) === runE.slice(0, 4)) { const a2 = a.replace(/, \d{4}$/, ''); if (runS.slice(0, 7) === runE.slice(0, 7)) return a2 + ' – ' + Number(runE.slice(8)) + ', ' + runE.slice(0, 4); return a2 + ' – ' + b; } return a + ' – ' + b; })();
+    const runEdOn = s.runEd === undefined ? !runSet : s.runEd;
+    const runV = { view: !runEdOn && runSet, edit: runEdOn || !runSet, s: runS, e: runE, bad: runBad, noSave: !runSet, canCancel: !!(s.runSnap && s.runSnap.s && s.runSnap.e), range: runRange, len: runDays === 1 ? '1 day' : runDays + ' days' };
+    const SECS = [
+      { k: 'overview', l: 'Overview', i: 'i-layout-dashboard', st: '' },
+      { g: 'About', k: 'basics', l: 'Project basics', i: 'i-file-text', st: 'ok', sum: f.cat + ' · ' + f.loc },
+      { k: 'mood', l: 'Mood', i: 'i-sparkle', st: mv0.main ? 'ok' : 'empty', sum: mv0.main ? mdSumTxt : 'Not set · helps sponsors find you' },
+      { k: 'dates', l: 'Important dates', i: 'i-calendar', st: runSet ? 'ok' : 'empty', sum: !runSet ? 'Not started' : runRange + ' · ' + kds.length + (kds.length === 1 ? ' key date' : ' key dates') },
+      { k: 'highlights', l: 'Highlights', i: 'i-star', st: ND ? 'empty' : 'ok', sum: ND ? 'Not started' : hls.length + ' highlights' },
+      { k: 'press', l: 'In the press', i: 'i-quote', st: pqs.length ? 'ok' : 'empty', sum: pqs.length ? srcOf(pqs[pqF]) + (pqs.length > 1 ? ' · +' + (pqs.length - 1) + ' more' : '') : 'Optional' },
+      { g: 'Audience', k: 'reach', l: 'Reach', i: 'i-satellite-dish', st: ND ? 'empty' : 'ok', sum: ND ? 'Not started' : '642K followers · 3 channels' },
+      { k: 'audience', l: 'Audience', i: 'i-users', st: ND ? 'empty' : 'ok', sum: ND ? 'Not started' : '18–34 · Music, Art, Fashion' },
+      { g: 'Offer', k: 'packages', l: 'Sponsorship packages', i: 'i-package', st: pkgCount ? (pkgWarn ? 'warn' : 'ok') : 'empty', sum: pkgCount ? pkgCount + ' packages' + (pkgWarn ? ' · ' + pkgWarn + ' to fix' : ' · $50k – $250k') : 'No packages yet' },
+      { k: 'deliverables', l: 'Deliverables', i: 'i-list', st: '', sum: '' },
+      { g: 'Media & contact', k: 'gallery', l: 'Creator gallery', i: 'i-images', st: gallery ? 'ok' : 'empty', sum: gallery ? '4 images' : 'Empty · adds about 12% strength' },
+      { k: 'contact', l: 'Contact', i: 'i-user', st: cts[ctM] && cts[ctM].email ? 'ok' : 'empty', sum: cts[ctM] && cts[ctM].name ? cts[ctM].name + (cts.length > 1 ? ' · +' + (cts.length - 1) + ' more' : '') + (f.contactPub ? '' : ' · hidden') : 'Not started' }
+    ];
+    const countable = SECS.filter((x) => x.st);
+    const done = countable.filter((x) => x.st === 'ok').length;
+    const strength = Math.round((done / countable.length) * 100);
+    const cur = SECS.find((x) => x.k === sec) || SECS[0];
+    const S = {}; SECS.forEach((x) => { S[x.k] = x.k === sec; });
+    const stCls = (st) => 'pe-st' + (st ? ' ' + st : '');
+    const stLbl = (st) => (st === 'ok' ? 'Complete' : st === 'warn' ? 'Needs attention' : st === 'empty' ? 'Not started' : '');
+    const ov = (() => {
+      const v2 = true; // the old overview (two cards + tiles) is retired
+      const per = Math.round(100 / countable.length);
+      const REQ = { basics: 'Required to publish', packages: 'Required to publish' };
+      const MISS = { mood: 'Pick a mood so sponsors can find you', dates: 'Add start and end dates', highlights: 'Add what makes it worth sponsoring', press: 'A quote from press or a partner', reach: 'Add followers and channels', audience: 'Who comes: age, interests, location', packages: pkgWarn ? pkgWarn + ' to fix · price or contents missing' : 'Sponsors need at least one to buy', gallery: 'Add 4 or more images', contact: 'Who sponsors should talk to', basics: 'Name, category and location' };
+      const NEXT = { packages: ['Add your first package', 'Sponsors need at least one package before you can publish.', 'Create a package'], mood: ['Set the mood', 'Helps the marketplace match you with the right sponsors.', 'Set mood'], dates: ['Add your dates', 'Sponsors plan around them. Adds ' + per + '% strength.', 'Add dates'], gallery: ['Add gallery images', 'The only section left. Adds ' + per + '% strength.', 'Add images'], highlights: ['Add highlights', 'Tell sponsors what makes this worth backing.', 'Add highlights'], reach: ['Add your reach', 'Followers and channels help sponsors size the deal.', 'Add reach'], audience: ['Describe your audience', 'Age, interests and location help sponsors decide.', 'Add audience'], press: ['Add a press quote', 'Optional, but it builds trust.', 'Add quote'], contact: ['Add a contact', 'Who sponsors should talk to.', 'Add contact'] };
+      const open = SECS.filter((x) => x.st && x.st !== 'ok');
+      const req = open.filter((x) => REQ[x.k]);
+      const order = req.concat(open.filter((x) => !REQ[x.k] && x.k !== 'press'), open.filter((x) => x.k === 'press'));
+      const n = order[0];
+      const nx = n ? (NEXT[n.k] || ['Finish ' + n.l, '', 'Open']) : null;
+      const then = order.slice(1, 3).map((x) => ({ k: x.k, l: x.l, add: '+' + per + '% strength' }));
+      const groups = []; let cur = null;
+      SECS.forEach((x) => { if (x.k === 'overview') return; if (x.g) { cur = { n: x.g, rows: [], done: [] }; groups.push(cur); } if (x.st === 'ok') cur.done.push({ k: x.k, l: x.l }); else if (x.k === 'deliverables') cur.rows.push({ k: x.k, l: x.l, i: x.i, sum: 'Your library, shared by every package', tag: '', tagCls: 'ov-tag none' }); else cur.rows.push({ k: x.k, l: x.l, i: x.i, req: !!REQ[x.k], sum: MISS[x.k] || x.sum, tag: REQ[x.k] ? 'Required' : x.k === 'press' ? 'Optional' : '+' + per + '% strength', tagCls: 'ov-tag' + (REQ[x.k] ? ' req' : x.k === 'press' ? ' opt' : '') }); });
+      groups.forEach((g) => { g.rows.sort((a, b) => (b.req ? 1 : 0) - (a.req ? 1 : 0)); g.hasDone = g.done.length > 0; g.doneN = g.done.length === 1 ? 'Done:' : g.done.length + ' done:'; });
+      const pend = !ND && !n && changes > 0;
+      if (pend) return { ringCls: 'ov-ring' + (strength === 100 ? ' full' : ''), v2, v1: !v2, dash: (2 * Math.PI * 64 * strength / 100).toFixed(1) + ' 999', ringAria: 'Project strength ' + strength + '%', eye: 'Not live yet', hasNext: false, hasPub: true, nTitle: changes + (changes === 1 ? ' edit' : ' edits') + ' pending', nSub: 'Sponsors still see the live version. Review and publish to update it.', nAct: '', nS: '', then: [], hasThen: false, groups };
+      return { ringCls: 'ov-ring' + (strength === 100 ? ' full' : ''), hasPub: false, v2, v1: !v2, dash: (2 * Math.PI * 64 * strength / 100).toFixed(1) + ' 999', ringAria: 'Project strength ' + strength + '%',
+        eye: n ? 'Next step' : 'All set', hasNext: !!n,
+        nTitle: n ? nx[0] : (ND ? 'Ready to publish' : 'Everything’s complete'), nSub: n ? nx[1] : 'Every section is filled in. Review and publish when you’re ready.', nAct: n ? nx[2] : '', nS: n ? n.k : '',
+        then, hasThen: then.length > 0, groups };
+    })();
+    const todo = [];
+    if (ND) todo.push({ ic: 'i-alert-circle', icCls: 'vz-icon ic-warn', title: 'Add your first sponsorship package', sub: 'Sponsors need at least one package before you can publish.', s: 'packages', act: 'Create a package', hasGo: true });
+    if (ND) todo.push({ ic: 'i-info', icCls: 'vz-icon ic-info', title: 'Fill in the other sections when you’re ready', sub: 'Dates, reach and audience help sponsors decide. Each one adds to project strength.', s: 'dates', act: 'Start with dates', hasGo: true });
+    if (!gallery && !ND) todo.push({ ic: 'i-alert-circle', icCls: 'vz-icon ic-warn', title: 'Creator gallery is empty', sub: 'The only section left. Adds about 12% to project strength.', s: 'gallery', act: 'Add images', hasGo: true });
+    if (pkgWarn) todo.push({ ic: 'i-alert-circle', icCls: 'vz-icon ic-warn', title: pkgWarn + (pkgWarn === 1 ? ' package issue' : ' package issues'), sub: 'Sponsors can’t buy a package without a price and contents.', s: 'packages', act: 'Fix packages', hasGo: true });
+    if (!pkgCount && !ND) todo.push({ ic: 'i-alert-circle', icCls: 'vz-icon ic-warn', title: 'No sponsorship packages yet', sub: 'Sponsors need at least one package to buy.', s: 'packages', act: 'Create one', hasGo: true });
+    if (!ND) todo.push({ ic: 'i-info', icCls: 'vz-icon ic-info', title: 'VIP passes are only in one package', sub: 'Fine for a premium perk. Consider a smaller allocation in Sahara Tent.', s: 'packages', act: 'Review', hasGo: true });
+    if (!ND) todo.push({ ic: 'i-check-circle', icCls: 'vz-icon ic-ok', title: 'Contact details are visible', sub: f.email, s: 'contact', act: '', hasGo: false });
+    const AGES = ['18–24', '25–34', '35–44', '45–54', '55+'], INTS = ['Music', 'Art & culture', 'Fashion', 'Beauty', 'Food & drink', 'Travel', 'Sports', 'Fitness', 'Wellness', 'Gaming', 'Technology', 'Outdoors'];
+    const ages = s.ages || ['18–24', '25–34'], ints = s.ints || (ND ? [] : ['Music', 'Art & culture', 'Fashion', 'Food & drink']);
+    const editing = s.hlEdit === undefined ? -1 : s.hlEdit;
+    const go = (e) => { const k = e.currentTarget.getAttribute('data-s'); this.setState({ sec: k, from: k !== sec ? sec : (this.state || {}).from }); try { window.scrollTo(0, 0); } catch (x) {} };
+    const cvView = s.cvTab || P.coverView || 'page';
+    const cvRepoOn = s.cvRepo !== undefined ? s.cvRepo : !!P.coverReposition;
+    const cvSt = s.cvState || P.coverState || 'filled';
+    const cvP = s.cv || { x: 50, y: 42 };
+    const clamp = (n) => Math.max(0, Math.min(100, Math.round(n * 10) / 10));
+    const cvNotes = { page: 'Keep faces and logos clear of the title and card.', mobile: 'Phones crop it narrower.', card: '' };
+    const cvSaveFn = () => { this.setState({ cvRepo: false }); this.changed(); };
+    const cvCancelFn = () => { this.setState({ cvRepo: false, cv: s.cvPrev || cvP }); };
+    const cvVals = {
+      cvHero: P.coverStyle !== 'thumb', cvThumb: P.coverStyle === 'thumb',
+      cvHas: cvSt !== 'empty', cvEmpty: cvSt === 'empty', cvLow: cvSt === 'lowres', cvIdle: !cvRepoOn, cvRepo: cvRepoOn,
+      cvTabs: [['page', 'Project page', 'i-app-window'], ['mobile', 'Mobile', 'i-phone'], ['card', 'Marketplace card', 'i-store']].map(([k, l, i]) => ({ k, l, i, on: cvView === k ? 'true' : 'false' })),
+      cvStageCls: 'cv-stage ' + cvView, cvFrameCls: 'cv-frame ' + cvView + (cvRepoOn ? ' repo' : '') + (s.cvDrag ? ' drag' : ''),
+      cvRole: cvRepoOn ? 'slider' : 'img', cvRd: cvRepoOn ? 'position control' : 'image', cvAria: cvRepoOn ? 'Cover position. Use arrow keys to move the image, Enter to save, Escape to cancel.' : 'Cover image preview: festival crowd at sunset',
+      cvPos: cvP.x + '% ' + cvP.y + '%',
+      cvNote: cvRepoOn ? 'Drag or use the arrow keys. One position for every view.' : cvNotes[cvView],
+      cvMeta: cvSt === 'lowres' ? '1200 × 675 px' : '3200 × 1800 px · JPG',
+      cvTab: (e) => { const v = e.currentTarget.getAttribute('data-v'); const box = document.querySelector('.cv-body'); let reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (x) {} if (!box || reduce) { this.setState({ cvTab: v }); return; } const h0 = box.getBoundingClientRect().height; box.style.height = h0 + 'px'; box.style.overflow = 'hidden'; this.setState({ cvTab: v }); requestAnimationFrame(() => { box.style.height = 'auto'; const h1 = box.getBoundingClientRect().height; box.style.height = h0 + 'px'; box.getBoundingClientRect(); box.style.transition = 'height 260ms cubic-bezier(.2,.8,.2,1)'; box.style.height = h1 + 'px'; box.classList.add('cv-fading'); setTimeout(() => { box.style.transition = ''; box.style.height = ''; box.style.overflow = ''; box.classList.remove('cv-fading'); }, 280); }); },
+      cvRepoStart: () => { this.setState({ cvRepo: true, cvPrev: cvP }); setTimeout(() => { const el = document.querySelector('.cv-frame'); if (el) el.focus(); }, 40); },
+      cvSave: cvSaveFn, cvCancel: cvCancelFn,
+      cvRemove: () => { this.setState({ cvState: 'empty', cvRepo: false }); this.changed(); },
+      cvUpload: () => { this.setState({ cvState: 'filled', cv: { x: 50, y: 50 } }); this.changed(); },
+      cvKey: (e) => {
+        if (!cvRepoOn) return;
+        const st = e.shiftKey ? 10 : 2; const d = { ArrowUp: [0, -st], ArrowDown: [0, st], ArrowLeft: [-st, 0], ArrowRight: [st, 0] }[e.key];
+        if (d) { e.preventDefault(); this.setState({ cv: { x: clamp(cvP.x + d[0]), y: clamp(cvP.y + d[1]) } }); }
+        else if (e.key === 'Enter') { e.preventDefault(); cvSaveFn(); }
+        else if (e.key === 'Escape') { e.preventDefault(); cvCancelFn(); }
+      },
+      cvDown: (e) => {
+        if (!cvRepoOn || e.button > 0) return;
+        const fr = e.currentTarget; const img = fr.querySelector('img'); const r = fr.getBoundingClientRect();
+        const nw = (img && img.naturalWidth) || 1600, nh = (img && img.naturalHeight) || 900; const sc = Math.max(r.width / nw, r.height / nh);
+        const ox = nw * sc - r.width, oy = nh * sc - r.height; const x0 = e.clientX, y0 = e.clientY, p0 = Object.assign({}, cvP);
+        e.preventDefault(); fr.focus();
+        const mv = (ev) => this.setState({ cv: { x: ox > 1 ? clamp(p0.x - (ev.clientX - x0) / ox * 100) : p0.x, y: oy > 1 ? clamp(p0.y - (ev.clientY - y0) / oy * 100) : p0.y } });
+        const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); this.setState({ cvDrag: false }); };
+        window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); this.setState({ cvDrag: true });
+      }
+    };
+    return Object.assign(cvVals, { aud: this.audVM(),
+      mv: (() => { const all = mv0.own.concat(MV); const ord = [mv0.main].filter(Boolean).concat(all.filter((x) => x !== mv0.main)); const chips = ord.map((n) => { const on = mv0.sel.indexOf(n) > -1, main = mv0.main === n, custom = mv0.own.indexOf(n) > -1; return { id: n, n, on, onA: on ? 'true' : 'false', main, mainA: main ? 'true' : 'false', custom, canStar: on && !custom, cls: 'mv-chip' + (on ? ' on' : '') + (main ? ' is-main' : '') + (custom ? ' own' : ''), starL: main ? n + ' is your main mood' : 'Make ' + n + ' your main mood', starT: main ? 'Main mood' : 'Make main', delL: 'Remove ' + n }; }); const others = Math.max(0, mv0.sel.length - (mv0.main ? 1 : 0)); return { chips, meta: mv0.main ? 'Main: ' + mv0.main + (others ? ' · ' + others + ' more' : '') : (mv0.sel.length ? 'No main mood yet · ' + mv0.sel.length + ' picked' : 'None yet'), needMain: mv0.sel.length > 0 && !mv0.main, ownMain: mv0.own.indexOf(mv0.main) > -1, hint: 'Tap a mood to add or remove it. Tap ☆ on a picked mood to make it the main one. Moods you add yourself help describe the project but can’t be the main mood.', addOpen: !!s.mvAdd, addClosed: !s.mvAdd, q: s.mvQ || '' }; })(),
+      mvMainP: mv0.main, mvSelP: mv0.sel.join(','), mvOwnP: mv0.own.join(','), mvSet: (v) => { this.setState({ mv: v }); this.changed(); },
+      mvTog: (e) => { const v = e.currentTarget.getAttribute('data-v'); const on = mv0.sel.indexOf(v) > -1; const sel = on ? mv0.sel.filter((x) => x !== v) : mv0.sel.concat([v]); const main = on && mv0.main === v ? '' : mv0.main; this.setState({ mv: { main, sel, own: mv0.own } }); this.changed(); },
+      mvMain: (e) => { const v = e.currentTarget.getAttribute('data-v'); this.setState({ mv: { main: v, sel: mv0.sel, own: mv0.own } }); this.changed(); },
+      mvDel: (e) => { const v = e.currentTarget.getAttribute('data-v'); const sel = mv0.sel.filter((x) => x !== v); this.setState({ mv: { main: mv0.main === v ? '' : mv0.main, sel, own: mv0.own.filter((x) => x !== v) } }); this.changed(); },
+      mvAddOpen: () => { this.setState({ mvAdd: true, mvQ: '' }); setTimeout(() => { const i = document.getElementById('mv-in'); if (i) i.focus(); }, 30); },
+      mvQ: (e) => this.setState({ mvQ: e.target.value }),
+      mvAdd: () => { const q = (s.mvQ || '').trim(); if (!q) { this.setState({ mvAdd: false }); return; } const ex = mv0.own.concat(MV).find((x) => x.toLowerCase() === q.toLowerCase()); const n = ex || q; const own = ex ? mv0.own : mv0.own.concat([q]); const sel = mv0.sel.indexOf(n) > -1 ? mv0.sel : mv0.sel.concat([n]); this.setState({ mv: { main: mv0.main, sel, own }, mvAdd: false, mvQ: '' }); this.changed(); },
+      mvKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); const q = (e.target.value || '').trim(); if (!q) { this.setState({ mvAdd: false }); return; } const ex = mv0.own.concat(MV).find((x) => x.toLowerCase() === q.toLowerCase()); const n = ex || q; const own = ex ? mv0.own : mv0.own.concat([q]); const sel = mv0.sel.indexOf(n) > -1 ? mv0.sel : mv0.sel.concat([n]); this.setState({ mv: { main: mv0.main, sel, own }, mvAdd: false, mvQ: '' }); this.changed(); } else if (e.key === 'Escape') this.setState({ mvAdd: false, mvQ: '' }); },
+      mdP: MOODS.map((m) => ({ id: m.id, n: m.n, c1: m.c1, on: md.p === m.id ? 'true' : 'false' })),
+      mdS: MOODS.filter((m) => m.id !== md.p).map((m) => { const on = md.sup.indexOf(m.id) > -1; const full = !on && md.sup.length >= 3; return { id: m.id, n: m.n, c1: m.c1, on: on ? 'true' : 'false', full: full ? 'true' : 'false', cls: 'pe-tog mdp' + (full ? ' off' : '') }; }),
+      mdSupN: String(md.sup.length), mdMainHint: md.p ? 'Sponsors match on this' : 'Pick one · sponsors match on this', mdHintOn: !!s.mdHint,
+      mdModal: !!s.mdOpen, mdPri: md.p, mdSupCsv: md.sup.join(','), mdSuggest: 'euphoric,energetic,dreamy', mdCrumb: 'Edit project · Mood', mdTitle: 'What’s the feeling?',
+      mdPick: (e) => { const v = e.currentTarget.getAttribute('data-v'); this.setState({ md: { p: md.p === v ? '' : v, sup: md.sup.filter((x) => x !== v) } }); this.changed(); },
+      mdSupT: (e) => { const v = e.currentTarget.getAttribute('data-v'); if (md.sup.indexOf(v) > -1) { this.setState({ md: { p: md.p, sup: md.sup.filter((x) => x !== v) }, mdHint: false }); this.changed(); return; } if (md.sup.length >= 3) { this.setState({ mdHint: true }); clearTimeout(this.mdT); this.mdT = setTimeout(() => this.setState({ mdHint: false }), 2600); return; } this.setState({ md: { p: md.p, sup: md.sup.concat([v]) } }); this.changed(); },
+      mdOpenFn: () => this.setState({ mdOpen: true }), mdCloseFn: () => this.setState({ mdOpen: false }),
+
+      backHref: ND ? 'PN-Projects.dc.html' : 'PN-Project-Owner.dc.html', backLbl: ND ? 'Back to projects' : 'Back to project',
+      pubLbl: ND ? 'Publish project' : 'Published', pubTip: ND ? 'Add a package to publish' : '',
+      pubNote: ND ? 'This project is a draft. Only you can see it until you publish.' : this.changes() + ' unpublished changes. Sponsors keep seeing the live version until you review and publish the whole page.',
+      ringGo: ND ? 'packages' : 'gallery', ringIc: ND ? 'i-package' : 'i-images', ringLbl: ND ? 'Add a package' : 'Add a gallery',
+      pm: (() => { const nm = (f.name || '').trim(); const skip = /^(the|and|of|&|\d+)$/i; const w = nm.split(/\s+/).filter((x) => x && !skip.test(x)); const i = w.length > 1 ? (w[0][0] + w[1][0]) : (w[0] || '?').slice(0, 2); const pal = [['#136a8a', '#267871'], ['#3a1c71', '#7a3e8c'], ['#7a3e1d', '#c0455e'], ['#1e2a44', '#3a5a8c'], ['#1e6b5c', '#3a1c71'], ['#5a3d14', '#a06a2c'], ['#4a1d3a', '#a0456e'], ['#20404a', '#4f7a6a']]; const id = ND ? 'p-coastline' : 'p-sahara'; let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0; const cover = ND ? '' : '_blob/7152c5d91748ce4f24981c97bec4308f'; return { i: i.toUpperCase(), bg: cover ? 'linear-gradient(rgba(0,0,0,.32),rgba(0,0,0,.32)), url(' + cover + ') center / cover' : 'linear-gradient(135deg,' + pal[h % pal.length][0] + ',' + pal[h % pal.length][1] + ')' }; })(),
+      projCls: 'pe-proj' + (ND ? ' draft' : '') + (!ND && changes > 0 ? ' pend' : ''), projSt: ND ? 'Draft · ' + f.loc : changes > 0 ? 'Published · ' + changes + (changes === 1 ? ' edit' : ' edits') + ' pending' : 'Published · ' + f.loc,
+      ringCls: 'pe-ring-v' + (strength === 100 ? ' full' : ''),
+      peCls: 'pe' + (compact ? ' compact' : '') + (P.railTone === 'darker' ? ' rail-dark' : '') + ((P.headerWidth || 'app') === 'app' ? ' hdr-app' : ''), hw: P.headerWidth || 'app', htone: P.headerTone || 'raised', hdiv: P.headerDivider === true || P.headerDivider === 'true',
+      strength: String(strength), ringDash: (2 * Math.PI * 40 * strength / 100).toFixed(1) + ' 999', strengthTxt: done + ' of ' + countable.length + ' sections complete',
+      nav: SECS.map((x) => ({ g: x.g || '', k: x.k, l: x.l, i: x.i, cur: x.k === sec ? 'page' : undefined, stCls: stCls(x.st), stLbl: stLbl(x.st), ok: x.st === 'ok' })),
+      ov, secCards: SECS.filter((x) => x.k !== 'overview').map((x) => ({ k: x.k, l: x.l, i: x.i, sum: x.sum, stCls: stCls(x.st), ok: x.st === 'ok' })),
+      todo, s: S, secLabel: cur.l,
+      collapseLbl: compact ? 'Expand sidebar' : 'Collapse sidebar', collapseA: compact ? 'true' : 'false', collapseIcon: compact ? 'i-chevron-right' : 'i-chevrons-left',
+      saveCls: 'pe-save' + (save === 'saving' ? ' saving' : ''), isSaved: save === 'saved', notSaved: save !== 'saved', saveTxt: save === 'saving' ? 'Saving…' : save === 'unsaved' ? 'Unsaved changes' : 'All changes saved',
+      changes: String(changes), hasChanges: changes > 0, noChanges: changes === 0, previewHref: sec === 'packages' ? 'PN-Project-Preview-Packages.dc.html' : 'PN-Project-AsSponsor.dc.html',
+      galleryEmpty: !gallery, galleryFull: gallery,
+      gal: glView.map((g, k) => ({ id: g.id, fk: 'gl:' + g.id, src: g.src, cap: g.cap, alt: g.cap || 'Photo ' + (k + 1) + ' from the gallery', cover: g.id === glCov, notCover: g.id !== glCov, coverA: g.id === glCov ? 'true' : 'false', coverL: g.id === glCov ? 'Photo ' + (k + 1) + ' is the cover' : 'Set photo ' + (k + 1) + ' as cover', coverT: g.id === glCov ? 'Cover' : 'Set as cover', delL: 'Remove photo ' + (k + 1), hasCap: !!g.cap, clrL: 'Clear caption for photo ' + (k + 1), capId: 'gl-cap-' + g.id, capL: 'Caption for photo ' + (k + 1), menuL: 'More for photo ' + (k + 1), menuOpen: s.glMenu === g.id, menuA: s.glMenu === g.id ? 'true' : 'false', cls: 'gl-fig' + (s.glDrag === g.id ? ' dragging' : '') })),
+      f: Object.assign({}, f, { nameN: f.name.length, tagN: f.tag.length, descN: f.desc.length.toLocaleString('en-US'), quoteN: f.quote.length }),
+      contactHelp: f.contactPub ? 'Sponsors see your email and phone on the project page.' : 'Sponsors message you through Venzza instead.',
+      hls: ((s.hlDrag !== undefined && s.hlDrag !== '' && s.hlPrev) ? s.hlPrev : hls.map((h, i) => i)).map((i) => ({ h: hls[i], i })).map(({ h, i }) => ({ fk: 'hl:' + h.title, i: String(i), title: h.title, text: h.text, view: editing !== i, edit: editing === i, noSave: !(h.title || '').trim(), saveL: snapNew ? 'Add' : 'Save', canDel: !snapNew, dragA: editing === i ? 'false' : 'true', cls: 'pe-li' + (editing === i ? ' editing' : '') + (s.hlDrag === String(i) ? ' dragging' : ''), first: i === 0, last: i === hls.length - 1, editLbl: 'Edit ' + h.title, ic: '#' + (h.ic || hlAuto(h)), icOpen: hlIcOpen === i, icL: 'Change icon for ' + (h.title || 'highlight'), icons: HLI.map(([ic, l]) => ({ ic: '#' + ic, id: ic, l, i: String(i), on: (h.ic || hlAuto(h)) === ic ? 'true' : 'false' })), isAuto: !h.ic })),
+      hlCount: String(hls.length), hlCanAdd: hls.length < 5,
+      ages: AGES.map((v) => ({ v, on: ages.indexOf(v) > -1 ? 'true' : 'false' })), ints: INTS.map((v) => ({ v, on: ints.indexOf(v) > -1 ? 'true' : 'false' })),
+      pgPreview: () => window.dispatchEvent(new Event('pg-preview')), pkOrDl: sec === 'packages' || sec === 'deliverables', libBackL: 'Back to ' + ((SECS.find((x) => x.k === (s.from && s.from !== sec ? s.from : 'packages')) || {}).l || 'Sponsorship packages'), gView: sec === 'deliverables' ? 'deliverables' : 'packages', gEditor: P.gEditor || 'none', gId: P.gId || 'g1', gCover: P.gCover || '', gTpl: P.gTpl || '', gPlacing: P.gPlacing || '', gPkEdit: P.gPkEdit || '', gLib: P.gLib === true || P.gLib === 'true', gPview: P.gPview || 'grp', gMfull: P.gMfull === true || P.gMfull === 'true', gCell: P.gCell || '', gPreview: P.gPreview === true || P.gPreview === 'true', pkgView: P.pkgView || 'cards', pkgScenario: pkScenario, pkgEditor: P.pkgEditor || 'none', pkgEditId: P.pkgEditId || 'p2', pkgLibrary: !!P.pkgLibrary, pkgEditorStyle: P.pkgEditorStyle || 'fullscreen', pkgCell: P.pkgCell || '',
+      hasToast: !!s.toast, toast: s.toast || '',
+      go,
+      toggleRail: () => this.setState({ compact: !compact }),
+      importDoc: () => { this.setState({ toast: 'Import reads a deck or PDF and fills in sections for you to review' }); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: '' }), 3500); },
+      publish: () => { this.setState({ changes: 0, toast: 'Published. Sponsors now see your latest changes.' }); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: '' }), 3500); },
+      field: (e) => { const k = e.currentTarget.getAttribute('data-k'); const v = e.target.type === 'checkbox' ? e.target.checked : e.target.value; this.setState({ f: Object.assign({}, s.f || {}, { [k]: v }) }); this.changed(); },
+      chip: (e) => { const g = e.currentTarget.getAttribute('data-g'), v = e.currentTarget.getAttribute('data-v'); const cur2 = g === 'ages' ? ages : ints; const n = cur2.indexOf(v) > -1 ? cur2.filter((x) => x !== v) : cur2.concat([v]); this.setState({ [g]: n }); this.changed(); },
+      pq: { n: String(pqs.length), canAdd: pqs.length < 5, many: pqs.length > 1, has: pqs.length > 0, none: !pqs.length, oneA: pqShowV === 'one' ? 'true' : 'false', allA: pqShowV === 'all' ? 'true' : 'false', fq: pqs.length ? pqs[pqF].q : '', fsrc: pqs.length ? srcOf(pqs[pqF]) : '', others: pqs.filter((x, k) => k !== pqF && !x.hid).slice(0, 2).map((x) => ({ q: '“' + x.q + '”', src: srcOf(x) })),
+        items: pqs.map((x, k) => ({ i: String(k), q: x.q, qq: x.q ? '“' + x.q + '”' : 'New quote', by: x.by, pub: x.pub, src: srcOf(x), feat: k === pqF, featA: k === pqF ? 'true' : 'false', starL: k === pqF ? 'Featured quote' : 'Feature this quote', starT: k === pqF ? 'Featured' : 'Feature', editL: 'Edit quote from ' + (x.by || 'new source'), view: pqEd !== k, edit: pqEd === k, noSave: !(x.q || '').trim(), saveL: snapNew ? 'Add' : 'Save', canDel: !snapNew, canHide: k !== pqF, hid: k !== pqF && !!x.hid, eyeA: k !== pqF && !x.hid ? 'true' : 'false', eyeL: x.hid ? 'Show this quote on your page' : 'Hide this quote for now', eyeT: x.hid ? (pqVis >= 2 ? 'Up to two show' : 'Show on page') : 'Hide for now', eyeIc: x.hid ? '#i-eye-off' : '#i-eye', eyeDis: x.hid && pqVis >= 2 ? 'true' : undefined, cls: 'pe-li pq-li' + (k === pqF ? ' is-feat' : '') + (k !== pqF && x.hid ? ' is-hid' : '') + (pqEd === k ? ' editing' : '') })) },
+      pqHide: (e) => { const i = Number(e.currentTarget.getAttribute('data-i')); const a = pqs.map((x, k) => k === i ? Object.assign({}, x, { hid: !x.hid }) : x); this.setState({ pqs: a }); this.changed(); },
+      pqFeat: (e) => { this.setState({ pqF: Number(e.currentTarget.getAttribute('data-i')) }); this.changed(); },
+      pqEdit: (e) => this.setState(Object.assign(closeEd(), { pqEd: Number(e.currentTarget.getAttribute('data-i')), snap: { k: 'pqs', a: pqs, n: false } })),
+      pqField: (e) => { const i = Number(e.currentTarget.getAttribute('data-i')), k = e.currentTarget.getAttribute('data-k'); const a = pqs.map((x) => Object.assign({}, x)); a[i][k] = e.target.value; this.setState({ pqs: a }); this.changed(); },
+      pqDel: (e) => { const i = Number(e.currentTarget.getAttribute('data-i')); const a = pqs.filter((x, k) => k !== i); this.setState({ pqs: a, pqEd: -1, snap: null, pqF: pqF === i ? 0 : (pqF > i ? pqF - 1 : pqF) }); this.changed(); },
+      pqAdd: () => { const a = pqs.concat([{ q: '', by: '', pub: '' }]); this.setState(Object.assign(closeEd(), { pqs: a, pqEd: a.length - 1, snap: { k: 'pqs', a: pqs, n: true } })); },
+      pqShow: (e) => { this.setState({ pqShow: e.currentTarget.getAttribute('data-v') }); this.changed(); },
+      ct: { canAdd: cts.length < 4, note: f.contactPub ? 'Sponsors see names, roles and emails on your project page. New requests go to the main contact.' : 'Details are hidden. Sponsors message you through Venzza, and requests go to the main contact.',
+        items: cts.map((c, k) => ({ i: String(k), name: c.name, role: c.role, email: c.email, phone: c.phone, title: c.name || 'New contact', main: k === ctM, mainA: k === ctM ? 'true' : 'false', canDel: cts.length > 1 && k !== ctM, delL: 'Remove ' + (c.name || 'contact'), starL: k === ctM ? (c.name || 'This contact') + ' is the main contact' : 'Make ' + (c.name || 'this contact') + ' the main contact', starT: k === ctM ? 'Main contact' : 'Make main', cls: 'pe-li ct-li' + (k === ctM ? ' is-feat' : ''), roleOwn: !!(c.own || (c.role && ROLES.indexOf(c.role) < 0)), roleList: !(c.own || (c.role && ROLES.indexOf(c.role) < 0)), roleSel: ROLES.indexOf(c.role) > -1 ? c.role : '', idN: 'ct-n' + k, idR: 'ct-r' + k, idE: 'ct-e' + k, idP: 'ct-p' + k })) },
+      ctRole: (e) => { const i = Number(e.currentTarget.getAttribute('data-i')); const v = e.target.value; const a = cts.map((x) => Object.assign({}, x)); if (v === '__other') { a[i].own = true; a[i].role = ''; } else { a[i].own = false; a[i].role = v; } this.setState({ cts: a }); this.changed(); if (v === '__other') setTimeout(() => { const el = document.getElementById('ct-r' + i); if (el) el.focus(); }, 30); },
+      ctRoleList: (e) => { const i = Number(e.currentTarget.getAttribute('data-i')); const a = cts.map((x) => Object.assign({}, x)); a[i].own = false; a[i].role = ''; this.setState({ cts: a }); },
+      ctMain: (e) => { this.setState({ ctM: Number(e.currentTarget.getAttribute('data-i')) }); this.changed(); },
+      ctField: (e) => { const i = Number(e.currentTarget.getAttribute('data-i')), k = e.currentTarget.getAttribute('data-k'); const a = cts.map((x) => Object.assign({}, x)); a[i][k] = e.target.value; this.setState({ cts: a }); this.changed(); },
+      ctDel: (e) => { const i = Number(e.currentTarget.getAttribute('data-i')); this.setState({ cts: cts.filter((x, k) => k !== i), ctM: ctM > i ? ctM - 1 : ctM }); this.changed(); },
+      ctAdd: () => { this.setState({ cts: cts.concat([{ name: '', role: '', email: '', phone: '' }]) }); setTimeout(() => { const el = document.getElementById('ct-n' + cts.length); if (el) el.focus(); }, 30); },
+      kd: { start: (s.f && s.f.kdStart) || (ND ? '' : '2027-04-09'), end: (s.f && s.f.kdEnd) || (ND ? '' : '2027-04-18'),
+        items: kds.slice().sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999')).map((d) => ({ i: d.id, date: d.date, title: d.title, titleV: d.title || 'New key date', why: d.why, hasWhy: !!d.why, when: fmtD(d.date), view: kdEd !== d.id, edit: kdEd === d.id, noSave: !(d.date && (d.title || '').trim()), saveL: snapNew ? 'Add' : 'Save', canDel: !snapNew, editL: 'Edit ' + (d.title || 'key date'), cls: 'pe-date kd-li' + (kdEd === d.id ? ' editing' : ''), idD: 'kd-d-' + d.id, idT: 'kd-t-' + d.id, idW: 'kd-w-' + d.id })) },
+      kdEdit: (e) => this.setState(Object.assign(closeEd(), { kdEd: e.currentTarget.getAttribute('data-i'), snap: { k: 'kds', a: kds, n: false } })),
+      kdField: (e) => { const id = e.currentTarget.getAttribute('data-i'), k = e.currentTarget.getAttribute('data-k'); this.setState({ kds: kds.map((x) => (x.id === id ? Object.assign({}, x, { [k]: e.target.value }) : x)) }); this.changed(); },
+      kdDel: (e) => { const id = e.currentTarget.getAttribute('data-i'); this.setState({ kds: kds.filter((x) => x.id !== id), kdEd: '', snap: null }); this.changed(); },
+      kdAdd: () => { const id = 'k' + Date.now().toString(36); this.setState(Object.assign(closeEd(), { kds: kds.concat([{ id, date: '', title: '', why: '' }]), kdEd: id, snap: { k: 'kds', a: kds, n: true } })); setTimeout(() => { const el = document.getElementById('kd-d-' + id); if (el) el.focus(); }, 40); },
+      hlDS: (e) => { const i = e.currentTarget.getAttribute('data-i'); try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'hl:' + i); } catch (x) {} setTimeout(() => this.setState({ hlDrag: i, hlOver: '' }), 0); },
+      hlOv: (e) => { e.preventDefault(); const st = this.state || {}; const g = st.hlDrag; if (g === undefined || g === '') return; const id = Number(e.currentTarget.getAttribute('data-i')), from = Number(g); if (id === from) return; const base = st.hlPrev || hls.map((x, k) => k); const sw = this.canSwap(e, 'hl:' + hls[from].title); if (!sw) return; const after = sw.after; const nx = base.filter((x) => x !== from); nx.splice(nx.indexOf(id) + (after ? 1 : 0), 0, from); if (nx.join() === base.join()) return; this.flipSnap('hl:'); this.setState({ hlPrev: nx }); },
+      hlDp: (e) => { const st = this.state || {}; if (st.hlDrag === undefined || st.hlDrag === '') return; e.preventDefault(); const nx = st.hlPrev; this.setState({ hlDrag: '', hlPrev: null }); if (nx) { this.setState({ hls: nx.map((k) => hls[k]) }); this.changed(); } },
+      hlEnd: () => setTimeout(() => this.setState({ hlDrag: '', hlPrev: null }), 0),
+      hlMove: (e) => { const i = Number(e.currentTarget.getAttribute('data-i')), k = Number(e.currentTarget.getAttribute('data-k')); const a = hls.slice(); const j = i + k; if (j < 0 || j >= a.length) return; this.flipSnap('hl:'); const t = a[i]; a[i] = a[j]; a[j] = t; this.setState({ hls: a }); this.changed(); },
+      hlIcT: (e) => { const i = Number(e.currentTarget.getAttribute('data-i')); this.setState({ hlIcOpen: hlIcOpen === i ? -1 : i }); },
+      hlIcSet: (e) => { const i = Number(e.currentTarget.getAttribute('data-i')), ic = e.currentTarget.getAttribute('data-ic'); this.setState({ hls: hls.map((h, j) => j === i ? Object.assign({}, h, { ic: ic === 'auto' ? '' : ic }) : h), hlIcOpen: -1 }); this.changed(); },
+      hlEdit: (e) => this.setState(Object.assign(closeEd(), { hlEdit: Number(e.currentTarget.getAttribute('data-i')), snap: { k: 'hls', a: hls, n: false } })),
+      hlField: (e) => { const i = Number(e.currentTarget.getAttribute('data-i')), k = e.currentTarget.getAttribute('data-k'); const a = hls.map((h, j) => (j === i ? Object.assign({}, h, { [k]: e.target.value }) : h)); this.setState({ hls: a }); this.changed(); },
+      hlDel: (e) => { const i = Number(e.currentTarget.getAttribute('data-i')); this.setState({ hls: hls.filter((h, j) => j !== i), hlEdit: -1, snap: null }); this.changed(); },
+      hlAdd: () => { this.setState(Object.assign(closeEd(), { hls: hls.concat([{ title: '', text: '' }]), hlEdit: hls.length, snap: { k: 'hls', a: hls, n: true } })); },
+      edSave: () => this.setState({ kdEd: '', pqEd: -1, hlEdit: -1, snap: null }),
+      edCancel: () => this.setState(closeEd(true)),
+      run: runV,
+      runEdit: () => this.setState({ runEd: true, runSnap: { s: runS, e: runE } }),
+      runField: (e) => { const k = e.currentTarget.getAttribute('data-k'); this.setState({ f: Object.assign({}, s.f || {}, { [k === 's' ? 'kdStart' : 'kdEnd']: e.target.value }) }); },
+      runSave: () => { this.setState({ runEd: false, runSnap: null }); this.changed(); },
+      runCancel: () => { const r = s.runSnap || { s: runS, e: runE }; this.setState({ runEd: false, runSnap: null, f: Object.assign({}, s.f || {}, { kdStart: r.s, kdEnd: r.e }) }); },
+      addPhotos: () => { const base = gallery ? gl : []; const id = 'n' + Date.now().toString(36); const src = GLPOOL[(base.length + 1) % GLPOOL.length]; this.setState({ gallery: true, gl: base.concat([{ id, src, cap: '' }]), toast: '1 image added' }); this.changed(); },
+      glCap: (e) => { const id = e.currentTarget.getAttribute('data-gid'); this.setState({ gl: gl.map((x) => (x.id === id ? Object.assign({}, x, { cap: e.target.value }) : x)) }); this.changed(); },
+      glNoBlur: (e) => e.preventDefault(),
+      glClr: (e) => { const id = e.currentTarget.getAttribute('data-gid'); this.setState({ gl: gl.map((x) => (x.id === id ? Object.assign({}, x, { cap: '' }) : x)) }); this.changed(); const el0 = document.getElementById('gl-cap-' + id); if (el0) el0.value = ''; setTimeout(() => { const el = document.getElementById('gl-cap-' + id); if (el) { el.value = ''; el.focus(); } }, 20); },
+      glCapKey: (e) => { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); e.currentTarget.blur(); } },
+      glMenu: (e) => { const id = e.currentTarget.getAttribute('data-gid'); this.setState({ glMenu: s.glMenu === id ? '' : id }); },
+      glCover: (e) => { this.setState({ glCov: e.currentTarget.getAttribute('data-gid'), glMenu: '' }); this.changed(); },
+      glEditCap: (e) => { const id = e.currentTarget.getAttribute('data-gid'); this.setState({ glMenu: '' }); setTimeout(() => { const el = document.getElementById('gl-cap-' + id); if (el) { el.focus(); el.select(); } }, 30); },
+      glDel: (e) => { const id = e.currentTarget.getAttribute('data-gid'); const a = gl.filter((x) => x.id !== id); this.setState({ gl: a, glMenu: '', glCov: glCov === id ? (a[0] && a[0].id) || '' : glCov, gallery: a.length > 0 }); this.changed(); },
+      glDS: (e) => { const id = e.currentTarget.getAttribute('data-gid'); try { e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'gl:' + id); } catch (x) {} setTimeout(() => this.setState({ glDrag: id, glPrev: null, glMenu: '' }), 0); },
+      glOv: (e) => { e.preventDefault(); const st = this.state || {}; const g = st.glDrag; if (!g) return; const id = e.currentTarget.getAttribute('data-gid'); if (id === g || Date.now() < (this._animTill || 0)) return; const base = st.glPrev || gl.map((x) => x.id); const from = base.indexOf(g), to = base.indexOf(id); if (to < 0) return; const nx = base.filter((x) => x !== g); nx.splice(nx.indexOf(id) + (from < to ? 1 : 0), 0, g); if (nx.join() === base.join()) return; this.flipSnap('gl:'); this.setState({ glPrev: nx }); },
+      glDp: (e) => { const st = this.state || {}; if (!st.glDrag) return; e.preventDefault(); const nx = st.glPrev; this.setState({ glDrag: '', glPrev: null }); if (nx) { this.setState({ gl: nx.map((id) => gl.find((x) => x.id === id)).filter(Boolean) }); this.changed(); } },
+      glEnd: () => setTimeout(() => this.setState({ glDrag: '', glPrev: null }), 0)
+    });
+  }
+}
+</script>
+</body>
+</html>

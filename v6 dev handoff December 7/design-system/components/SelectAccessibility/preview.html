@@ -1,0 +1,20 @@
+<!-- @dsCard group="Selects & menus" height=240 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<div class="panel">
+        <ul style="margin:0;padding-left:18px;color:var(--text-secondary);font-size:14px;line-height:1.85">
+          <li>Triggers expose <code>aria-haspopup</code> and toggle <code>aria-expanded</code>; panels use <code>role="listbox"</code> or <code>role="menu"</code> with <code>role="option"/"menuitem"</code> children.</li>
+          <li>Open panels support <b>↑/↓</b> to move the highlight and <b>Enter</b> to choose; <b>Esc</b> and outside-click close.</li>
+          <li>Selected options set <code>aria-selected="true"</code>; multi-select marks the listbox <code>aria-multiselectable</code>.</li>
+          <li>Destructive actions are flagged by color <em>and</em> icon, never color alone.</li>
+          <li>Closing returns focus to the trigger so keyboard users don’t lose their place.</li>
+        </ul>
+      </div>
+
+      <!-- DO / DON'T -->
+      <div class="g-sub">Do / Don't</div>
+      <div class="dodont">
+        <div class="dc do"><div class="dc-h"><svg class="vz-icon"><use href="#i-circle-check"/></svg>Do</div><ul><li>Use a select for a short, known set of options.</li><li>Switch to a combobox once the list gets long.</li><li>Group menu actions and separate destructive ones.</li><li>Keep the selected value visible in the trigger.</li></ul></div>
+        <div class="dc dont"><div class="dc-h"><svg class="vz-icon"><use href="#i-circle-x"/></svg>Don't</div><ul><li>Put 50 options in a plain select with no search.</li><li>Hide the current selection behind a generic label.</li><li>Mix navigation and actions in one menu.</li><li>Bury “Delete” next to “Duplicate” with no separator.</li></ul></div>
+      </div>
+</div>
+<script>Venzza.mountIcons()</script>

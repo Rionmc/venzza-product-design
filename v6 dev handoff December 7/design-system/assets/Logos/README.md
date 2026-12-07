@@ -1,0 +1,3 @@
+# Logos · v2.0 (current)
+
+The Venzza V mark and lockups, new in v2.0. Files are the designer's final October SVGs, renamed for clarity (`venzza-<form>-<color>.svg`). Forms: `mark`, `horizontal`, `stacked`, plus `app-icon`. Colors: `black` (light grounds), `white` (dark grounds), `lime`, `lime-mark` (lime V, ink wordmark), `slate`/`slate-mark` (slate V, ink wordmark) and `gradient` (silver V, white wordmark). `venzza-horizontal-lime`, the three `gradient` files and `venzza-app-icon` were derived from the supplied files (recolor only, same geometry). Never redraw, stretch, re-space or add effects. See the **Logo** section for usage.

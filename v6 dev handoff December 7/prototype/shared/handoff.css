@@ -1,0 +1,168 @@
+/* Venzza handoff · soft surfaces (design system v2.2) applied to the project, campaign and setup screens.
+   Containers: no strokes. Sections on --bg-surface-deep, items inside on --bg-surface, hover adds 4% white. */
+.cb-added,.cbcard,.cbcol,.cbtile,.cbwc,.cf,.cf-card,.cf-more,.cf-q,.cg-attn,.cg-brief,.cg-card,.cg-caught,.cg-cmp,.cg-dlg,.cg-dt,.cg-menu,.cge-chart,.cge-fix,
+.cl-list,.cmp-table,.cq-q,.cq-wrap,.cr-err,.cv-card,.cv-frame,.cv-warn,.fh-alt,.fh-card,.fhome-card,.fhome-resume,.hr-panel,.lib-edit,.md-card,.mkc,.nd-done,.nd-ev,
+.nt-card,.nt-panel,.ob-nextcard,.pay,.pc,.pd-galcard,.pd-group,.pd-mx,.pd-row,.pe-card,.pe-list,.pe-quote,.pe-stats,.pe-str,.pe-tip,.pf-card,.pf-next,.pk-card,.pkx,
+.pl-added,.pl-row,.pp-contact,.pp-facts,.pp-hl>div,.pp-kpis>div,.pp-offer,.pp-panel,.pp-quote,.pp-tile,.pp-tl>div,.pq,.pq-empty,.pq-menu,.pq-ready,.prev-card,.pst,
+.sh.modal,.spv-card{border:0!important}
+/* top-level sections take the deep surface */
+.pe-card,.pe-stats,.pe-list,.pe-quote,.pe-str,.pe-tip,.pq,.pq-ready,.pq-empty,.prev-card,.spv-card,.cg-card,.cg-brief,.cv-card,.cge-chart,.lib-edit,.cq-wrap,.pay,
+.fh-card,.fhome-card,.pp-kpis>div,.pp-facts,.pp-panel,.pp-contact,.pp-hl>div,.pp-tl>div,.pp-tile{background:var(--bg-surface-deep)!important}
+.pe-stats>div+div{border-left-color:var(--bg-canvas)!important}
+/* floating surfaces keep lift */
+.cg-dlg,.cg-menu,.nt-panel,.pq-menu,.sh.modal{box-shadow:var(--shadow-3)}
+/* overview section cards: soft items with the standard hover */
+.pe-sc{border:0!important;background:var(--bg-surface-deep)!important}
+.pe-sc:hover{background:var(--bg-surface-deep-hover)!important}
+/* selected choice chips: white, not lime (lime is for the one primary action) */
+.obchip{border-color:transparent!important;background:var(--bg-surface)}
+.obchip.on{background:var(--neutral-50)!important;border-color:var(--neutral-50)!important;color:var(--neutral-950)!important}
+/* modal backdrops: dim plus a subtle blur, so the page behind recedes */
+.sh-scrim,.pm-scrim,.sp-scrim,.tl-scrim,.tl-scrim-dvd,.pg-scrim,.cg-scrim,.cf-scrim,.vzdlg-backdrop,.vzpanel-scrim,.vz-overlay{-webkit-backdrop-filter:blur(var(--blur-overlay,6px));backdrop-filter:blur(var(--blur-overlay,6px));animation:hf-scrim-in .2s cubic-bezier(.2,.8,.2,1)}
+@keyframes hf-scrim-in{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.sh-scrim,.pm-scrim,.sp-scrim,.tl-scrim,.tl-scrim-dvd,.pg-scrim,.cg-scrim,.cf-scrim{animation:none}}
+@media (prefers-reduced-transparency:reduce){.sh-scrim,.pm-scrim,.sp-scrim,.tl-scrim,.tl-scrim-dvd,.pg-scrim,.cg-scrim,.cf-scrim,.vzdlg-backdrop,.vzpanel-scrim,.vz-overlay{-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* ===== Editor side rail (project + campaign editors): floating cards, back in top bar, collapse, tooltips ===== */
+/* floating rail: two soft cards (context + sections), not a fixed edge-to-edge panel */
+.pe{grid-template-columns:280px minmax(0,1fr)}
+.pe.compact{grid-template-columns:84px minmax(0,1fr)}
+.pe .pe-rail,.pe.rail-dark .pe-rail{background:transparent;border-right:0;padding:12px 0 12px 12px;gap:12px;overflow:visible}
+.pe-ctx{background:var(--bg-surface-deep);border-radius:20px;padding:12px 12px 8px;display:flex;flex-direction:column}
+.pe-navc{background:var(--bg-surface-deep);border-radius:20px;padding:8px 10px 10px;flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto;scrollbar-width:none}
+.pe-navc::-webkit-scrollbar{display:none}
+.pe .pe-str,.pe.rail-dark .pe-str{background:none;border:0;margin:0;padding:4px 8px 8px}
+.pe-ctx .pe-proj{padding:10px 8px 12px}
+.pe .pe-rail-foot{margin-top:auto;padding-top:12px}
+.pe.compact .pe-ctx{padding:10px 6px;align-items:center}
+.pe.compact .pe-navc{padding:8px 6px;overflow:visible}
+.pe.compact .pe-proj{padding:8px 0 4px}
+/* collapsed: labels become tooltips */
+.pe.compact .pe-item,.pe.compact .pe-back{position:relative}
+.pe.compact .pe-item .l,.pe.compact .pe-back span{display:block!important;position:absolute;left:calc(100% + 14px);top:50%;transform:translate(-4px,-50%);white-space:nowrap;padding:6px 10px;border-radius:8px;background:var(--bg-surface-raised);box-shadow:var(--shadow-3);color:var(--text-primary);font-size:12.5px;font-weight:500;opacity:0;pointer-events:none;transition:opacity .14s ease,transform .14s ease;z-index:30}
+.pe.compact .pe-item:hover .l,.pe.compact .pe-item:focus-visible .l,.pe.compact .pe-back:hover span,.pe.compact .pe-back:focus-visible span{opacity:1;transform:translate(0,-50%)}
+@media (prefers-reduced-motion:reduce){.pe.compact .pe-item .l,.pe.compact .pe-back span{transition:none}}
+/* back link lives in the full-width top bar; rail cards start below it */
+.pe .pe-rail{top:116px;margin-top:56px;height:calc(100vh - 116px)}
+.pe .pe-top{margin-left:-280px;padding-left:12px}
+.pe.compact .pe-top{margin-left:-84px}
+.pe-top>.pe-back{flex:0 0 auto;width:268px;align-self:center;margin-right:20px}
+.pe.compact .pe-top>.pe-back{width:60px;justify-content:center;margin-right:24px}
+.pe.compact .pe-top>.pe-back span{top:calc(100% + 8px);left:0;transform:translateY(-4px)}
+.pe.compact .pe-top>.pe-back:hover span,.pe.compact .pe-top>.pe-back:focus-visible span{transform:translateY(0)}
+.pe-ctx .pe-proj{padding-top:6px}
+.pe-navc{overflow:hidden}
+.pe-navc .pe-nav{flex:1;min-height:0;overflow:auto;scrollbar-width:none;margin-top:0}
+.pe-navc .pe-nav::-webkit-scrollbar{display:none}
+.pe.compact .pe-navc,.pe.compact .pe-navc .pe-nav{overflow:visible}
+.pe-navc .pe-nav>*{flex-shrink:0}
+/* back: icon button in both states, label as tooltip */
+.pe .pe-top>.pe-back{position:relative;width:36px;height:36px;padding:0;justify-content:center;border-radius:10px;background:var(--bg-surface-deep);color:var(--text-secondary);margin-right:252px}
+.pe .pe-top>.pe-back:hover{background:var(--bg-surface-deep-hover,var(--bg-surface));color:var(--text-primary)}
+.pe .pe-top>.pe-back:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.pe.compact .pe-top>.pe-back{width:36px;margin-left:18px;margin-right:30px}
+.pe .pe-top>.pe-back span{display:block!important;position:absolute;top:calc(100% + 8px);left:0;white-space:nowrap;padding:6px 10px;border-radius:8px;background:var(--bg-surface-raised);box-shadow:var(--shadow-3);color:var(--text-primary);font-size:12.5px;font-weight:500;opacity:0;pointer-events:none;transform:translateY(-4px);transition:opacity .14s ease,transform .14s ease;z-index:30}
+.pe .pe-top>.pe-back:hover span,.pe .pe-top>.pe-back:focus-visible span{opacity:1;transform:translateY(0)}
+/* rail foot: collapse above import; same sidebar icon as the campaign workspace */
+.pe .pe-rail-foot{flex-direction:column;align-items:stretch;gap:8px}
+.pe-colbtn{position:relative;align-self:flex-start;width:36px;height:36px;border-radius:10px;border:0;background:none;color:var(--text-tertiary);display:grid;place-items:center;cursor:pointer;padding:0}
+.pe-colbtn:hover{background:var(--bg-surface);color:var(--text-primary)}
+.pe-colbtn:focus-visible{outline:none;box-shadow:var(--focus-ring)}
+.pe-colbtn .pe-rail-ar{transition:transform .15s;transform-origin:14.5px 12px}
+.pe.compact .pe-colbtn .pe-rail-ar{transform:rotate(180deg)}
+.pe.compact .pe-colbtn{align-self:center}
+.pe-colbtn::after{content:attr(data-tip);position:absolute;left:calc(100% + 10px);top:50%;transform:translate(-4px,-50%);white-space:nowrap;padding:6px 10px;border-radius:8px;background:var(--bg-surface-raised);box-shadow:var(--shadow-3);color:var(--text-primary);font:500 12.5px/1.2 var(--font-product);opacity:0;pointer-events:none;transition:opacity .14s ease,transform .14s ease;z-index:30}
+.pe-colbtn:hover::after,.pe-colbtn:focus-visible::after{opacity:1;transform:translate(0,-50%)}
+@media (prefers-reduced-motion:reduce){.pe-colbtn .pe-rail-ar,.pe-colbtn::after{transition:none}}
+.pe .pe-rail-foot{flex-shrink:0}
+.pe .pe-rail-foot .vz-btn{flex:0 0 auto}
+/* back: left edge lines up with the rail cards; breadcrumb sits close to it in both states */
+.pe .pe-top>.pe-back,.pe.compact .pe-top>.pe-back{margin-left:0;margin-right:18px}
+.pe .pe-top{border-bottom-color:color-mix(in srgb,var(--border-subtle) 45%,transparent)}
+/* collapsed: project tile shows its name on hover */
+.pe.compact .pe-proj{position:relative}
+.pe.compact .pe-proj::after{content:attr(data-tip);position:absolute;left:calc(100% + 20px);top:50%;transform:translate(-4px,-50%);white-space:nowrap;padding:6px 10px;border-radius:8px;background:var(--bg-surface-raised);box-shadow:var(--shadow-3);color:var(--text-primary);font:500 12.5px/1.2 var(--font-product);opacity:0;pointer-events:none;transition:opacity .14s ease,transform .14s ease;z-index:30}
+.pe.compact .pe-proj:hover::after{opacity:1;transform:translate(0,-50%)}
+.pe.compact .pe-ctx{overflow:visible}
+/* back tooltip: only the outer label span is the bubble; the inner text span stays plain */
+.pe .pe-top>.pe-back>span span{all:unset}
+/* project mark: cover image (dimmed) or a fixed colour from the project id, initials on top */
+.pe .pe-proj .th,.pe .pe-proj.draft .th{display:grid;place-items:center;color:#fff;font:650 14px/1 var(--font-product);letter-spacing:.02em;text-shadow:0 1px 2px rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.pe .pe-proj.pend .t>span i{background:var(--status-warning-solid,#e0a43a)}
+/* initials only when collapsed: expanded already shows the name */
+.pe:not(.compact) .pe-proj .th{font-size:0;text-shadow:none}
+
+/* ===== Editor overview: one hero (score + next step) and a grouped checklist (project + campaign) ===== */
+/* Overview v2: one hero (strength + next step), sections as a grouped checklist */
+.ov-hero{display:grid;grid-template-columns:auto 1fr;gap:44px;align-items:center;padding:32px 40px;border-radius:20px;background:var(--bg-surface-deep);margin-bottom:48px}
+.ov-ring{position:relative;width:148px;height:148px}
+.ov-ring svg{width:148px;height:148px;transform:rotate(-90deg)}
+.ov-ring circle{fill:none;stroke-width:10}
+.ov-ring .bg{stroke:var(--bg-surface)}
+.ov-ring .fg{stroke:var(--neutral-100);stroke-linecap:round}
+.ov-ring>span{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.ov-ring b{font-size:34px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ov-ring small{font-size:12px;color:var(--text-tertiary)}
+.ov-next{min-width:0}
+.ov-eye{display:block;font-size:12.5px;color:var(--text-tertiary);margin-bottom:6px}
+.ov-next h2{margin:0;font-size:22px;font-weight:650;letter-spacing:-.01em}
+.ov-next p{margin:6px 0 18px;font-size:14px;line-height:1.5;color:var(--text-secondary);max-width:520px}
+.ov-then{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin-top:20px;font-size:13px;color:var(--text-tertiary)}
+.ov-tl{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;color:var(--text-secondary);font-weight:500;border-radius:6px}
+.ov-tl:hover{color:var(--text-primary)}
+.ov-tl:focus-visible{box-shadow:var(--focus-ring)}
+.ov-tl em{font-style:normal;font-size:12px;color:var(--text-tertiary)}
+.ov-grp{margin-bottom:32px}
+.ov-grp h3{margin:0 0 10px;font:500 11px/1 var(--font-mono,ui-monospace,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--text-tertiary)}
+.ov-list{display:flex;flex-direction:column;gap:4px;padding:6px;border-radius:16px;background:var(--bg-surface-deep)}
+.ov-row{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:20px 1fr auto 16px;align-items:center;gap:14px;padding:12px 14px;border-radius:12px}
+.ov-row:hover{background:var(--bg-surface-deep-hover,var(--bg-surface))}
+.ov-row:focus-visible{box-shadow:var(--focus-ring)}
+.ov-row>.vz-icon{width:18px;height:18px;color:var(--text-secondary)}
+.ov-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ov-t b{font-size:14px;font-weight:600;color:var(--text-primary)}
+.ov-t>span{font-size:13px;color:var(--text-tertiary)}
+.ov-tag{font-size:12px;color:var(--text-tertiary);white-space:nowrap}
+.ov-tag.req{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;background:color-mix(in srgb,var(--status-warning-solid,#e0a43a) 14%,transparent);color:var(--status-warning-text,#f0c070);font-weight:500}
+.ov-tag.req::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--status-warning-solid,#e0a43a)}
+.ov-chev{width:16px;height:16px;color:var(--text-tertiary)}
+.ov-done{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;padding:10px 14px;font-size:13px;color:var(--text-tertiary)}
+.ov-done>.vz-icon{width:15px;height:15px;color:var(--status-success-text,#6fd39a)}
+.ov-done button{all:unset;cursor:pointer;color:var(--text-secondary)}
+.ov-done button:hover{color:var(--text-primary);text-decoration:underline}
+.ov-done button:focus-visible{box-shadow:var(--focus-ring);border-radius:4px}
+.ov-list:has(.ov-row)>.ov-done{border-top:1px solid color-mix(in srgb,var(--border-subtle) 50%,transparent);margin-top:2px}
+.ov-ring b{font-size:28px;font-weight:500;letter-spacing:-.01em}
+
+/* ===== Back: one pattern everywhere. Arrow-only button, tooltip names where it goes; it returns to where you came from ===== */
+.vz-backbtn{all:unset;box-sizing:border-box;position:relative;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--bg-surface-deep);color:var(--text-secondary);cursor:pointer;flex:none;text-decoration:none}
+.vz-backbtn:hover{background:var(--bg-surface-deep-hover,var(--bg-surface));color:var(--text-primary)}
+.vz-backbtn:focus-visible{box-shadow:var(--focus-ring)}
+.vz-backbtn .vz-icon{width:16px;height:16px}
+.vz-backbtn>span{position:absolute;top:calc(100% + 8px);left:0;white-space:nowrap;padding:6px 10px;border-radius:8px;background:var(--bg-surface-raised);box-shadow:var(--shadow-3);color:var(--text-primary);font:500 12.5px/1.2 var(--font-product);opacity:0;pointer-events:none;transform:translateY(-4px);transition:opacity .14s ease,transform .14s ease;z-index:30}
+.vz-backbtn>span span{all:unset}
+.vz-backbtn:hover>span,.vz-backbtn:focus-visible>span{opacity:1;transform:translateY(0)}
+@media (prefers-reduced-motion:reduce){.vz-backbtn>span{transition:none}}
+
+/* overview ring: thinner; complete = the check-mark green with a soft gradient */
+.ov-ring circle{stroke-width:7}
+.ov-ring.full .fg{stroke:var(--status-success-text,#B7F0CC)}
+.ov-ring .fg{transition:stroke .3s ease}
+.ov-ring.anim .fg{transition:none}
+
+/* no orphans: paragraphs wrap evenly, headings balance */
+p,.pe-tip,.ob-sub,.mv-hint{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
+
+/* editable lists as individual soft cards (highlights, reach). Dates stay a table. */
+.pe-list.cards{gap:8px;border:0;background:none!important;overflow:visible;border-radius:0}
+.pe-list.cards>.pe-li,.pe-list.cards>.pe-ch:not(.h),.pe-list.cards>.pe-date{border:0;border-radius:14px;background:var(--bg-surface)}
+.pe-list.cards>.pe-li:hover,.pe-list.cards>.pe-ch:not(.h):hover,.pe-list.cards>.pe-date:hover{background:var(--bg-surface-hover)}
+.pe-list.cards>.pe-li.editing{background:var(--bg-surface-raised)}
+.pe-list.cards>.pe-ch.h{border:0;background:none;padding-top:0;padding-bottom:4px}
+.pe-list.cards>.pe-add{border:1.5px dashed var(--neutral-700);border-radius:14px;background:none;justify-content:flex-start}
+.pe-list.cards>.pe-add:hover{border-color:var(--neutral-500);background:none}
+
+/* fields sit one step below their container: 925 on surface (900) cards, 950 on deep (925) cards */
+.pe-card,.pe-stats,.pe-quote,.pe-tip,.cg-card,.cg-brief,.cv-card,.lib-edit,.pay,.fh-card,.pp-panel,.pp-contact,.sh{--field-bg:var(--neutral-950)}
+.sh .pk-incbox,.sh .pk-potbox,.pe-list.cards>.pe-li{--field-bg:var(--neutral-925)}

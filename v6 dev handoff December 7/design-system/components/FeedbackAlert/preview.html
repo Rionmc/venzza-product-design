@@ -1,0 +1,13 @@
+<!-- @dsCard group="Feedback & status" height=240 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<p class="g-note" style="margin-bottom:var(--space-6)">Inline, in-context messages tied to a specific area. Signalled by colour <em>and</em> icon.</p>
+      <div class="panel">
+        <div class="vz-alert vz-alert--success"><svg class="vz-icon vz-icon--fill lg" style="color:var(--status-success-solid)"><use href="#i-circle-check-fill"/></svg><span><b>Deployment live</b>venzza.app is serving the new build.</span></div>
+        <div class="vz-alert vz-alert--info"><svg class="vz-icon vz-icon--fill lg" style="color:var(--status-info-solid)"><use href="#i-info-fill"/></svg><span><b>Heads up</b>Scheduled maintenance this Sunday, 02:00–03:00 UTC.</span></div>
+        <div class="vz-alert vz-alert--warning"><svg class="vz-icon vz-icon--fill lg" style="color:var(--status-warning-solid)"><use href="#i-circle-alert-fill"/></svg><span><b>Usage at 80%</b>You're approaching your monthly build minutes.</span></div>
+        <div class="vz-alert vz-alert--error"><svg class="vz-icon vz-icon--fill lg" style="color:var(--status-error-solid)"><use href="#i-circle-x-fill"/></svg><span><b>Build failed</b>Step 3 exited with code 1. Check the logs.</span></div>
+      </div>
+
+      <!-- INLINE -->
+</div>
+<script>Venzza.mountIcons()</script>

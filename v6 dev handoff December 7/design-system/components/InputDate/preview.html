@@ -1,0 +1,31 @@
+<!-- @dsCard group="Forms & inputs" height=240 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<p class="g-note" style="margin-bottom:var(--space-6)">A typeable field with a calendar popover on our overlay foundation &mdash; click to open, arrow the months, pick a day, <kbd>Esc</kbd> or click-away to close. The range variant selects a start then end (it auto-orders them) and offers quick presets for the common spans.</p>
+      <div class="panel">
+        <div class="panel-label">Single date</div>
+        <div class="vzf vzdate" data-datefield style="max-width:260px">
+          <label class="vzf-label">Start date</label>
+          <div class="vzf-ctrl"><svg class="vz-icon sm"><use href="#i-calendar"/></svg><input type="text" value="3/1/2024" placeholder="MM/DD/YYYY" aria-label="Start date" autocomplete="off"></div>
+        </div>
+        <div class="panel-label" style="margin:var(--space-8) 0 var(--space-5)">Date range &middot; with presets &middot; Project period</div>
+        <div class="vzf" data-daterange style="max-width:460px">
+          <label class="vzf-label">Project period</label>
+          <div class="vzrange">
+            <div class="vzf-ctrl"><input type="text" value="3/1/2024" placeholder="Start" aria-label="Start date" autocomplete="off"></div>
+            <span class="vzrange-arrow"><svg class="vz-icon sm"><use href="#i-arrow-right"/></svg></span>
+            <div class="vzf-ctrl"><input type="text" value="6/30/2024" placeholder="End" aria-label="End date" autocomplete="off"></div>
+            <button class="vzrange-cal" data-cal-btn type="button" aria-label="Open calendar"><svg class="vz-icon sm"><use href="#i-calendar"/></svg></button>
+          </div>
+          <div class="vzf-hint">Pick a start, then an end &mdash; or use a preset.</div>
+        </div>
+        <div class="panel-label" style="margin:var(--space-8) 0 var(--space-5)">States</div>
+        <div class="inpgrid">
+          <div class="vzf"><label class="vzf-label">Default</label><div class="vzf-ctrl"><svg class="vz-icon sm"><use href="#i-calendar"/></svg><input type="text" placeholder="MM/DD/YYYY" readonly tabindex="-1"></div></div>
+          <div class="vzf"><label class="vzf-label">Focused</label><div class="vzf-ctrl s-focus"><svg class="vz-icon sm"><use href="#i-calendar"/></svg><input type="text" value="7/26/2026" readonly tabindex="-1"></div></div>
+          <div class="vzf" style="opacity:.55"><label class="vzf-label">Disabled</label><div class="vzf-ctrl" style="background:var(--bg-inset)"><svg class="vz-icon sm"><use href="#i-calendar"/></svg><input type="text" value="&mdash;" disabled></div></div>
+        </div>
+      </div>
+
+      <!-- FILE UPLOAD -->
+</div>
+<script>Venzza.mountIcons()</script>

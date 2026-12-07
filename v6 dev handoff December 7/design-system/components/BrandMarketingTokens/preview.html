@@ -1,0 +1,72 @@
+<!-- @dsCard group="Brand" height=720 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<section class="g-sec bview" id="brand-mk-tokens" style="padding-bottom:0;margin-bottom:0;border-bottom:0">
+<div class="eyebrow">Brand &middot; Marketing layer</div>
+  <h2>Marketing tokens <span class="pill">WIP</span></h2>
+  <p class="lead">Styles imported from the Venzza marketing site, <b>staged in the Brand space</b> &mdash; a quarantined layer, not product-system canon yet. The foundations (neutral &amp; lime ramps, spacing 1&ndash;13, radius, type stacks) are identical to ours, so everything here sits <i>above</i> the shared spine. Below: what&rsquo;s new, what conflicts, and what I recommend promoting.</p>
+  <div class="mk-callout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="16" y2="12"/><line x1="12" x2="12.01" y1="8" y2="8"/></svg><span><b>Hard rule carried over:</b> no brand component references an accent hex or <code>rgba()</code> accent tint directly &mdash; everything routes through <code>--signal-*</code> / <code>--signal-rgb</code>, or a component silently hard-codes the accent.</span></div>
+
+  <div class="mk-group">
+    <div class="mk-ghead"><h3>Signal layer <span class="mk-badge mk-badge--promote">Promote candidate</span></h3><span class="dim">semantic accent &middot; one switch, two themes</span></div>
+    <p class="mk-p">A semantic layer over the raw lime ramp. This is the single most valuable import: it&rsquo;s what lets the whole system theme its accent from one place. Our product system currently uses raw <code>--lime-400</code> / <code>--cta-*</code> for this role &mdash; I recommend promoting this group into the product tokens so the whole system can theme its accent.</p>
+    <div class="mk-stage" style="margin-bottom:var(--space-6)">
+      <div class="mk-caption">The --signal-* semantic layer, over lime</div>
+      <div style="display:flex;align-items:center;gap:var(--space-7);flex-wrap:wrap;margin-bottom:var(--space-7)">
+        
+        <span style="font-family:var(--font-mono);font-size:11px;color:rgba(255,255,255,.5)"><span class="mk-swatch-inline"></span>current --signal</span>
+        <a class="mkc-btn mkc-btn--signal" href="#" onclick="return false">Signal button</a>
+      </div>
+      <div class="mk-swgrid"><div class="mk-sw"><div class="mk-chip" style="background:var(--signal)"></div><div class="cap"><span class="nm">--signal</span><span class="rl">the action colour</span></div></div><div class="mk-sw"><div class="mk-chip" style="background:var(--signal-hover)"></div><div class="cap"><span class="nm">--signal-hover</span><span class="rl">one step brighter</span></div></div><div class="mk-sw"><div class="mk-chip" style="background:var(--signal-active)"></div><div class="cap"><span class="nm">--signal-active</span><span class="rl">one step deeper</span></div></div><div class="mk-sw"><div class="mk-chip" style="background:var(--signal-deep)"></div><div class="cap"><span class="nm">--signal-deep</span><span class="rl">gradient partner</span></div></div><div class="mk-sw"><div class="mk-chip" style="background:var(--signal-subtle)"></div><div class="cap"><span class="nm">--signal-subtle</span><span class="rl">tinted active-pill bg</span></div></div><div class="mk-sw"><div class="mk-chip" style="background:var(--signal-text)"></div><div class="cap"><span class="nm">--signal-text</span><span class="rl">signal as type on dark</span></div></div><div class="mk-sw"><div class="mk-chip" style="background:var(--signal-ink)"></div><div class="cap"><span class="nm">--signal-ink</span><span class="rl">signal on white</span></div></div><div class="mk-sw"><div class="mk-chip" style="background:var(--signal-on-light)"></div><div class="cap"><span class="nm">--signal-on-light</span><span class="rl">signal on neutral-200</span></div></div></div>
+    </div>
+    <div class="mk-tablewrap"><table class="mk-table"><thead><tr><th>Combination</th><th>Ratio</th><th>Verdict</th></tr></thead><tbody>
+      <tr><td>lime-400 on black</td><td>17.8:1</td><td class="mk-ok">Safe at any size</td></tr>
+      <tr><td>lime-700 on black</td><td>5.1:1</td><td>Minimum for dimmed / resting states</td></tr>
+      <tr><td>lime-800 on black</td><td>2.8:1</td><td class="mk-fail">Fails &mdash; never for type</td></tr>
+      <tr><td>lime-600 on neutral-200</td><td>1.7:1</td><td class="mk-fail">Fails &mdash; hence --signal-on-light</td></tr>
+      <tr><td>lime-800 on neutral-200</td><td>5.4:1</td><td class="mk-ok">Safe</td></tr>
+    </tbody></table></div>
+  </div>
+
+
+  <div class="mk-group">
+    <div class="mk-ghead"><h3>Display type tier</h3><span class="dim">above the product 32px ceiling</span></div>
+    <p class="mk-p">Three display sizes above our page-H2 ceiling, using fluid <code>clamp()</code>. The part worth promoting isn&rsquo;t the sizes &mdash; it&rsquo;s the rule that <b>display tracking is a function of size</b> (&minus;.02em is right at 32px, visibly loose past ~60px; marketing uses &minus;.035em). Rendered in Helvetica Neue per the brand decision; the face is still unsettled (see Components).</p>
+    <div class="mk-stage">
+      <p class="mk-typemeta">--mk-display-1 &middot; clamp(2.6rem, 8vw, 6.75rem)</p>
+      <p class="mk-disp1">Create. Sponsor. Grow.</p>
+      <p class="mk-typemeta" style="margin-top:var(--space-8)">--mk-display-2 &middot; clamp(1.9rem, 4.2vw, 3.4rem)</p>
+      <p class="mk-disp2">Connection creates value</p>
+      <p class="mk-typemeta" style="margin-top:var(--space-8)">--mk-display-3 &middot; --mk-lead</p>
+      <p class="mk-disp3">A living network of partnerships</p>
+      <p class="mk-leadtype">The right connection, understood and made real &mdash; lead copy set at --mk-lead against the measure token.</p>
+    </div>
+  </div>
+
+  <div class="mk-group">
+    <div class="mk-ghead"><h3>Surfaces &amp; texture</h3><span class="dim">--mk- &middot; marketing-only</span></div>
+    <p class="mk-p">True-black void (not neutral-950), glass, card gradient, and inset edge. <b>Grain is a technique, not decoration:</b> use <code>overlay</code> on dark but <code>multiply</code> ~0.07 on light (overlay is a no-op over white), and run grain at 16&ndash;20% under any gradient with &gt;6 stops or it bands on 8-bit displays.</p>
+    <div class="mk-surfrow"><div class="mk-surf" style="background:var(--mk-void)">--mk-void</div><div class="mk-surf" style="background:var(--mk-void-lift)">--mk-void-lift</div><div class="mk-surf" style="background:var(--mk-card)">--mk-card</div><div class="mk-surf" style="background:var(--mk-glass);box-shadow:var(--mk-edge)">--mk-glass (on void)</div></div>
+  </div>
+
+  <div class="mk-group">
+    <div class="mk-ghead"><h3>Spacing &amp; motion</h3><span class="dim">additive above our scale</span></div>
+    <p class="mk-p">Three spacing steps above ours (--mk-space-14/15/16 = 128 / 168 / 216px) plus layout tokens (container 1200, fluid gutter, 48ch measure). Motion: <code>--mk-ease cubic-bezier(.22,1,.36,1)</code>, <code>--mk-dur 420ms</code>, <code>--mk-dur-slow 900ms</code>. <b>Composition rule to encode:</b> a section&rsquo;s outer padding must exceed its largest internal gap.</p>
+  </div>
+
+  <div class="mk-group">
+    <div class="mk-ghead"><h3>Conflicts &amp; promotion plan</h3><span class="dim">my recommendation, your call</span></div>
+    <div class="mk-tablewrap"><table class="mk-table"><thead><tr><th>Group</th><th>Status</th><th>Recommendation</th></tr></thead><tbody>
+      <tr><td>--signal-* semantic layer</td><td>New</td><td class="rec">Promote to product system</td></tr>
+      <tr><td>Display tracking-by-size</td><td>New</td><td class="rec">Promote the rule; keep sizes brand</td></tr>
+      <tr><td>Spacing 14&ndash;16</td><td>Additive</td><td>Brand-only unless product needs &gt;96px</td></tr>
+      <tr><td>Surfaces / glass / grain</td><td>New</td><td>Brand-only (marketing surfaces)</td></tr>
+      <tr><td>Motion (--mk-ease / dur)</td><td>New</td><td class="rec">Promote as brand motion tokens</td></tr>
+      <tr><td>Buttons (uppercase dialect)</td><td>Divergent</td><td>Brand-only variant &mdash; not product canon</td></tr>
+      <tr><td>Display font (Helvetica Neue)</td><td>Divergent</td><td>Brand-only; face unresolved</td></tr>
+      <tr><td>--warm-* / stat figures</td><td>Placeholder</td><td class="mk-fail">Do not adopt</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+</div>
+<script>Venzza.mountIcons()</script>

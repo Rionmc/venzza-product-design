@@ -1,0 +1,26 @@
+<!-- @dsCard group="Dialogs & overlays" height=240 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<div class="panel">
+        <div class="anatomy">
+          <div class="fig">
+            <div class="vzdlg" style="transform:none;box-shadow:var(--shadow-2);max-width:none">
+              <div class="vzdlg-head"><h3 class="vzdlg-title">Dialog title</h3><button class="vz-btn vz-btn--ghost vzdlg-x" aria-label="Close" style="pointer-events:none"><svg class="vz-icon"><use href="#i-x"/></svg></button></div>
+              <div class="vzdlg-body">Supporting copy explains the decision the person is being asked to make.</div>
+              <div class="vzdlg-foot"><button class="vz-btn vz-btn--ghost" style="pointer-events:none">Cancel</button><button class="vz-btn vz-btn--primary" style="pointer-events:none">Confirm</button></div>
+            </div>
+          </div>
+          <ol>
+            <li><b>Scrim</b> — dims the page (<code>--bg-overlay</code>) and blocks interaction behind.</li>
+            <li><b>Container</b> — raised surface, <code>--shadow-3</code>, centered.</li>
+            <li><b>Title</b> — the decision, stated plainly.</li>
+            <li><b>Close</b> — always dismissible via X, Esc, or scrim.</li>
+            <li><b>Body</b> — supporting copy or a compact form.</li>
+            <li><b>Footer actions</b> — primary action last (right).</li>
+            <li><b>Focus trap</b> — Tab stays inside; focus returns to the trigger.</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- MODAL -->
+</div>
+<script>Venzza.mountIcons()</script>

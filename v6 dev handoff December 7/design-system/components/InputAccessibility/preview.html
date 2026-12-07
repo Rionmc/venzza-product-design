@@ -1,0 +1,20 @@
+<!-- @dsCard group="Forms & inputs" height=620 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<div class="panel">
+        <ul style="margin:0;padding-left:18px;color:var(--text-secondary);font-size:14px;line-height:1.85">
+          <li>Every field has a persistent <code>&lt;label&gt;</code> tied by <code>for</code>/<code>id</code> — placeholders never stand in for labels.</li>
+          <li>Errors set <code>aria-invalid="true"</code> and link the message with <code>aria-describedby</code>; status is signalled by icon + text, never color alone.</li>
+          <li>Focus is always visible via <code>:focus-visible</code> (the brand ring); focus order follows reading order.</li>
+          <li>Interactive controls meet a 44px hit target; the trailing reveal/clear buttons are real, keyboard-reachable buttons.</li>
+          <li>Live validation announces through an <code>aria-live="polite"</code> region so screen readers hear it.</li>
+        <li style="list-style:none;margin:10px 0 4px -18px;font-weight:600;color:var(--text-primary)">v2.1 components</li><li>Choice pills are buttons with <code>aria-pressed</code> (multi) or <code>role="radio"</code> with <code>aria-checked</code> (single), inside a labelled group.</li><li>At a limit, unselected pills get <code>aria-disabled="true"</code> (still focusable) and the hint explains why.</li><li>Mood picker bubbles are buttons with <code>aria-pressed</code>; the summary line is <code>aria-live</code>; the mood pills are the non-visual alternative.</li><li>Cover reposition is a focusable <code>role="slider"</code>: arrow keys move it, <code>aria-valuetext</code> describes the position.</li></ul>
+      </div>
+
+      <!-- DO / DON'T -->
+      <div class="g-sub">Do / Don't</div>
+      <div class="dodont">
+        <div class="dc do"><div class="dc-h"><svg class="vz-icon"><use href="#i-circle-check"/></svg>Do</div><ul><li>Keep labels visible above the field.</li><li>Show errors inline, next to the field, with an icon.</li><li>Use placeholders for format examples (“you@venzza.app”).</li><li>Reserve the trailing slot for one clear action.</li></ul></div>
+        <div class="dc dont"><div class="dc-h"><svg class="vz-icon"><use href="#i-circle-x"/></svg>Don't</div><ul><li>Use the placeholder as the only label.</li><li>Signal errors with red border alone.</li><li>Disable a submit without explaining why.</li><li>Crowd the field with multiple trailing icons.</li></ul></div>
+      </div>
+</div>
+<script>Venzza.mountIcons()</script>

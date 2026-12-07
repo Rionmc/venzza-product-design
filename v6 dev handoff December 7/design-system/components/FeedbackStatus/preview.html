@@ -1,0 +1,27 @@
+<!-- @dsCard group="Feedback & status" height=240 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<div class="panel">
+        <div class="panel-label">Presence</div>
+        <div class="demo-row" style="gap:var(--space-7)">
+          <span class="vzstatus"><span class="vzdot online pulse"></span> Online</span>
+          <span class="vzstatus"><span class="vzdot away"></span> Away</span>
+          <span class="vzstatus"><span class="vzdot busy"></span> Busy</span>
+          <span class="vzstatus"><span class="vzdot offline"></span> Offline</span>
+        </div>
+        <div class="panel-label" style="margin:var(--space-7) 0 var(--space-5)">System health</div>
+        <div class="demo-row">
+          <span class="vzhealth ok"><span class="vzdot online"></span> All systems operational</span>
+          <span class="vzhealth deg"><span class="vzdot away"></span> Degraded performance</span>
+          <span class="vzhealth down"><span class="vzdot busy"></span> Major outage</span>
+        </div>
+        <div class="panel-label" style="margin:var(--space-7) 0 var(--space-5)">Connection</div>
+        <div class="demo-row" style="gap:var(--space-7)">
+          <span class="vzstatus"><svg class="vz-icon sm" style="color:var(--success-500)"><use href="#i-git-branch"/></svg> Connected</span>
+          <span class="vzstatus"><span class="vz-spin" style="width:13px;height:13px;border-width:2px"></span> Reconnecting…</span>
+          <span class="vzstatus"><svg class="vz-icon sm" style="color:var(--text-tertiary)"><use href="#i-circle"/></svg> Disconnected</span>
+        </div>
+      </div>
+
+      <!-- EMPTY STATES -->
+</div>
+<script>Venzza.mountIcons()</script>

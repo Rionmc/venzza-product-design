@@ -1,0 +1,10 @@
+<!-- @dsCard group="Forms & inputs" height=230 -->
+<div class="vzlib-card" style="padding:var(--space-7);background:var(--bg-canvas)">
+<p class="g-note" style="margin-bottom:var(--space-6)">The segmented control now takes an icon before each label, and works as toggle buttons (<code>aria-pressed</code>) for view switches such as Cards / Compare.</p>
+<div class="panel"><div class="demo-row">
+<div class="vzseg" role="group" aria-label="View"><button type="button" aria-pressed="true"><svg class="vz-icon"><use href="#i-layout-grid"/></svg>Cards</button><button type="button" aria-pressed="false"><svg class="vz-icon"><use href="#i-list"/></svg>Compare</button></div>
+<div class="vzseg" role="group" aria-label="Cover preview"><button type="button" aria-pressed="false">Page</button><button type="button" aria-pressed="true">Card</button><button type="button" aria-pressed="false">Mobile</button></div>
+</div></div>
+</div>
+<script>Venzza.mountIcons();
+document.querySelectorAll('.vzseg[role=group]').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})});</script>

@@ -1,0 +1,52 @@
+/* package groups: shared look for the festival and generic artboards */
+.pg-eb{font-family:var(--font-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-tertiary)}
+.pg-jump{display:inline-flex;align-items:center;gap:10px;height:40px;padding:0 16px 0 6px;border:1px solid var(--border-subtle);border-radius:999px;color:var(--text-secondary);text-decoration:none;font-size:14px;background:var(--bg-surface)}
+.pg-jump:hover{border-color:var(--border-default);color:var(--text-primary)}
+.pg-jump i{font-style:normal;width:28px;height:28px;border-radius:999px;background:var(--bg-surface-raised);display:grid;place-items:center;font-family:var(--font-mono);font-size:11px;color:var(--text-tertiary)}
+.pg-hero{position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--border-subtle);background-color:var(--bg-surface-deep)}
+.pg-grid{background-image:linear-gradient(to right,color-mix(in srgb,var(--neutral-50) 5%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in srgb,var(--neutral-50) 5%,transparent) 1px,transparent 1px);background-size:120px 120px;background-position:-1px -1px}
+.pg-title{margin:0;font-family:var(--font-marketing);font-weight:800;font-size:112px;line-height:.86;letter-spacing:-.045em;text-transform:uppercase;color:var(--neutral-50)}
+.pg-title em{font-style:normal;color:var(--lime-400)}
+.pg-stat{font-family:var(--font-marketing);font-size:28px;font-weight:800;letter-spacing:-.03em}
+.pg-scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,9,10,.92) 0%,rgba(8,9,10,.55) 38%,rgba(8,9,10,0) 70%);pointer-events:none}
+.jz{fill:color-mix(in srgb,var(--neutral-50) 4%,transparent);stroke:color-mix(in srgb,var(--neutral-50) 30%,transparent);stroke-width:1.5;stroke-dasharray:5 5;transition:all .18s}
+.jz.on{fill:color-mix(in srgb,var(--lime-400) 20%,transparent);stroke:var(--lime-400);stroke-dasharray:none}
+.jz.hl{fill:color-mix(in srgb,var(--neutral-50) 10%,transparent);stroke:var(--neutral-50);stroke-dasharray:none}
+.jz.tk{fill:none;stroke:color-mix(in srgb,var(--neutral-50) 10%,transparent)}
+.pin{position:absolute;min-width:32px;height:32px;margin:-16px 0 0 -16px;padding:0 9px;box-sizing:border-box;border-radius:999px;border:1.5px solid var(--neutral-50);background:var(--neutral-950);color:var(--neutral-50);font:700 13px/1 var(--font-product);display:flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:transform .15s,background .15s,box-shadow .15s;box-shadow:0 0 0 6px color-mix(in srgb,var(--neutral-950) 55%,transparent)}
+.pin.wide{margin-left:-24px}
+.pin:hover{transform:scale(1.1)}
+.pin.on{background:var(--lime-400);border-color:var(--lime-400);color:var(--neutral-950);box-shadow:0 0 0 7px color-mix(in srgb,var(--lime-400) 25%,transparent)}
+.pin.hl{background:var(--neutral-50);border-color:var(--neutral-50);color:var(--neutral-950);box-shadow:0 0 0 7px color-mix(in srgb,var(--neutral-50) 18%,transparent)}
+.pin.tk{border-color:var(--neutral-700);color:var(--neutral-600);background:var(--neutral-900);cursor:default;box-shadow:none}
+.pin.tk:hover{transform:none}
+.pk{position:relative;display:flex;flex-direction:column;border-radius:20px;border:1px solid var(--border-subtle);background:var(--bg-surface);padding:24px;transition:border-color .15s,background .15s}
+.pk:hover{border-color:var(--border-default)}
+.pk.hl{border-color:var(--border-strong)}
+.pk.fc{border-color:var(--neutral-50);box-shadow:0 0 0 4px color-mix(in srgb,var(--neutral-50) 12%,transparent)}
+.pk.sel{border-color:var(--lime-400);background:color-mix(in srgb,var(--lime-400) 4%,var(--bg-surface))}
+.pk.tk{opacity:.55}
+.pk-n{width:26px;height:26px;border-radius:999px;border:1.5px solid var(--neutral-500);display:grid;place-items:center;font:700 12px/1 var(--font-product);color:var(--neutral-200)}
+.pk-n.ic{border-radius:8px;border-color:var(--border-default)}
+.pk-n svg{width:14px;height:14px}
+.pk.sel .pk-n{background:var(--lime-400);border-color:var(--lime-400);color:var(--neutral-950)}
+.pk-name{margin:18px 0 6px;font-family:var(--font-marketing);font-weight:800;font-size:30px;line-height:1;letter-spacing:-.03em;text-transform:uppercase}
+.pk-price{font-family:var(--font-marketing);font-weight:800;font-size:42px;line-height:1;letter-spacing:-.035em;color:var(--lime-400)}
+.pk-price span{color:var(--neutral-50);margin-right:6px}
+.pk-ul{list-style:none;margin:20px 0 0;padding:0;border-top:1px solid var(--border-subtle)}
+.pk-ul li{padding:11px 0;border-bottom:1px solid var(--border-subtle);font-size:14px;color:var(--text-secondary)}
+.pk-av{font-family:var(--font-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-tertiary)}
+.pk-av.low{color:var(--lime-300)}
+.pk-btn{margin-top:22px;height:44px;border-radius:12px;border:1px solid var(--border-default);background:none;color:var(--text-primary);font:600 14px var(--font-product);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.pk-btn:hover{border-color:var(--neutral-400)}
+.pk.sel .pk-btn{background:var(--lime-400);border-color:var(--lime-400);color:var(--neutral-950)}
+.pk-btn:disabled{cursor:default;color:var(--text-disabled);border-color:var(--border-subtle)}
+.pk-btn svg{width:16px;height:16px}
+.pg-bar{position:sticky;bottom:20px;margin-top:40px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px 12px 12px 22px;border-radius:18px;border:1px solid var(--border-default);background:color-mix(in srgb,var(--neutral-900) 92%,transparent);backdrop-filter:blur(12px);box-shadow:var(--shadow-3)}
+.pg-chip{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;background:var(--bg-surface-raised);font-size:13px;color:var(--text-secondary)}
+.pg-cta{height:44px;padding:0 20px;border-radius:12px;border:0;background:var(--lime-400);color:var(--neutral-950);font:700 14px var(--font-product);cursor:pointer}
+.pg-cta:hover{background:var(--lime-300)}
+.pg-ghost{height:44px;padding:0 14px;border-radius:12px;border:0;background:none;color:var(--text-secondary);font:500 14px var(--font-product);cursor:pointer}
+.pg-ghost:hover{color:var(--text-primary)}
+.pg-cards{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+@media (max-width:900px){.pg-title{font-size:72px}.pg-split{flex-direction:column}}
